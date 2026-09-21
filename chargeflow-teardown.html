@@ -42,20 +42,6 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
 [data-law] [data-line]>div{font-size:clamp(18px,1.35vw,26px)!important;line-height:1.16!important;letter-spacing:-.01em}
 [data-law] [data-line] p{margin:.48vw 0 0!important;font-size:clamp(14px,1.03vw,20px)!important;line-height:1.48!important;text-align:left;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:pretty}
 [data-law] [data-line] p span{display:inline!important;white-space:normal!important}
-[data-hl][data-on="1"] { background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:2px; }
-@keyframes dgIn { from { opacity:0; transform:translateY(14px) scale(.94); } to { opacity:1; transform:none; } }
-[data-dgrow][data-on="1"] > * { animation:dgIn .46s cubic-bezier(.2,.9,.3,1.4) both; }
-[data-dgrow][data-on="1"] > *:nth-child(1) { animation-delay:.05s; }
-[data-dgrow][data-on="1"] > *:nth-child(2) { animation-delay:.28s; }
-[data-dgrow][data-on="1"] > *:nth-child(3) { animation-delay:.42s; }
-[data-dgrow][data-on="1"] > *:nth-child(4) { animation-delay:.65s; }
-[data-dgrow][data-on="1"] > *:nth-child(5) { animation-delay:.79s; }
-[data-dgrow][data-on="1"] > *:nth-child(6) { animation-delay:1.02s; }
-[data-dgrow][data-on="1"] > *:nth-child(7) { animation-delay:1.16s; }
-[data-motion="snap"] [data-dgrow][data-on="1"] > * { animation:none !important; }
-[data-hl2] { opacity:0; transition:opacity .4s ease; }
-[data-hl2][data-on="1"] { opacity:1; }
-[data-hl2][data-on="1"] rect { animation:hlPulse 2.4s ease-in-out infinite; }
 @keyframes ctxWordIn { from { opacity:0; transform:translateY(16px); filter:blur(4px); } to { opacity:1; transform:none; filter:none; } }
 [data-ctxwords][data-on="1"] [data-w] { animation:ctxWordIn .42s cubic-bezier(.2,.9,.3,1.2) both; }
 @keyframes ctxArrowIn { to { opacity:1; } }
@@ -348,45 +334,6 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
     </div>
     <div data-r="anno" data-artifact="" data-on="{{ onSubNote }}" style="position:absolute; right:2%; top:44%; width:15%;">
       <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.45vw; line-height:1.25; color:#B388FF; text-shadow:0 2px 8px rgba(0,0,0,.65);">1 free ➔ 3 paid. Every paid card reads as an upgrade, not a purchase.</div>
-    </div>
-    <div data-artifact="" data-on="{{ onDiagram }}" style="position:absolute; left:7%; right:7%; top:17%; bottom:29%; display:flex; align-items:center; justify-content:center; overflow:visible;">
-      <div data-artifact="" data-on="{{ dg1 }}" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:clamp(12px,1.5vw,26px);">
-        <div data-dgrow="" data-artifact="" data-on="{{ dg1 }}" style="width:100%; display:flex; align-items:flex-start; justify-content:center; gap:clamp(6px,.9vw,18px);">
-          <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5vw; align-items:stretch; transform:rotate(-1.1deg);">
-            <div style="border:2px solid #FFE86B; border-radius:10px; padding:clamp(8px,1vw,18px) clamp(6px,.8vw,14px); background:rgba(0,0,0,.35); box-shadow:0 10px 26px -14px rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; gap:.35vw;">
-              <div style="font-family:'Caveat', cursive; font-weight:700; font-size:clamp(21px,2.4vw,42px); line-height:1; color:#E8EAED; letter-spacing:.01em;">PROBLEM</div>
-              <div style="font-family:'Architects Daughter', cursive; font-size:clamp(17px,1.8vw,31px); line-height:1; color:#FFE86B;">$0</div>
-            </div>
-            <div style="font-family:'Architects Daughter', cursive; font-size:clamp(12px,1.15vw,20px); line-height:1.2; color:rgba(232,234,237,.62); text-align:center;">Sees the leak</div>
-          </div>
-          <div style="flex:0 0 auto; align-self:flex-start; margin-top:clamp(14px,1.5vw,28px); font-family:'Caveat', cursive; font-weight:700; font-size:clamp(18px,1.9vw,34px); line-height:1; color:rgba(255,255,255,.45);">→</div>
-          <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5vw; align-items:stretch; transform:rotate(.9deg);">
-            <div style="border:2px solid #FF7BD5; border-radius:10px; padding:clamp(8px,1vw,18px) clamp(6px,.8vw,14px); background:rgba(0,0,0,.35); box-shadow:0 10px 26px -14px rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; gap:.35vw;">
-              <div style="font-family:'Caveat', cursive; font-weight:700; font-size:clamp(21px,2.4vw,42px); line-height:1; color:#E8EAED; letter-spacing:.01em;">USAGE</div>
-              <div style="font-family:'Architects Daughter', cursive; font-size:clamp(17px,1.8vw,31px); line-height:1; color:#FF7BD5;">$0.20</div>
-            </div>
-            <div style="font-family:'Architects Daughter', cursive; font-size:clamp(12px,1.15vw,20px); line-height:1.2; color:rgba(232,234,237,.62); text-align:center;">Tries it safely</div>
-          </div>
-          <div style="flex:0 0 auto; align-self:flex-start; margin-top:clamp(14px,1.5vw,28px); font-family:'Caveat', cursive; font-weight:700; font-size:clamp(18px,1.9vw,34px); line-height:1; color:rgba(255,255,255,.45);">→</div>
-          <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5vw; align-items:stretch; transform:rotate(-.7deg);">
-            <div style="border:2px solid #B388FF; border-radius:10px; padding:clamp(8px,1vw,18px) clamp(6px,.8vw,14px); background:rgba(0,0,0,.35); box-shadow:0 10px 26px -14px rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; gap:.35vw;">
-              <div style="font-family:'Caveat', cursive; font-weight:700; font-size:clamp(21px,2.4vw,42px); line-height:1; color:#E8EAED; letter-spacing:.01em;">SCALE</div>
-              <div style="font-family:'Architects Daughter', cursive; font-size:clamp(17px,1.8vw,31px); line-height:1; color:#B388FF;">$29</div>
-            </div>
-            <div style="font-family:'Architects Daughter', cursive; font-size:clamp(12px,1.15vw,20px); line-height:1.2; color:rgba(232,234,237,.62); text-align:center;">Relies on it</div>
-          </div>
-          <div style="flex:0 0 auto; align-self:flex-start; margin-top:clamp(14px,1.5vw,28px); font-family:'Caveat', cursive; font-weight:700; font-size:clamp(18px,1.9vw,34px); line-height:1; color:rgba(255,255,255,.45);">→</div>
-          <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5vw; align-items:stretch; transform:rotate(1.2deg);">
-            <div style="border:2px solid #7CF5C8; border-radius:10px; padding:clamp(8px,1vw,18px) clamp(6px,.8vw,14px); background:rgba(0,0,0,.35); box-shadow:0 10px 26px -14px rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; gap:.35vw;">
-              <div style="font-family:'Caveat', cursive; font-weight:700; font-size:clamp(21px,2.4vw,42px); line-height:1; color:#E8EAED; letter-spacing:.01em;">OUTCOME</div>
-              <div style="font-family:'Architects Daughter', cursive; font-size:clamp(17px,1.8vw,31px); line-height:1; color:#7CF5C8;">25%</div>
-            </div>
-            <div style="font-family:'Architects Daughter', cursive; font-size:clamp(12px,1.15vw,20px); line-height:1.2; color:rgba(232,234,237,.62); text-align:center;">Shares the win</div>
-          </div>
-        </div>
-        <div data-artifact="" data-on="{{ dgCaption }}" style="width:82%; height:2px; border-radius:999px; background:repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 13px, transparent 13px 24px); transform:rotate(-.4deg);"></div>
-        <div data-artifact="" data-on="{{ dgCaption }}" style="font-family:'Architects Daughter', cursive; font-size:clamp(16px,1.6vw,28px); line-height:1.3; color:#E8EAED; text-align:center; text-shadow:0 2px 10px rgba(0,0,0,.8); transform:rotate(-.3deg);"><span data-hl="" data-on="{{ dgHlAxis }}">Price moves closer to value as value becomes clearer.</span></div>
-      </div>
     </div>
     <div data-r="sticky" data-artifact="" data-on="{{ onNote3 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(-2deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#FFE86B; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">Traditional dispute agencies only block fraud <em style="font-style:italic;">after</em> money is lost — and building internal manual tools causes massive engineering team fatigue.</div>
     <div data-r="sticky" data-artifact="" data-on="{{ onNote5 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(1.6deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#FFE86B; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">By removing the upfront credit card wall and pulling data instantly via Stripe, this frictionless intake valve captures <span style="background:rgba(244,114,182,.38); mix-blend-mode:lighten; border-radius:3px; padding:0 .12em;">3X more successful team activation events</span>.</div>
@@ -683,19 +630,20 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
   
     </div>
   </div>
-  <div style="height:3600vh;"></div>
+  <div style="height:3200vh;"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1600,&quot;height&quot;:900},&quot;artifactMotion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;settle&quot;,&quot;snap&quot;],&quot;default&quot;:&quot;settle&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Board feel&quot;}}">
 class Component extends DCLogic {
   state = { stage: 0, typing: false, introStep: 0 };
-  TOTAL = 34;
+  TOTAL = 30;
   LAW_AFTER = [6, 10, 14, 16, 28];
+  STORY_BEATS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 26, 27, 28];
   frameFor(raw) {
     if (raw <= 1) return { beat: 1, law: false };
     const frame = raw - 1;
     let position = 0;
-    for (let beat = 1; beat <= 28; beat++) {
+    for (const beat of this.STORY_BEATS) {
       position++;
       if (frame === position) return { beat, law: false };
       if (this.LAW_AFTER.indexOf(beat) >= 0) {
@@ -768,10 +716,6 @@ class Component extends DCLogic {
     14: ['maya', 'explaining', `Because now the value isn't usage. It's the money Chargeflow actually recovers.`, ''],
     15: ['elliot', 'suspicious', `So they completely stop charging for the software itself at the top tier?`, '?'],
     16: ['maya', 'explaining', `Precisely. They shift the invoice away from lines of code and price directly against the economic outcome the software engineers.`, ''],
-    17: ['elliot', 'awe', `Wait... so those four separate prices aren't a random list. They are a single, continuous psychological pipeline?`, '!'],
-    18: ['maya', 'cheeky', `Exactly. Problem ➔ Usage ➔ Scale ➔ Outcome.`, '✦'],
-    19: ['elliot', 'calm', `Ah, now I see. The more measurable and undeniable the financial proof becomes, the closer they can move their price to the actual value created.`, ''],
-    20: ['maya', 'explaining', `That is the entire ladder. Uncertainty falls, confidence scales, and the monetization framework aligns perfectly with the merchant's win.`, ''],
     21: ['elliot', 'calm', `I was looking for a way to recover revenue lost to chargebacks.`, ''],
     22: ['elliot', 'awe', `I finally saw how much I was losing to chargebacks, for free.`, '!'],
     23: ['elliot', 'contempt', `Then I saw the $0.20 transaction fee.`, ''],
@@ -805,10 +749,6 @@ class Component extends DCLogic {
   14: ['the money Chargeflow actually recovers'],
   15: ['stop charging for the software itself'],
   16: ['economic outcome the software engineers'],
-  17: ['single, continuous psychological pipeline'],
-  18: ['Problem ➔ Usage ➔ Scale ➔ Outcome'],
-  19: ['closer they can move their price to the actual value created'],
-  20: ["monetization framework aligns perfectly with the merchant's win"],
   21: ['recover revenue lost to chargebacks'],
   22: ['for free'],
   23: ['$0.20 transaction fee'],
@@ -904,16 +844,13 @@ class Component extends DCLogic {
       atStart: raw <= 0 ? '1' : '0', atEnd: raw >= this.TOTAL ? '1' : '0',
       navNext: () => window.scrollTo({ top: Math.min(this.TOTAL, raw + 1) * window.innerHeight, behavior: 'smooth' }),
       navPrev: () => window.scrollTo({ top: Math.max(0, raw - 1) * window.innerHeight, behavior: 'smooth' }),
-      cam: s >= 27 ? 'journey' : mapOn ? 'mini' : s >= 17 && s <= 20 ? 'wide' : focus === 1 ? 'c1' : focus === 2 ? 'c2' : focus === 3 ? 'c3' : focus === 4 ? 'c4' : 'wide',
+      cam: s >= 27 ? 'journey' : mapOn ? 'mini' : focus === 1 ? 'c1' : focus === 2 ? 'c2' : focus === 3 ? 'c3' : focus === 4 ? 'c4' : 'wide',
       anim: String(s % 4), popKey: raw % 2 === 0 ? 'a' : 'b',
       onIntro: raw === 0 ? '1' : '0', onContext: ctx ? '1' : '0',
       ctxAdvance: () => window.scrollTo({ top: 2 * window.innerHeight, behavior: 'smooth' }),
       counter: Math.max(1, raw) + ' / ' + this.TOTAL,
       progress: Math.round((raw / this.TOTAL) * 100) + '%',
-      onShell: ctx || s >= 27 || (s >= 17 && s <= 20) ? '0' : '1',
-      onDiagram: s >= 17 && s <= 20 ? '1' : '0', onDiagramHl: '0',
-      dgHlAxis: s >= 19 ? '1' : '0', dgHlNode: '0', dgCaption: s >= 19 ? '1' : '0',
-      dg1: s >= 17 ? '1' : '0',
+      onShell: ctx || s >= 27 ? '0' : '1',
       onProgressLine: '0',
       jDimAll: 1, jWidth: s >= 27 ? '62%' : '46%',
       jNode1: s >= 22 ? '1' : '0', jNode2: s >= 23 ? '1' : '0', jNode3: s >= 24 ? '1' : '0', jNode4: s >= 25 ? '1' : '0', jNode5: s >= 26 ? '1' : '0',
