@@ -223,10 +223,10 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
 @media (max-width:1024px) {
   [data-cam="mini"][data-cam] [data-shell], [data-cam="mini"][data-cam] [data-hot] { opacity:0 !important; visibility:hidden !important; }
   [data-cam="mini"] [data-r="summaryhead"], [data-cam="journey"] [data-r="summaryhead"] { top:14% !important; bottom:auto !important; left:5% !important; width:52% !important; font-size:20px !important; z-index:44 !important; }
-  [data-stage="27"] [data-r="journey"] { left:4% !important; width:92% !important; top:20% !important; height:17% !important; }
-  [data-stage="27"] [data-law][data-law] { left:4% !important; right:4% !important; width:auto !important; top:40% !important; bottom:30% !important; height:auto !important; max-height:none !important; overflow:visible !important; animation:none !important; transform:none !important; opacity:1 !important; }
-  [data-stage="27"] [data-law] [data-line] div { font-size:17px !important; }
-  [data-stage="27"] [data-law] [data-line] p { font-size:13px !important; margin-top:6px !important; }
+  [data-stage="28"] [data-r="journey"] { left:4% !important; width:92% !important; top:20% !important; height:17% !important; }
+  [data-stage="28"] [data-law][data-law] { left:4% !important; right:4% !important; width:auto !important; top:40% !important; bottom:30% !important; height:auto !important; max-height:none !important; overflow:visible !important; animation:none !important; transform:none !important; opacity:1 !important; }
+  [data-stage="28"] [data-law] [data-line] div { font-size:17px !important; }
+  [data-stage="28"] [data-law] [data-line] p { font-size:13px !important; margin-top:6px !important; }
 }
 @media (max-width:700px) {
 
@@ -578,7 +578,7 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
             <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">GTM LAW 4: When the outcome is measurable, price closer to the outcome.</div>
             <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">With 25% of recovered revenue, Chargeflow no longer needs to anchor the price to software usage. <span>The price is tied directly to the economic result it creates</span>.</p>
           </div>
-          <div data-line="" data-on="{{ on27 }}">
+          <div data-line="" data-on="{{ on28 }}">
             <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">The GTM Lesson</div>
             <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">Chargeflow doesn't have four unrelated pricing models. It progressively changes what the customer is paying for.<br><br>As the customer moves forward, uncertainty falls, confidence rises, and <span>pricing moves closer to the value being created</span>.</p>
           </div>
@@ -683,19 +683,19 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
   
     </div>
   </div>
-  <div style="height:3500vh;"></div>
+  <div style="height:3600vh;"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1600,&quot;height&quot;:900},&quot;artifactMotion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;settle&quot;,&quot;snap&quot;],&quot;default&quot;:&quot;settle&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Board feel&quot;}}">
 class Component extends DCLogic {
   state = { stage: 0, typing: false, introStep: 0 };
-  TOTAL = 33;
-  LAW_AFTER = [6, 10, 14, 16, 27];
+  TOTAL = 34;
+  LAW_AFTER = [6, 10, 14, 16, 28];
   frameFor(raw) {
     if (raw <= 1) return { beat: 1, law: false };
     const frame = raw - 1;
     let position = 0;
-    for (let beat = 1; beat <= 27; beat++) {
+    for (let beat = 1; beat <= 28; beat++) {
       position++;
       if (frame === position) return { beat, law: false };
       if (this.LAW_AFTER.indexOf(beat) >= 0) {
@@ -703,7 +703,7 @@ class Component extends DCLogic {
         if (frame === position) return { beat, law: true };
       }
     }
-    return { beat: 27, law: true };
+    return { beat: 28, law: true };
   }
   componentDidMount() {
     document.querySelectorAll('video').forEach(video => {
@@ -750,35 +750,37 @@ class Component extends DCLogic {
     elliot: { name: 'ELLIOT', role: '', tint: '#FFF0C2', paper: '#FDF5A3', accent: '#FFE86B', seed: 'cf-elliot', head: 'short4', acc: '' },
     maya: { name: 'MAYA', role: '', tint: '#D6F7E4', paper: '#FFE0B8', accent: '#FFB86B', seed: 'cf-maya', head: 'afro', acc: '&accessories=glasses2&accessoriesProbability=100' }
   };
-  // 11 beats x 2 lines = 22 stages
+  // 14 dialogue beats × 2 lines, plus five dedicated GTM Law beats.
   BEATS = {
-    1:  ['elliot', 'suspicious', '"Wait, What! Why does Chargeflow have four different ways to charge?"', '?'],
-    2:  ['maya', 'explaining', '"Because the customer isn\'t paying for the same thing at every stage."', ''],
-    3:  ['elliot', 'calm', '"So, What\'s the first stage?"', '?'],
-    4:  ['maya', 'explaining', '"$0. They let merchants see how much money they\'re losing to chargebacks before asking them to pay."', ''],
-    5:  ['elliot', 'awe', '"So the free tier is really about discovering the problem?"', '!'],
-    6:  ['maya', 'cheeky', '"Exactly. If the merchant hasn\'t seen the problem yet, even a small price feels like a gamble."', '✦'],
-    7:  ['elliot', 'suspicious', '"Then why $0.20 per transaction?"', '?'],
-    8:  ['maya', 'explaining', '"Because now they\'re actually using Chargeflow. The pricing starts following the workflow."', ''],
-    9:  ['elliot', 'contempt', '"But they still give you 1,000 transactions free."', ''],
-    10: ['maya', 'cheeky', '"Right. They delay the commitment until the customer has experienced the product."', '✦'],
-    11: ['elliot', 'calm', '"And once usage gets meaningful, it\'s $29?"', '?'],
-    12: ['maya', 'explaining', '"Yes. The question shifts from “Should I buy this?” to “Am I getting enough value to keep using it?”"', ''],
-    13: ['elliot', 'concernedFear', '"But then why jump all the way to 25%?"', '?'],
-    14: ['maya', 'explaining', '"Because now the value isn\'t usage. It\'s the money Chargeflow actually recovers."', ''],
-    15: ['elliot', 'suspicious', '"So they\'re no longer charging for the software itself?"', '?'],
-    16: ['maya', 'explaining', '"No, They\'re charging against the outcome the software creates."', ''],
-    17: ['elliot', 'awe', '"Wait. So those four prices are actually one progression?"', '!'],
-    18: ['maya', 'cheeky', '"Exactly: problem → usage → scale → outcome."', '✦'],
-    19: ['elliot', 'calm', '"And as the value becomes easier to prove, the pricing moves closer to it."', ''],
-    20: ['maya', 'explaining', '"That\'s the whole ladder."', ''],
-    21: ['elliot', 'calm', '"I was looking for a way to recover revenue lost to chargebacks."', ''],
-    22: ['elliot', 'awe', '"I finally saw how much I was losing to chargebacks, for free."', '!'],
-    23: ['elliot', 'contempt', '"Then I saw the $0.20 transaction fee."', ''],
-    24: ['elliot', 'calm', '"But the first 1,000 transactions were free, so I could test it without much risk."', ''],
-    25: ['elliot', 'smileBig', '"Once Chargeflow became part of my workflow, $29 felt easier to justify."', ''],
-    26: ['elliot', 'awe', '"Then I saw the 25% recovery model. I only pay more when Chargeflow actually recovers more money."', '✦'],
-    27: ['maya', 'explaining', '"Problem → usage → proven value → outcome. As confidence rises, the price moves closer to the value."', '']
+    1:  ['elliot', 'suspicious', `Wait... why the hell does a single automated fraud tool need four different ways to charge? It looks completely chaotic.`, ''],
+    2:  ['maya', 'explaining', `Because a merchant isn't paying for the same thing at every stage of their lifecycle. They are unbundling confidence.`, ''],
+    3:  ['elliot', 'calm', `Oh, $0 insights? If the audit layer is free forever, what stops a merchant from just sitting on the free tier, checking their leaks, and never upgrading?`, '?'],
+    4:  ['maya', 'explaining', `They don't care. They want merchants to see exactly how much money they are losing before asking them to pay.`, ''],
+    5:  ['elliot', 'awe', `So the free tier isn't a charity—it’s just a way to prove the problem exists?`, '!'],
+    6:  ['maya', 'cheeky', `Exactly. If you can't see the bleeding numbers on your own dashboard yet, even a small price feels like a gamble.`, '✦'],
+    7:  ['elliot', 'suspicious', `Fine, that hooks them. But then they slap you with a $0.20 fee per transaction scan. Why switch metrics out of nowhere?`, '?'],
+    8:  ['maya', 'explaining', `Because now the code is actively running inside their checkout pipeline. The pricing metric starts mimicking their actual daily workflow.`, ''],
+    9:  ['elliot', 'contempt', `But it still says the first 1,000 scans are free. Why give away that much volume if they already completed onboarding?`, ''],
+    10: ['maya', 'cheeky', `To delay the payment checkpoint. They don't ask for a financial commitment until the user has real proof that the product actually works.`, '✦'],
+    11: ['elliot', 'calm', 'And once usage gets meaningful, it\'s $29? But why freeze it to a flat subscription after being transaction-based?', '?'],
+    12: ['maya', 'explaining', `Yes. Because the buying question completely changes from “Should I buy this?” to “Am I getting enough value to keep using it?”`, ''],
+    13: ['elliot', 'concernedFear', `But then why jump all the way to 25%?`, '?'],
+    14: ['maya', 'explaining', `Because now the value isn't usage. It's the money Chargeflow actually recovers.`, ''],
+    15: ['elliot', 'suspicious', `So they completely stop charging for the software itself at the top tier?`, '?'],
+    16: ['maya', 'explaining', `Precisely. They shift the invoice away from lines of code and price directly against the economic outcome the software engineers.`, ''],
+    17: ['elliot', 'awe', `Wait... so those four separate prices aren't a random list. They are a single, continuous psychological pipeline?`, '!'],
+    18: ['maya', 'cheeky', `Exactly. Problem ➔ Usage ➔ Scale ➔ Outcome.`, '✦'],
+    19: ['elliot', 'calm', `Ah, now I see. The more measurable and undeniable the financial proof becomes, the closer they can move their price to the actual value created.`, ''],
+    20: ['maya', 'explaining', `That is the entire ladder. Uncertainty falls, confidence scales, and the monetization framework aligns perfectly with the merchant's win.`, ''],
+    21: ['elliot', 'calm', `I was looking for a way to recover revenue lost to chargebacks.`, ''],
+    22: ['elliot', 'awe', `I finally saw how much I was losing to chargebacks, for free.`, '!'],
+    23: ['elliot', 'contempt', `Then I saw the $0.20 transaction fee.`, ''],
+    24: ['elliot', 'calm', `But the first 1,000 transactions were free, so I could test it without much risk.`, ''],
+    25: ['elliot', 'smileBig', `Once Chargeflow became part of my workflow, $29 felt easier to justify.`, ''],
+    26: ['elliot', 'awe', `Then I saw the 25% recovery model. I only pay more when Chargeflow actually recovers more money.`, '✦'],
+    27: ['elliot', 'suspicious', `So the ultimate lesson isn't just to use "standard success-based pricing".`, ''],
+    28: ['maya', 'explaining', `The lesson is to never force an upfront cost on an unproven value. You move your price closer to the outcome only as that outcome becomes completely visible.`, '']
+
   };
   FACE_COMBOS = ['elliot-awe','elliot-calm','elliot-concernedFear','elliot-contempt','elliot-rage','elliot-smileBig','elliot-suspicious','marcus-calm','marcus-concerned','marcus-driven','maya-cheeky','maya-explaining','priya-awe','priya-blank','priya-calm','priya-concerned'];
   faceFlags(key) {
@@ -787,17 +789,35 @@ class Component extends DCLogic {
     return out;
   }
   HIGHLIGHTS = {
-    1: ['four different ways to charge'], 2: ['the same thing at every stage'],
-    4: ['$0'], 6: ['even a small price feels like a gamble'],
-    7: ['$0.20 per transaction'], 8: ['following the workflow'], 9: ['1,000 transactions free'],
-    10: ['delay the commitment'], 11: ['$29'], 12: ['Am I getting enough value to keep using it?'],
-    13: ['25%'], 14: ['the money Chargeflow actually recovers'], 16: ['the outcome the software creates'],
-    18: ['problem → usage → scale → outcome'], 19: ['the pricing moves closer to it'],
-    21: ['recover revenue lost to chargebacks'],
-    22: ['for free'], 23: ['$0.20 transaction fee'], 24: ['1,000 transactions were free'],
-    25: ['$29 felt easier to justify'], 26: ['25% recovery model'],
-    27: ['the price moves closer to the value']
-  };
+  1: ['four different ways to charge'],
+  2: ['the same thing at every stage'],
+  3: ['$0 insights'],
+  4: ['money they are losing'],
+  5: ['prove the problem exists'],
+  6: ['even a small price feels like a gamble'],
+  7: ['$0.20 fee per transaction scan'],
+  8: ['mimicking their actual daily workflow'],
+  9: ['1,000 scans are free'],
+  10: ['delay the payment checkpoint'],
+  11: ['$29'],
+  12: ['Am I getting enough value to keep using it?'],
+  13: ['25%'],
+  14: ['the money Chargeflow actually recovers'],
+  15: ['stop charging for the software itself'],
+  16: ['economic outcome the software engineers'],
+  17: ['single, continuous psychological pipeline'],
+  18: ['Problem ➔ Usage ➔ Scale ➔ Outcome'],
+  19: ['closer they can move their price to the actual value created'],
+  20: ["monetization framework aligns perfectly with the merchant's win"],
+  21: ['recover revenue lost to chargebacks'],
+  22: ['for free'],
+  23: ['$0.20 transaction fee'],
+  24: ['1,000 transactions were free'],
+  25: ['$29 felt easier to justify'],
+  26: ['25% recovery model'],
+  27: ['use standard success-based pricing'],
+  28: ['move your price closer to the outcome']
+};
   scribble(ph) {
     const blob = React.createElement('path', {
       key: 'blob', fill: '#f472b6',
@@ -911,7 +931,7 @@ class Component extends DCLogic {
       onNote3: on(3), onNote5: on(5), onNote15: on(15),
       onIntegration: inSet([5, 6]),
       onSubNote: '0',
-      onAct1: range(1, 6), onAct2: range(7, 10), onAct3: range(11, 12), onAct4: range(13, 18), onAct5: range(19, 27), onLayerHead: (s >= 1 && s <= 16) || s >= 21 ? '1' : '0',
+      onAct1: range(1, 6), onAct2: range(7, 10), onAct3: range(11, 12), onAct4: range(13, 18), onAct5: range(19, 28), onLayerHead: (s >= 1 && s <= 16) || s >= 21 ? '1' : '0',
       dim1: dim(1), dim2: dim(2), dim3: dim(3), dim4: dim(4),
       glow1: glow(1), glow2: glow(2), glow3: glow(3), glow4: glow(4),
       ...this.hotspot(s)
