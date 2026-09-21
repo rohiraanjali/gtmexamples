@@ -28,18 +28,38 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
 [data-cam="c3"] [data-shell] { transform:scale(1.15) translate(-7%, 0); }
 [data-cam="c4"] [data-shell] { transform:scale(1.15) translate(-14%, 0); }
 [data-cam="journey"] [data-shell] { transform:translate(38%, -4%) scale(.66); }
+[data-cam="mini"] [data-shell] { transform:scale(.68) translate(68.3%, 0); transform-origin:50% 0%; }
 [data-cam="journey"] [data-cursor="2"] { transform:translate(4vw, 74vh); }
 [data-cam="journey"] [data-cursor="3"] { transform:translate(62vw, 3vh); }
 [data-anim="1"] [data-card][data-on="1"] { animation:enterSlide .55s cubic-bezier(.2,.9,.3,1.3) both; }
 [data-anim="2"] [data-card][data-on="1"] { animation:enterDrop .55s cubic-bezier(.18,.9,.28,1.4) both; }
 [data-anim="3"] [data-card][data-on="1"] { animation:enterPop .5s cubic-bezier(.2,.9,.3,1.5) both; }
 [data-anim="0"] [data-card][data-on="1"] { animation:enterSwing .6s cubic-bezier(.2,.9,.3,1.35) both; }
-[data-law][data-on="1"] { animation:enterDrop .6s cubic-bezier(.18,.9,.28,1.4) both; }
+[data-law][data-on="1"] { animation:enterDrop .45s cubic-bezier(.18,.9,.28,1.4) both; }
+[data-law][data-on="0"] { animation:none; }
 [data-law]{max-height:89vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(24,24,27,.35) transparent}
 [data-law] [data-line]{padding:.72vw .8vw .82vw;border:1px solid rgba(63,74,90,.22);border-radius:10px;background:#CFE0FB;box-shadow:0 10px 24px rgba(0,0,0,.2)}
 [data-law] [data-line]>div{font-size:clamp(18px,1.35vw,26px)!important;line-height:1.16!important;letter-spacing:-.01em}
 [data-law] [data-line] p{margin:.48vw 0 0!important;font-size:clamp(14px,1.03vw,20px)!important;line-height:1.48!important;text-align:left;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:pretty}
 [data-law] [data-line] p span{display:inline!important;white-space:normal!important}
+[data-hl][data-on="1"] { background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:2px; }
+@keyframes dgIn { from { opacity:0; transform:translateY(14px) scale(.94); } to { opacity:1; transform:none; } }
+[data-dgrow][data-on="1"] > * { animation:dgIn .46s cubic-bezier(.2,.9,.3,1.4) both; }
+[data-dgrow][data-on="1"] > *:nth-child(1) { animation-delay:.05s; }
+[data-dgrow][data-on="1"] > *:nth-child(2) { animation-delay:.28s; }
+[data-dgrow][data-on="1"] > *:nth-child(3) { animation-delay:.42s; }
+[data-dgrow][data-on="1"] > *:nth-child(4) { animation-delay:.65s; }
+[data-dgrow][data-on="1"] > *:nth-child(5) { animation-delay:.79s; }
+[data-dgrow][data-on="1"] > *:nth-child(6) { animation-delay:1.02s; }
+[data-dgrow][data-on="1"] > *:nth-child(7) { animation-delay:1.16s; }
+[data-motion="snap"] [data-dgrow][data-on="1"] > * { animation:none !important; }
+[data-hl2] { opacity:0; transition:opacity .4s ease; }
+[data-hl2][data-on="1"] { opacity:1; }
+[data-hl2][data-on="1"] rect { animation:hlPulse 2.4s ease-in-out infinite; }
+@keyframes ctxWordIn { from { opacity:0; transform:translateY(16px); filter:blur(4px); } to { opacity:1; transform:none; filter:none; } }
+[data-ctxwords][data-on="1"] [data-w] { animation:ctxWordIn .42s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes ctxArrowIn { to { opacity:1; } }
+@keyframes hlPulse { 0%,100% { opacity:.55; } 50% { opacity:1; } }
 [data-cursor] { transition:transform 1.2s cubic-bezier(.4,.05,.2,1); pointer-events:none; }
 [data-cursor="2"] { transform:translate(10vw, 58vh); }
 [data-cam="c2"] [data-cursor="2"] { transform:translate(86vw, 60vh); }
@@ -47,6 +67,19 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
 [data-motion="snap"] [data-card][data-on="1"], [data-motion="snap"] [data-law][data-on="1"], [data-motion="snap"] [data-line][data-on="1"], [data-motion="snap"] [data-mark][data-on="1"] { animation:none; }
 [data-motion="snap"] [data-shell] { transition:none; }
 [data-msg="live"] { animation:msgIn .5s cubic-bezier(.2,.9,.3,1.35) both; }
+@keyframes avatarPopA { 0% { transform:translateY(1.6vw) rotate(-7deg) scale(.82); opacity:.2; } 55% { transform:translateY(-.5vw) rotate(3deg) scale(1.07); opacity:1; } 78% { transform:translateY(.15vw) rotate(-1.5deg) scale(.985); } 100% { transform:none; opacity:1; } }
+@keyframes avatarPopB { 0% { transform:translateY(1.6vw) rotate(-7deg) scale(.82); opacity:.2; } 55% { transform:translateY(-.5vw) rotate(3deg) scale(1.07); opacity:1; } 78% { transform:translateY(.15vw) rotate(-1.5deg) scale(.985); } 100% { transform:none; opacity:1; } }
+@keyframes cuePopA { 0% { opacity:0; transform:translateY(1.1vw) scale(.96); filter:blur(3px); } 100% { opacity:1; transform:none; filter:none; } }
+@keyframes cuePopB { 0% { opacity:0; transform:translateY(1.1vw) scale(.96); filter:blur(3px); } 100% { opacity:1; transform:none; filter:none; } }
+@keyframes cueBarPopA { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes cueBarPopB { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+[data-pop="a"] [data-speaker] { animation:avatarPopA .54s cubic-bezier(.2,.9,.28,1.5) both, avatarBob 3.4s ease-in-out .54s infinite !important; }
+[data-pop="b"] [data-speaker] { animation:avatarPopB .54s cubic-bezier(.2,.9,.28,1.5) both, avatarBob 3.4s ease-in-out .54s infinite !important; }
+[data-pop="a"] [data-r="cue"] { animation:cuePopA .42s cubic-bezier(.2,.9,.3,1.3) .06s both !important; }
+[data-pop="b"] [data-r="cue"] { animation:cuePopB .42s cubic-bezier(.2,.9,.3,1.3) .06s both !important; }
+[data-pop="a"] [data-r="cuebar"] { transform-origin:left center; animation:cueBarPopA .42s cubic-bezier(.3,.9,.3,1) .1s both !important; }
+[data-pop="b"] [data-r="cuebar"] { transform-origin:left center; animation:cueBarPopB .42s cubic-bezier(.3,.9,.3,1) .1s both !important; }
+[data-motion="snap"] [data-speaker], [data-motion="snap"] [data-r="cue"], [data-motion="snap"] [data-r="cuebar"] { animation:none !important; }
 [data-ring="1"] { animation:ring 1.6s ease-out infinite; }
 [data-ring="0"] { display:none; }
 [data-expr][data-kind="cloud"][data-expr="cloud"], [data-expr][data-kind="quest"][data-expr="quest"], [data-expr][data-kind="excl"][data-expr="excl"] { display:block !important; }
@@ -111,12 +144,15 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
 [data-stage="0"] [data-r="nav"] { display:none !important; }
 @media (max-width:1024px) {
   [data-cursor] { display:none !important; }
-  [data-r="anno"]:not([data-keep]) { display:none !important; }
-  [data-r="anno"][data-keep] { display:none !important; }
+  [data-r="anno"] { display:none !important; }
+  [data-r="sticky"] { left:4% !important; right:auto !important; top:auto !important; bottom:33% !important; width:44% !important; }
+  [data-r="sticky"] { font-size:17px !important; }
   [data-r="anno"][data-keep] { left:6% !important; top:auto !important; bottom:30% !important; width:52% !important; }
   [data-r="anno"][data-keep] svg { display:none !important; }
   [data-r="anno"][data-keep] > span { font-size:17px !important; }
   [data-cam="journey"] [data-shell] { opacity:0 !important; visibility:hidden !important; }
+  [data-cam="journey"] [data-hot] { opacity:0 !important; visibility:hidden !important; }
+
   [data-r="scrollcue"], [data-r="beatlabel"] { display:none !important; }
   [data-r="cue"] span svg, [data-law] [data-line] p span svg { display:none !important; }
   [data-r="cue"] span, [data-law] [data-line] p span, [data-r="anno"][data-keep] > span > span { display:inline !important; padding:.04em .16em !important; border-radius:3px; background:rgba(244,114,182,.3); -webkit-box-decoration-break:clone; box-decoration-break:clone; }
@@ -132,6 +168,7 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
   [data-row="micro"] [data-shell] { transform-origin:50% 50% !important; }
   [data-row="features"] [data-shell] { transform-origin:50% 71.5% !important; }
   [data-row="badge"] [data-shell] { transform-origin:50% 91.5% !important; }
+  [data-cam="mini"][data-row] [data-shell] { transform-origin:50% 0% !important; }
 }
 @media (min-width:701px) and (max-width:1024px) {
   [data-shell] { left:6% !important; width:88% !important; top:7% !important; }
@@ -142,8 +179,12 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
   [data-r="layerpaper"] { font-size:19px !important; padding:18px 16px 13px !important; }
   [data-r="clip"] { width:26px !important; height:44px !important; top:-20px !important; }
   [data-bar] { padding:20px 84px 26px 22px !important; gap:14px !important; flex-direction:row !important; }
+  [data-bar][data-side="r"] { padding:20px 22px 26px 84px !important; flex-direction:row-reverse !important; }
   [data-r="cuecol"] { text-align:left !important; }
+  [data-bar][data-side="r"] [data-r="cuecol"] { text-align:right !important; }
+  [data-bar][data-side="r"] [data-r="meta"] { justify-content:flex-end !important; }
   [data-r="cuebar"] { margin-left:0 !important; }
+  [data-bar][data-side="r"] [data-r="cuebar"] { margin-left:auto !important; }
   [data-speaker] { width:104px !important; height:128px !important; margin-bottom:-6px !important; }
   [data-speaker] svg[data-kind] { width:52px !important; height:26px !important; top:12px !important; }
   [data-speaker] div[data-kind] { font-size:26px !important; top:4px !important; }
@@ -179,16 +220,31 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
   [data-r="cue"] { font-size:18px !important; }
   [data-speaker] { width:84px !important; height:104px !important; }
 }
+@media (max-width:1024px) {
+  [data-cam="mini"][data-cam] [data-shell], [data-cam="mini"][data-cam] [data-hot] { opacity:0 !important; visibility:hidden !important; }
+  [data-cam="mini"] [data-r="summaryhead"], [data-cam="journey"] [data-r="summaryhead"] { top:14% !important; bottom:auto !important; left:5% !important; width:52% !important; font-size:20px !important; z-index:44 !important; }
+  [data-stage="27"] [data-r="journey"] { left:4% !important; width:92% !important; top:20% !important; height:17% !important; }
+  [data-stage="27"] [data-law][data-law] { left:4% !important; right:4% !important; width:auto !important; top:40% !important; bottom:30% !important; height:auto !important; max-height:none !important; overflow:visible !important; animation:none !important; transform:none !important; opacity:1 !important; }
+  [data-stage="27"] [data-law] [data-line] div { font-size:17px !important; }
+  [data-stage="27"] [data-law] [data-line] p { font-size:13px !important; margin-top:6px !important; }
+}
 @media (max-width:700px) {
+
   [data-r="stage"] { height:100dvh !important; }
+  [data-cam="mini"] [data-r="summaryhead"], [data-cam="journey"] [data-r="summaryhead"] { top:14% !important; bottom:auto !important; left:6% !important; width:78% !important; font-size:18px !important; line-height:1.15 !important; }
   [data-shell] { --k:2.3 !important; left:3% !important; width:94% !important; top:13% !important; border-radius:8px !important; }
   [data-r="pointer"] { left:auto !important; right:5% !important; }
   [data-r="pointer"] svg { width:calc(17px / var(--k)) !important; height:calc(23px / var(--k)) !important; }
   [data-r="pointer"] span { font-size:calc(11px / var(--k)) !important; margin-top:calc(12px / var(--k)) !important; padding:calc(3px / var(--k)) calc(8px / var(--k)) !important; }
   [data-r="layerhead"] { left:5% !important; top:6.4% !important; width:74% !important; }
+  [data-r="sticky"] { display:none !important; }
   [data-r="layerpaper"] { font-size:15px !important; padding:11px 12px 9px !important; }
   [data-r="clip"] { width:15px !important; height:26px !important; top:-13px !important; left:12% !important; }
   [data-bar] { padding:14px 74px 18px 14px !important; flex-direction:row !important; gap:10px !important; }
+  [data-bar][data-side="r"] { padding:14px 14px 18px 74px !important; flex-direction:row-reverse !important; }
+  [data-bar][data-side="r"] [data-r="cuecol"] { text-align:right !important; }
+  [data-bar][data-side="r"] [data-r="meta"] { justify-content:flex-end !important; }
+  [data-bar][data-side="r"] [data-r="cuebar"] { margin-left:auto !important; margin-right:0 !important; }
   [data-speaker] { width:62px !important; height:78px !important; margin-bottom:-3px !important; }
   [data-speaker] svg[data-kind] { width:34px !important; height:17px !important; top:8px !important; }
   [data-speaker] div[data-kind] { font-size:17px !important; top:2px !important; }
@@ -226,7 +282,7 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
 </style>
 </helmet>
 <div style="position:relative; background:#080B09;">
-  <div data-r="stage" data-row="{{ hotRow }}" data-stage="{{ stage }}" data-cam="{{ cam }}" data-anim="{{ anim }}" data-motion="{{ motion }}" style="position:sticky; top:0; height:100vh; width:100%; overflow:hidden; background:#080B09; font-family:'Inter', sans-serif;">
+  <div data-r="stage" data-pop="{{ popKey }}" data-row="{{ hotRow }}" data-stage="{{ stage }}" data-cam="{{ cam }}" data-anim="{{ anim }}" data-motion="{{ motion }}" style="position:sticky; top:0; height:100vh; width:100%; overflow:hidden; background:#080B09; font-family:'Inter', sans-serif;">
     <video data-bg="" autoplay muted loop playsinline preload="auto" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_015952_e1deeb12-8fb7-4071-a42a-60779fc64ab6.mp4" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.14; filter:saturate(.3) brightness(.9); pointer-events:none;"></video>
     <div style="position:absolute; inset:0; background:rgba(8,11,9,.55); backdrop-filter:blur(40px);"></div>
     <div style="position:absolute; inset:-4%; background-color:transparent; background-image:linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px), radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px); background-size:8vw 8vw, 8vw 8vw, 24px 24px;"></div>
@@ -266,6 +322,10 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
         <div data-glow="{{ glow2 }}" style="color:#4FA8FF; position:absolute; left:30.1%; top:9%; width:20%; height:87%; border-radius:.6vw; border:.16vw solid #4FA8FF; opacity:0; pointer-events:none;"></div>
         <div data-glow="{{ glow3 }}" style="color:#34D399; position:absolute; left:50.1%; top:9%; width:20%; height:87%; border-radius:.6vw; border:.16vw solid #34D399; opacity:0; pointer-events:none;"></div>
         <div data-glow="{{ glow4 }}" style="color:#B388FF; position:absolute; left:70.2%; top:9%; width:20%; height:87%; border-radius:.6vw; border:.16vw solid #B388FF; opacity:0; pointer-events:none;"></div>
+        <div data-artifact="" data-on="{{ onProgressLine }}" style="position:absolute; left:12%; top:26.4%; width:76%; height:1.1%; pointer-events:none;">
+          <div style="position:absolute; left:0; top:0; width:100%; height:100%; background:#fbcfe8; mix-blend-mode:lighten; opacity:.35; border-radius:999px; transform-origin:left center; animation:sweep 1.1s cubic-bezier(.3,.9,.3,1) both;"></div>
+          <div style="position:absolute; right:-.2%; top:-150%; width:3.4%; aspect-ratio:1; border-top:.16vw solid #fbcfe8; border-right:.16vw solid #fbcfe8; transform:rotate(45deg); mix-blend-mode:lighten; opacity:.35; animation:cueIn .4s ease-out .95s both;"></div>
+        </div>
         <div data-hot="{{ hotKey }}" data-artifact="" data-on="{{ hotOn }}" style="position:absolute; left:{{ fx }}; top:{{ fy }}; width:{{ fw }}; height:{{ fh }}; transition:left .8s cubic-bezier(.4,.05,.2,1), top .8s cubic-bezier(.4,.05,.2,1), width .8s ease, height .8s ease;">
           <div style="position:absolute; left:-1%; top:6%; width:102%; height:88%; background:{{ hlColor }}; opacity:.38; border-radius:2px; transform-origin:left center; animation:sweep .5s cubic-bezier(.3,.9,.3,1) both;"></div>
           <div data-r="pointer" style="position:absolute; left:90%; top:50%; display:flex; align-items:flex-start; gap:.25vw; pointer-events:none; animation:cursorInY .45s cubic-bezier(.2,.9,.3,1.3) .28s both;">
@@ -289,6 +349,48 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
     <div data-r="anno" data-artifact="" data-on="{{ onSubNote }}" style="position:absolute; right:2%; top:44%; width:15%;">
       <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.45vw; line-height:1.25; color:#B388FF; text-shadow:0 2px 8px rgba(0,0,0,.65);">1 free ➔ 3 paid. Every paid card reads as an upgrade, not a purchase.</div>
     </div>
+    <div data-artifact="" data-on="{{ onDiagram }}" style="position:absolute; left:7%; right:7%; top:17%; bottom:29%; display:flex; align-items:center; justify-content:center; overflow:visible;">
+      <div data-artifact="" data-on="{{ dg1 }}" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:clamp(12px,1.5vw,26px);">
+        <div data-dgrow="" data-artifact="" data-on="{{ dg1 }}" style="width:100%; display:flex; align-items:flex-start; justify-content:center; gap:clamp(6px,.9vw,18px);">
+          <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5vw; align-items:stretch; transform:rotate(-1.1deg);">
+            <div style="border:2px solid #FFE86B; border-radius:10px; padding:clamp(8px,1vw,18px) clamp(6px,.8vw,14px); background:rgba(0,0,0,.35); box-shadow:0 10px 26px -14px rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; gap:.35vw;">
+              <div style="font-family:'Caveat', cursive; font-weight:700; font-size:clamp(21px,2.4vw,42px); line-height:1; color:#E8EAED; letter-spacing:.01em;">PROBLEM</div>
+              <div style="font-family:'Architects Daughter', cursive; font-size:clamp(17px,1.8vw,31px); line-height:1; color:#FFE86B;">$0</div>
+            </div>
+            <div style="font-family:'Architects Daughter', cursive; font-size:clamp(12px,1.15vw,20px); line-height:1.2; color:rgba(232,234,237,.62); text-align:center;">Sees the leak</div>
+          </div>
+          <div style="flex:0 0 auto; align-self:flex-start; margin-top:clamp(14px,1.5vw,28px); font-family:'Caveat', cursive; font-weight:700; font-size:clamp(18px,1.9vw,34px); line-height:1; color:rgba(255,255,255,.45);">→</div>
+          <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5vw; align-items:stretch; transform:rotate(.9deg);">
+            <div style="border:2px solid #FF7BD5; border-radius:10px; padding:clamp(8px,1vw,18px) clamp(6px,.8vw,14px); background:rgba(0,0,0,.35); box-shadow:0 10px 26px -14px rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; gap:.35vw;">
+              <div style="font-family:'Caveat', cursive; font-weight:700; font-size:clamp(21px,2.4vw,42px); line-height:1; color:#E8EAED; letter-spacing:.01em;">USAGE</div>
+              <div style="font-family:'Architects Daughter', cursive; font-size:clamp(17px,1.8vw,31px); line-height:1; color:#FF7BD5;">$0.20</div>
+            </div>
+            <div style="font-family:'Architects Daughter', cursive; font-size:clamp(12px,1.15vw,20px); line-height:1.2; color:rgba(232,234,237,.62); text-align:center;">Tries it safely</div>
+          </div>
+          <div style="flex:0 0 auto; align-self:flex-start; margin-top:clamp(14px,1.5vw,28px); font-family:'Caveat', cursive; font-weight:700; font-size:clamp(18px,1.9vw,34px); line-height:1; color:rgba(255,255,255,.45);">→</div>
+          <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5vw; align-items:stretch; transform:rotate(-.7deg);">
+            <div style="border:2px solid #B388FF; border-radius:10px; padding:clamp(8px,1vw,18px) clamp(6px,.8vw,14px); background:rgba(0,0,0,.35); box-shadow:0 10px 26px -14px rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; gap:.35vw;">
+              <div style="font-family:'Caveat', cursive; font-weight:700; font-size:clamp(21px,2.4vw,42px); line-height:1; color:#E8EAED; letter-spacing:.01em;">SCALE</div>
+              <div style="font-family:'Architects Daughter', cursive; font-size:clamp(17px,1.8vw,31px); line-height:1; color:#B388FF;">$29</div>
+            </div>
+            <div style="font-family:'Architects Daughter', cursive; font-size:clamp(12px,1.15vw,20px); line-height:1.2; color:rgba(232,234,237,.62); text-align:center;">Relies on it</div>
+          </div>
+          <div style="flex:0 0 auto; align-self:flex-start; margin-top:clamp(14px,1.5vw,28px); font-family:'Caveat', cursive; font-weight:700; font-size:clamp(18px,1.9vw,34px); line-height:1; color:rgba(255,255,255,.45);">→</div>
+          <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5vw; align-items:stretch; transform:rotate(1.2deg);">
+            <div style="border:2px solid #7CF5C8; border-radius:10px; padding:clamp(8px,1vw,18px) clamp(6px,.8vw,14px); background:rgba(0,0,0,.35); box-shadow:0 10px 26px -14px rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; gap:.35vw;">
+              <div style="font-family:'Caveat', cursive; font-weight:700; font-size:clamp(21px,2.4vw,42px); line-height:1; color:#E8EAED; letter-spacing:.01em;">OUTCOME</div>
+              <div style="font-family:'Architects Daughter', cursive; font-size:clamp(17px,1.8vw,31px); line-height:1; color:#7CF5C8;">25%</div>
+            </div>
+            <div style="font-family:'Architects Daughter', cursive; font-size:clamp(12px,1.15vw,20px); line-height:1.2; color:rgba(232,234,237,.62); text-align:center;">Shares the win</div>
+          </div>
+        </div>
+        <div data-artifact="" data-on="{{ dgCaption }}" style="width:82%; height:2px; border-radius:999px; background:repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 13px, transparent 13px 24px); transform:rotate(-.4deg);"></div>
+        <div data-artifact="" data-on="{{ dgCaption }}" style="font-family:'Architects Daughter', cursive; font-size:clamp(16px,1.6vw,28px); line-height:1.3; color:#E8EAED; text-align:center; text-shadow:0 2px 10px rgba(0,0,0,.8); transform:rotate(-.3deg);"><span data-hl="" data-on="{{ dgHlAxis }}">Price moves closer to value as value becomes clearer.</span></div>
+      </div>
+    </div>
+    <div data-r="sticky" data-artifact="" data-on="{{ onNote3 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(-2deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#FFE86B; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">Traditional dispute agencies only block fraud <em style="font-style:italic;">after</em> money is lost — and building internal manual tools causes massive engineering team fatigue.</div>
+    <div data-r="sticky" data-artifact="" data-on="{{ onNote5 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(1.6deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#FFE86B; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">By removing the upfront credit card wall and pulling data instantly via Stripe, this frictionless intake valve captures <span style="background:rgba(244,114,182,.38); mix-blend-mode:lighten; border-radius:3px; padding:0 .12em;">3X more successful team activation events</span>.</div>
+    <div data-r="sticky" data-artifact="" data-on="{{ onNote15 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(-1.4deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#7CF5C8; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">A 25% take-rate sounds high, but because the penalty fee on failure is literally $0, it completely removes procurement wall resistance.</div>
     <div data-r="anno" data-keep="1" data-artifact="" data-on="{{ onIntegration }}" style="position:absolute; left:15%; top:64%; width:14%; z-index:30;">
       <svg viewBox="0 0 200 100" style="position:absolute; left:36%; top:-90%; width:64%; height:92%; overflow:visible;">
         <g fill="none" stroke="#FFE86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 2px 5px rgba(0,0,0,.6));">
@@ -299,7 +401,22 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
       <span style="font-family:'Caveat', cursive; font-weight:700; font-size:1.6vw; line-height:1.2; color:#FFE86B; text-shadow:0 2px 8px rgba(0,0,0,.65);"><span style="padding:.04em .18em; border-radius:4px; background:rgba(244,114,182,.32); -webkit-box-decoration-break:clone; box-decoration-break:clone;">Instant Stripe/Shopify integration</span></span>
     </div>
 
-    <div data-bar="{{ barKind }}" style="position:absolute; left:0; right:0; bottom:0; padding-top:1.4vw; padding-bottom:1.6vw; padding-left:{{ barPadLeft }}; padding-right:{{ barPadRight }}; background:linear-gradient(180deg, rgba(5,6,5,0) 0%, rgba(5,6,5,.88) 38%, rgba(5,6,5,.97) 100%); display:flex; align-items:flex-end; gap:1.4vw; flex-direction:{{ barDir }}; justify-content:{{ barJustify }}; pointer-events:none;">
+    <div data-artifact="" data-on="{{ onContext }}" onClick="{{ ctxAdvance }}" style="position:absolute; inset:0; z-index:48; background:#080B09; display:flex; align-items:center; justify-content:center; padding:6% 10%; cursor:pointer;">
+      <div style="position:absolute; inset:-4%; background-image:linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px), radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px); background-size:8vw 8vw, 8vw 8vw, 24px 24px;"></div>
+      <div data-ctxwords="" data-artifact="" data-on="{{ onContext }}" style="position:relative; display:flex; flex-direction:column; gap:clamp(14px,1.7vw,32px); max-width:62vw;">
+        <p style="margin:0; display:flex; flex-wrap:wrap; gap:.1em .32em; align-items:baseline; font-family:'Architects Daughter', cursive; font-size:clamp(20px, 1.85vw, 32px); line-height:1.55; color:rgba(232,234,237,.94); text-align:left;"><span data-w="" style="display:inline-block; animation-delay:0.25s;">Chargeflow</span><span data-w="" style="display:inline-block; animation-delay:0.29s;">is</span><span data-w="" style="display:inline-block; animation-delay:0.33s;">an</span><span data-w="" style="display:inline-block; animation-delay:0.37s;">AI-powered</span><span data-w="" style="display:inline-block; animation-delay:0.41s;">chargeback</span><span data-w="" style="display:inline-block; animation-delay:0.45s;">management</span><span data-w="" style="display:inline-block; animation-delay:0.49s;">and</span><span data-w="" style="display:inline-block; animation-delay:0.53s;">prevention</span><span data-w="" style="display:inline-block; animation-delay:0.57s;">platform</span><span data-w="" style="display:inline-block; animation-delay:0.61s;">built</span><span data-w="" style="display:inline-block; animation-delay:0.65s;">for</span><span data-w="" style="display:inline-block; animation-delay:0.69s;">e-commerce</span><span data-w="" style="display:inline-block; animation-delay:0.73s;">merchants,</span><span data-w="" style="display:inline-block; animation-delay:0.77s;">subscription</span><span data-w="" style="display:inline-block; animation-delay:0.81s;">businesses,</span><span data-w="" style="display:inline-block; animation-delay:0.85s;">and</span><span data-w="" style="display:inline-block; animation-delay:0.89s;">online</span><span data-w="" style="display:inline-block; animation-delay:0.93s;">retailers.</span><span data-w="" style="display:inline-block; animation-delay:0.97s;">It</span><span data-w="" style="display:inline-block; animation-delay:1.01s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">automates</span><span data-w="" style="display:inline-block; animation-delay:1.05s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">the</span><span data-w="" style="display:inline-block; animation-delay:1.09s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">entire</span><span data-w="" style="display:inline-block; animation-delay:1.13s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">credit</span><span data-w="" style="display:inline-block; animation-delay:1.17s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">card</span><span data-w="" style="display:inline-block; animation-delay:1.21s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">dispute</span><span data-w="" style="display:inline-block; animation-delay:1.25s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">and</span><span data-w="" style="display:inline-block; animation-delay:1.29s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">recovery</span><span data-w="" style="display:inline-block; animation-delay:1.33s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">process</span><span data-w="" style="display:inline-block; animation-delay:1.37s;">from</span><span data-w="" style="display:inline-block; animation-delay:1.41s;">end</span><span data-w="" style="display:inline-block; animation-delay:1.45s;">to</span><span data-w="" style="display:inline-block; animation-delay:1.49s;">end.</span></p>
+        <p style="margin:0; display:flex; flex-wrap:wrap; gap:.1em .32em; align-items:baseline; font-family:'Architects Daughter', cursive; font-size:clamp(20px, 1.85vw, 32px); line-height:1.55; color:rgba(232,234,237,.94); text-align:left;"><span data-w="" style="display:inline-block; animation-delay:1.53s;">To</span><span data-w="" style="display:inline-block; animation-delay:1.57s;">break</span><span data-w="" style="display:inline-block; animation-delay:1.61s;">down</span><span data-w="" style="display:inline-block; animation-delay:1.65s;">this</span><span data-w="" style="display:inline-block; animation-delay:1.69s;">complex</span><span data-w="" style="display:inline-block; animation-delay:1.73s;">payment</span><span data-w="" style="display:inline-block; animation-delay:1.77s;">friction,</span><span data-w="" style="display:inline-block; animation-delay:1.81s;">Chargeflow</span><span data-w="" style="display:inline-block; animation-delay:1.85s;">engineered</span><span data-w="" style="display:inline-block; animation-delay:1.89s;">a</span><span data-w="" style="display:inline-block; animation-delay:1.93s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">4-tier</span><span data-w="" style="display:inline-block; animation-delay:1.97s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">pricing</span><span data-w="" style="display:inline-block; animation-delay:2.01s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">ladder</span><span data-w="" style="display:inline-block; animation-delay:2.05s;">that</span><span data-w="" style="display:inline-block; animation-delay:2.09s;">unbundles</span><span data-w="" style="display:inline-block; animation-delay:2.13s;">their</span><span data-w="" style="display:inline-block; animation-delay:2.17s;">single</span><span data-w="" style="display:inline-block; animation-delay:2.21s;">core</span><span data-w="" style="display:inline-block; animation-delay:2.25s;">software</span><span data-w="" style="display:inline-block; animation-delay:2.29s;">asset</span><span data-w="" style="display:inline-block; animation-delay:2.33s;">across</span><span data-w="" style="display:inline-block; animation-delay:2.37s;">four</span><span data-w="" style="display:inline-block; animation-delay:2.41s;">distinct</span><span data-w="" style="display:inline-block; animation-delay:2.45s;">lifecycle</span><span data-w="" style="display:inline-block; animation-delay:2.49s;">gates.</span></p>
+        <p style="margin:0; display:flex; flex-wrap:wrap; gap:.1em .32em; align-items:baseline; font-family:'Architects Daughter', cursive; font-size:clamp(20px, 1.85vw, 32px); line-height:1.55; color:rgba(232,234,237,.94); text-align:left;"><span data-w="" style="display:inline-block; animation-delay:2.53s;">Watch</span><span data-w="" style="display:inline-block; animation-delay:2.57s;">how</span><span data-w="" style="display:inline-block; animation-delay:2.61s;">the</span><span data-w="" style="display:inline-block; animation-delay:2.65s;">entire</span><span data-w="" style="display:inline-block; animation-delay:2.69s;">pricing</span><span data-w="" style="display:inline-block; animation-delay:2.73s;">system</span><span data-w="" style="display:inline-block; animation-delay:2.77s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">evolves</span><span data-w="" style="display:inline-block; animation-delay:2.81s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">dynamically</span><span data-w="" style="display:inline-block; animation-delay:2.85s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">as</span><span data-w="" style="display:inline-block; animation-delay:2.89s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">the</span><span data-w="" style="display:inline-block; animation-delay:2.93s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">customer's</span><span data-w="" style="display:inline-block; animation-delay:2.97s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">confidence</span><span data-w="" style="display:inline-block; animation-delay:3.01s; font-family:'Caveat', cursive; font-weight:700; font-size:1.2em; line-height:.9; background:rgba(251,207,232,.35); mix-blend-mode:lighten; border-radius:4px; padding:0 .08em;">builds</span><span data-w="" style="display:inline-block; animation-delay:3.05s;">:</span></p>
+      </div>
+      <div data-ctxarrow="" style="position:absolute; left:50%; top:73%; bottom:auto; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.5vw; opacity:0; animation:ctxArrowIn .5s ease-out 3.39s forwards;">
+        <svg viewBox="0 0 26 38" style="width:1.3vw; height:1.9vw;" fill="none">
+          <rect x="1.5" y="1.5" width="23" height="35" rx="11.5" stroke="rgba(255,255,255,.35)" stroke-width="2.2"></rect>
+          <line x1="13" y1="8" x2="13" y2="14.5" stroke="rgba(255,255,255,.35)" stroke-width="2.4" stroke-linecap="round" style="animation:handWave 1.6s ease-in-out infinite;"></line>
+        </svg>
+        <span style="font-family:'Caveat', cursive; font-weight:700; font-size:1.05vw; color:rgba(255,255,255,.4);">scroll to explore</span>
+      </div>
+    </div>
+    <div data-bar="{{ barKind }}" data-side="{{ barSide }}" style="position:absolute; left:0; right:0; bottom:0; z-index:46; padding-top:1.4vw; padding-bottom:1.6vw; padding-left:{{ barPadLeft }}; padding-right:{{ barPadRight }}; background:linear-gradient(180deg, rgba(5,6,5,0) 0%, rgba(5,6,5,.88) 38%, rgba(5,6,5,.97) 100%); display:flex; align-items:flex-end; gap:1.4vw; flex-direction:{{ barDir }}; justify-content:{{ barJustify }}; pointer-events:none;">
       <div data-speaker="{{ speakerKey }}" style="position:relative; flex:none; width:9vw; height:11vw; align-self:flex-end; margin-bottom:-.6vw; animation:avatarBob 3.4s ease-in-out infinite;">
         <div style="position:absolute; left:50%; bottom:.4vw; width:5.5vw; height:5.5vw; margin-left:-2.75vw; border-radius:50%; background:radial-gradient(circle, {{ accent }} 0%, transparent 72%); filter:blur(2px); animation:avatarGlow 3.4s ease-in-out infinite;"></div>
         <div style="position:absolute; left:50%; bottom:-.2vw; width:4.6vw; height:.8vw; margin-left:-2.3vw; border-radius:50%; background:#000000; filter:blur(3px); animation:avatarShadow 3.4s ease-in-out infinite;"></div>
@@ -343,6 +460,13 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
           <div data-cue="{{ cueKey }}" style="height:100%; background:{{ accent }}; animation:cueBar 1.6s linear both;"></div>
         </div>
       </div>
+    </div>
+    <div data-r="summaryhead" data-artifact="" data-on="{{ onSummaryHead }}" style="position:absolute; left:29%; top:9%; width:34%; font-family:'Caveat', cursive; font-weight:700; font-size:2.1vw; line-height:1.1; color:#FFE86B; text-shadow:0 2px 10px rgba(0,0,0,.8); transform:rotate(-1.4deg);">
+      <span style="position:relative; z-index:1;">Here's a quick summary...</span>
+      <svg viewBox="0 0 340 26" preserveAspectRatio="none" aria-hidden="true" style="position:absolute; left:-1%; bottom:-.62em; width:78%; height:.48em; overflow:visible; pointer-events:none;">
+        <path d="M4 14 C39 5 74 19 110 12 S183 7 222 13 S286 19 335 7" fill="none" stroke="#F472B6" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="380" style="animation:scribbleIn .7s cubic-bezier(.2,.9,.3,1.2) .25s both;"></path>
+        <path d="M8 19 C53 11 82 22 119 16 S192 12 228 18 S289 22 331 12" fill="none" stroke="#FBCFE8" stroke-width="2" stroke-linecap="round" stroke-dasharray="380" style="opacity:.85; animation:scribbleIn .62s cubic-bezier(.2,.9,.3,1.2) .38s both;"></path>
+      </svg>
     </div>
     <div data-r="journey" data-artifact="" data-on="{{ onJourney }}" style="position:absolute; left:1.6%; width:{{ jWidth }}; top:18%; height:62%; opacity:{{ jDimAll }}; transition:opacity .5s ease, width .9s cubic-bezier(.5,.05,.2,1);">
       <div style="position:relative; height:100%;">
@@ -429,41 +553,38 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
         </div>
       </div>
     </div>
-    <div data-artifact="" data-on="{{ onTransition }}" style="position:absolute; left:0; right:0; bottom:12%; text-align:center; font-family:'Caveat', cursive; font-weight:700; font-size:2.1vw; color:#E5E7EB;">{{ transitionText }}</div>
-
-    <div data-artifact="" data-on="{{ onLaw }}" style="position:absolute; inset:0; background:rgba(0,0,0,.62); backdrop-filter:blur(3px); transition:opacity .45s ease;"></div>
-    <div data-law="" data-artifact="" data-on="{{ onLaw }}" style="position:absolute; right:3%; top:5%; width:32%;">
+    <div data-artifact="" data-on="{{ onLaw }}" style="position:absolute; inset:0; background:rgba(0,0,0,.62); backdrop-filter:blur(3px); transition:opacity .25s ease; z-index:40;"></div>
+    <div data-law="" data-artifact="" data-on="{{ onLaw }}" style="position:absolute; right:3%; top:5%; width:32%; z-index:41;">
       <div style="display:none"></div>
       <div style="position:relative; background:transparent; color:#18181B; border-radius:0; padding:0; box-shadow:none;">
         <div style="display:flex; align-items:center; gap:.5vw;">
           <img src="https://api.dicebear.com/9.x/open-peeps/svg?seed=cf-maya&face=explaining&head=afro&facialHairProbability=0&accessories=glasses2&accessoriesProbability=100&maskProbability=0&backgroundColor=d6f7e4" alt="Maya" style="width:34px; height:34px; border-radius:50%; flex:none; border:1.5px solid #18181B;">
-          <span style="font-family:'Caveat', cursive; font-weight:700; font-size:1.05vw; color:rgba(245,247,250,.88); text-shadow:0 1px 8px rgba(0,0,0,.7);">Maya · GTM law</span>
+          <span style="font-family:'Caveat', cursive; font-weight:700; font-size:1.05vw; color:rgba(245,247,250,.88); text-shadow:0 1px 8px rgba(0,0,0,.7);"><span>Maya · GTM law</span></span>
         </div>
         <div style="margin-top:.7vw;">
           <div data-line="" data-on="{{ on6 }}">
-            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">GTM Law 1: Free-to-Value Customer Capture</div>
-            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;"><span style="position:relative; display:inline-block; z-index:1; padding:0 .1em;"><svg viewBox="0 0 100 34" preserveAspectRatio="none" style="position:absolute; inset:-22% -5%; width:110%; height:144%; z-index:-1; pointer-events:none; mix-blend-mode:screen; opacity:.35; overflow:visible;"><path d="M-2,8 C10,3 30,10 50,5 C72,1 88,7 102,4 C104,9 103,14 102,17 C104,22 103,27 101,30 C82,33 60,27 38,31 C20,34 6,30 -2,28 C-4,22 -3,15 -2,8 Z" fill="#f472b6"></path></svg>Value realization must permanently precede value extraction</span>. A merchant's initial entry barrier isn't the actual cost of fraud prevention—it's not knowing the exact scale of their active cash leakage.</p>
+            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">GTM LAW 1: Let customers see the problem before asking them to buy.</div>
+            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;"><span>Value realization must permanently precede value extraction</span>. When the problem isn't visible yet, even a small price feels like a risk.</p>
           </div>
-          <div data-line="" data-on="{{ on13 }}">
-            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">GTM Law 2: Risk-Mitigated Usage Scaling</div>
-            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">To build consumption trust in a usage-based monetization model, you must <span style="position:relative; display:inline-block; z-index:1; padding:0 .1em;"><svg viewBox="0 0 100 34" preserveAspectRatio="none" style="position:absolute; inset:-22% -5%; width:110%; height:144%; z-index:-1; pointer-events:none; mix-blend-mode:screen; opacity:.35; overflow:visible;"><path d="M-2,8 C10,3 30,10 50,5 C72,1 88,7 102,4 C104,9 103,14 102,17 C104,22 103,27 101,30 C82,33 60,27 38,31 C20,34 6,30 -2,28 C-4,22 -3,15 -2,8 Z" fill="#f472b6"></path></svg>fully de-risk the initial exploration events</span>.</p>
+          <div data-line="" data-on="{{ on10 }}">
+            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">GTM LAW 2: Introduce commitment after the customer experiences the product.</div>
+            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">The $0.20 transaction fee follows actual usage, while the <span>first 1,000 transactions stay free</span>. The customer gets evidence of value before the pricing becomes meaningful.</p>
           </div>
-          <div data-line="" data-on="{{ on19 }}">
-            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">GTM Law 3: Value-Aligned Success Extraction</div>
-            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">To permanently eliminate pricing resistance, your <span style="position:relative; display:inline-block; z-index:1; padding:0 .12em;"><svg viewBox="0 0 100 34" preserveAspectRatio="none" style="position:absolute; inset:-22% -5%; width:110%; height:144%; z-index:-1; pointer-events:none; mix-blend-mode:screen; opacity:.35; overflow:visible;"><path d="M-2,8 C10,3 30,10 50,5 C72,1 88,7 102,4 C104,9 103,14 102,17 C104,22 103,27 101,30 C82,33 60,27 38,31 C20,34 6,30 -2,28 C-4,22 -3,15 -2,8 Z" fill="#f472b6"></path></svg>billing triggers must map strictly to user value events</span>. Never charge for raw software alerts—charge exclusively for successful deflections.</p>
+          <div data-line="" data-on="{{ on14 }}">
+            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">GTM LAW 3: As value becomes proven, you can move beyond usage-based pricing.</div>
+            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">At $29, the customer has already experienced Chargeflow inside their workflow. The buying question changes from <span>‘Should I try this?’</span> to ‘Is the value worth continuing to pay for?’</p>
           </div>
-          <div data-line="" data-on="{{ on24 }}">
-            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">GTM Law 4: Success-Based Pricing</div>
-            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">You only get paid when your customer achieves their desired end result. This model commands the highest pricing power because you're <span style="position:relative; display:inline-block; z-index:1; padding:0 .12em;"><svg viewBox="0 0 100 34" preserveAspectRatio="none" style="position:absolute; inset:-22% -5%; width:110%; height:144%; z-index:-1; pointer-events:none; mix-blend-mode:screen; opacity:.35; overflow:visible;"><path d="M-2,8 C10,3 30,10 50,5 C72,1 88,7 102,4 C104,9 103,14 102,17 C104,22 103,27 101,30 C82,33 60,27 38,31 C20,34 6,30 -2,28 C-4,22 -3,15 -2,8 Z" fill="#f472b6"></path></svg>absorbing performance risk in exchange for value upside.</span></p>
+          <div data-line="" data-on="{{ on16 }}">
+            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">GTM LAW 4: When the outcome is measurable, price closer to the outcome.</div>
+            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">With 25% of recovered revenue, Chargeflow no longer needs to anchor the price to software usage. <span>The price is tied directly to the economic result it creates</span>.</p>
           </div>
-          <div data-line="" data-on="{{ on35 }}">
-            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">The Master System Takeaway</div>
-            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">The closer your software gets to generating an undeniable financial outcome, the more directly its <span style="position:relative; display:inline-block; z-index:1; padding:0 .12em;"><svg viewBox="0 0 100 34" preserveAspectRatio="none" style="position:absolute; inset:-22% -5%; width:110%; height:144%; z-index:-1; pointer-events:none; mix-blend-mode:screen; opacity:.35; overflow:visible;"><path d="M-2,8 C10,3 30,10 50,5 C72,1 88,7 102,4 C104,9 103,14 102,17 C104,22 103,27 101,30 C82,33 60,27 38,31 C20,34 6,30 -2,28 C-4,22 -3,15 -2,8 Z" fill="#f472b6"></path></svg>pricing metric must extract a value-share from that specific event</span>.</p>
+          <div data-line="" data-on="{{ on27 }}">
+            <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.1;">The GTM Lesson</div>
+            <p style="margin:.6vw 0 0; font-family:'Architects Daughter', cursive; font-size:1.3vw; line-height:1.45; text-wrap:pretty;">Chargeflow doesn't have four unrelated pricing models. It progressively changes what the customer is paying for.<br><br>As the customer moves forward, uncertainty falls, confidence rises, and <span>pricing moves closer to the value being created</span>.</p>
           </div>
         </div>
       </div>
     </div>
-
 
     <div data-r="scrollcue" data-artifact="" data-on="{{ onScrollCue }}" style="position:absolute; left:50%; top:73%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.4vw; pointer-events:none;">
       <svg viewBox="0 0 26 38" style="width:1.3vw; height:1.9vw;" fill="none">
@@ -477,12 +598,11 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
         <path d="M20 8 C28 8 34 14 34 22 V50 C34 58 28 64 20 64 C12 64 6 58 6 50 V18 C6 13 10 9 15 9 C20 9 24 13 24 18 V46" fill="none" stroke="#C8CDD3" stroke-width="4.4" stroke-linecap="round"></path>
       </svg>
       <div data-r="layerpaper" style="position:relative; background:#FDF5A3; color:#18181B; border-radius:2px; padding:1.6vw 1.1vw 1vw; box-shadow:-1px 5px 5px rgba(0,0,0,.3), 0 18px 36px -18px rgba(0,0,0,.6); clip-path:polygon(0.8% 0.6%, 100% 0%, 99.6% 99.9%, 0% 100%); transform:rotate(-1.2deg); font-family:'Caveat', cursive; font-weight:700; font-size:1.7vw; line-height:1.15;">
-        <span data-line="" data-on="{{ onAct1 }}">Layer 1 · The frictionless entry gate</span>
-        <span data-line="" data-on="{{ onAct2 }}">Layer 2 · Monetizing the early workflow</span>
-        <span data-line="" data-on="{{ onAct3 }}">Layer 3 · Contextual value packaging</span>
-        <div data-line="" data-on="{{ onAct4 }}">
-          <div>The Pricing Decision Map</div>
-        </div>
+        <span data-line="" data-on="{{ onAct1 }}">Layer 1 · Discovering the problem · $0</span>
+        <span data-line="" data-on="{{ onAct2 }}">Layer 2 · Moving into usage · $0.20</span>
+        <span data-line="" data-on="{{ onAct3 }}">Layer 3 · Moving toward value · $29</span>
+        <span data-line="" data-on="{{ onAct4 }}">Layer 4 · Extracting the outcome · 25%</span>
+        <span data-line="" data-on="{{ onAct5 }}">The Pricing Decision Map</span>
       </div>
     </div>
     <div data-r="beatlabel" style="position:absolute; left:3%; top:4%; z-index:45; font-family:'Caveat', cursive; font-weight:700; font-size:1.1vw; letter-spacing:.04em; color:rgba(255,255,255,.75);">GTMEXAMPLES</div>
@@ -563,25 +683,37 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
   
     </div>
   </div>
-  <div style="height:3600vh;"></div>
+  <div style="height:3500vh;"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1600,&quot;height&quot;:900},&quot;artifactMotion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;settle&quot;,&quot;snap&quot;],&quot;default&quot;:&quot;settle&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Board feel&quot;}}">
 class Component extends DCLogic {
   state = { stage: 0, typing: false, introStep: 0 };
-  TOTAL = 35;
+  TOTAL = 33;
+  LAW_AFTER = [6, 10, 14, 16, 27];
+  frameFor(raw) {
+    if (raw <= 1) return { beat: 1, law: false };
+    const frame = raw - 1;
+    let position = 0;
+    for (let beat = 1; beat <= 27; beat++) {
+      position++;
+      if (frame === position) return { beat, law: false };
+      if (this.LAW_AFTER.indexOf(beat) >= 0) {
+        position++;
+        if (frame === position) return { beat, law: true };
+      }
+    }
+    return { beat: 27, law: true };
+  }
   componentDidMount() {
     document.querySelectorAll('video').forEach(video => {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.volume = 0;
-      video.setAttribute('muted', '');
+      video.muted = true; video.defaultMuted = true; video.volume = 0; video.setAttribute('muted', '');
     });
     const v = document.querySelector('video[data-bg]');
     if (v) {
       v.muted = true; v.loop = true; v.defaultMuted = true;
       const kick = () => { if (v.paused) v.play().catch(() => {}); };
-      ['pause', 'stalled', 'suspend', 'waiting', 'canplay', 'loadeddata'].forEach(e => v.addEventListener(e, kick));
+      ['pause','stalled','suspend','waiting','canplay','loadeddata'].forEach(e => v.addEventListener(e, kick));
       v.addEventListener('ended', () => { v.currentTime = 0; kick(); });
       document.addEventListener('visibilitychange', kick);
       this._vidTick = setInterval(kick, 1500);
@@ -594,64 +726,59 @@ class Component extends DCLogic {
         clearTimeout(this.typeT);
         this.setState({ stage: s, typing: true });
         this.typeT = setTimeout(() => this.setState({ typing: false }), 650);
-        if (s === 27 && this.state.stage !== 27) this.playIntro();
+        const nextFrame = this.frameFor(s);
+        const previousFrame = this.frameFor(this.state.stage);
+        if (nextFrame.beat === 21 && !nextFrame.law && (previousFrame.beat !== 21 || previousFrame.law)) this.playIntro();
       }
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.setState({ mounted: true });
     this.onScroll();
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); this.introT?.forEach(t => clearTimeout(t)); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); clearInterval(this._vidTick); this.introT?.forEach(t => clearTimeout(t)); }
   playIntro() {
     this.introT?.forEach(t => clearTimeout(t));
     this.setState({ introStep: 0 });
     this.introT = [
-      setTimeout(() => this.setState({ introStep: 1 }), 60),
-      setTimeout(() => this.setState({ introStep: 2 }), 1000),
-      setTimeout(() => this.setState({ introStep: 3 }), 1900),
-      setTimeout(() => this.setState({ introStep: 4 }), 2700)
+      setTimeout(() => this.setState({ introStep: 1 }), 40),
+      setTimeout(() => this.setState({ introStep: 2 }), 320),
+      setTimeout(() => this.setState({ introStep: 3 }), 560),
+      setTimeout(() => this.setState({ introStep: 4 }), 760)
     ];
   }
   PEOPLE = {
     elliot: { name: 'ELLIOT', role: '', tint: '#FFF0C2', paper: '#FDF5A3', accent: '#FFE86B', seed: 'cf-elliot', head: 'short4', acc: '' },
-    marcus: { name: 'MARCUS', role: '', tint: '#DCEBFF', paper: '#C7F0D8', accent: '#7DD3FC', seed: 'cf-marcus', head: 'bun', acc: '&accessories=glasses3&accessoriesProbability=100' },
-    priya: { name: 'PRIYA', role: '', tint: '#FFD9F0', paper: '#CFE0FB', accent: '#8FC7FF', seed: 'cf-priya', head: 'bun2', acc: '' },
     maya: { name: 'MAYA', role: '', tint: '#D6F7E4', paper: '#FFE0B8', accent: '#FFB86B', seed: 'cf-maya', head: 'afro', acc: '&accessories=glasses2&accessoriesProbability=100' }
   };
+  // 11 beats x 2 lines = 22 stages
   BEATS = {
-    1: ['elliot', 'suspicious', '"Wait... full chargeback analytics, dispute dashboards, and alert tracking for completely Free Forever?"', '?'],
-    2: ['elliot', 'contempt', '"They don\'t even ask for a credit card at registration? Frictionless setup is great, but a totally free tool makes me highly skeptical."', ''],
-    3: ['elliot', 'concernedFear', '"Our online store is already losing thousands of dollars to fraud disputes every single month."', ''],
-    4: ['elliot', 'suspicious', '"If I link our system backend to this, is it actually going to save our revenue, or am I just connecting our store to an unproven data dashboard?"', '?'],
-    5: ['maya', 'cheeky', '"The free tier is a brilliant customer capture hook designed to drop entry friction to absolute zero."', '✦'],
-    6: ['maya', 'explaining', '📋 GTM LAW 1 — pinned to the board ↗', ''],
-    7: ['maya', 'explaining', '"Once integrated, the software natively surfaces your exact financial losses right on your dashboard—proving the platform\'s ROI and making paid activation completely inevitable later."', ''],
-    9: ['elliot', 'calm', '"Okay, the free diagnostic check makes sense, but look at Column 2 (\'PREVENT\')."', ''],
-    10: ['elliot', 'awe', '"The moment we want active order screening at checkout, they suddenly bill $0.20 per scanned transaction."', '!'],
-    11: ['elliot', 'rage', '"Introducing variable software transaction costs right on our main checkout path threatens my operating margins."', ''],
-    12: ['maya', 'cheeky', '"Look closer at the micro-copy right below that selection button—"', '✦'],
-    13: ['maya', 'explaining', '📋 GTM LAW 2 — pinned to the board ↗', ''],
-    14: ['maya', 'explaining', '"By granting the first 1,000 scanned transactions for completely free, Chargeflow lets the merchant verify the tool\'s live financial ROI before spending a single dollar of corporate cash."', ''],
-    16: ['elliot', 'suspicious', '"Then the pre-emptive Alerts tier hits us with a flat $29 charge per deflection."', '?'],
-    17: ['elliot', 'concernedFear', '"What if their software flags a false alert? I\'m taking all the risk, paying cash for raw notification noise."', ''],
-    18: ['maya', 'cheeky', '"They don\'t charge for raw notifications. Look at how they package the billing trigger—"', '✦'],
-    19: ['maya', 'explaining', '📋 GTM LAW 3 — pinned to the board ↗', ''],
-    20: ['elliot', 'awe', '"Wait... look at this final flagship tier (\'AUTOMATION\')."', '✳'],
-    21: ['elliot', 'awe', '"A straight 25% fee per recovered chargeback?"', '✳'],
-    22: ['elliot', 'awe', '"No flat software access fees? No monthly subscriptions? If the AI fails to win the dispute, the cost is literally $0? This breaks traditional software caps."', '✳'],
-    23: ['maya', 'cheeky', '"This represents the ultimate commercial alignment between vendor and customer."', '✦'],
-    24: ['maya', 'explaining', '📋 GTM LAW 4 — pinned to the board ↗', ''],
-    25: ['maya', 'explaining', '"Chargeflow executes this by charging 25% of successfully recovered revenue. If they recover a $1,000 chargeback, they earn $250. If they fail, they earn literally nothing."', ''],
-    26: ['maya', 'explaining', '"Because you only pay a fee when the software successfully recovers your cash, you aren\'t purchasing a tool anymore. You are sharing the direct economics of a successful result."', ''],
-    27: ['elliot', 'suspicious', '"I was hunting for an automated AI tool to completely wipe out our credit card chargeback leaks..."', ''],
-    28: ['elliot', 'smileBig', '"...and finding out their Insights tier gives full analytics for $0/mo with no credit card upfront felt like an immediate, frictionless win."', '!'],
-    29: ['elliot', 'rage', '"But scaling up to active order screening introduces a $0.20 per-transaction fee, threatening our checkout operating margins..."', '✳'],
-    30: ['elliot', 'calm', '"...until I saw the first 1,000 scans are free, letting us calculate real system ROI using live sales data before spending a single dollar."', ''],
-    31: ['elliot', 'concernedFear', '"Then the pre-emptive Alerts tier demands a flat $29 charge per deflection, forcing us to gamble corporate cash on potential notification noise."', '?'],
-    32: ['elliot', 'awe', '"But for full enterprise scale, Automation wins: if the AI loses, it\'s literal $0—if it wins, they take a 25% share. I\'m not buying software; I\'m sharing the economics of the result!"', '✦'],
-    33: ['maya', 'explaining', '"The core lesson of Chargeflow\'s model isn\'t the specific choice of freemium or success billing."', ''],
-    34: ['maya', 'explaining', '"It\'s where they position each mechanic along the customer\'s linear value journey."', ''],
-    35: ['maya', 'cheeky', '📋 GTM LAW — "The closer your software gets to generating an undeniable financial outcome, the more directly its pricing metric must extract a value-share from that specific event."', '✦']
+    1:  ['elliot', 'suspicious', '"Wait, What! Why does Chargeflow have four different ways to charge?"', '?'],
+    2:  ['maya', 'explaining', '"Because the customer isn\'t paying for the same thing at every stage."', ''],
+    3:  ['elliot', 'calm', '"So, What\'s the first stage?"', '?'],
+    4:  ['maya', 'explaining', '"$0. They let merchants see how much money they\'re losing to chargebacks before asking them to pay."', ''],
+    5:  ['elliot', 'awe', '"So the free tier is really about discovering the problem?"', '!'],
+    6:  ['maya', 'cheeky', '"Exactly. If the merchant hasn\'t seen the problem yet, even a small price feels like a gamble."', '✦'],
+    7:  ['elliot', 'suspicious', '"Then why $0.20 per transaction?"', '?'],
+    8:  ['maya', 'explaining', '"Because now they\'re actually using Chargeflow. The pricing starts following the workflow."', ''],
+    9:  ['elliot', 'contempt', '"But they still give you 1,000 transactions free."', ''],
+    10: ['maya', 'cheeky', '"Right. They delay the commitment until the customer has experienced the product."', '✦'],
+    11: ['elliot', 'calm', '"And once usage gets meaningful, it\'s $29?"', '?'],
+    12: ['maya', 'explaining', '"Yes. The question shifts from “Should I buy this?” to “Am I getting enough value to keep using it?”"', ''],
+    13: ['elliot', 'concernedFear', '"But then why jump all the way to 25%?"', '?'],
+    14: ['maya', 'explaining', '"Because now the value isn\'t usage. It\'s the money Chargeflow actually recovers."', ''],
+    15: ['elliot', 'suspicious', '"So they\'re no longer charging for the software itself?"', '?'],
+    16: ['maya', 'explaining', '"No, They\'re charging against the outcome the software creates."', ''],
+    17: ['elliot', 'awe', '"Wait. So those four prices are actually one progression?"', '!'],
+    18: ['maya', 'cheeky', '"Exactly: problem → usage → scale → outcome."', '✦'],
+    19: ['elliot', 'calm', '"And as the value becomes easier to prove, the pricing moves closer to it."', ''],
+    20: ['maya', 'explaining', '"That\'s the whole ladder."', ''],
+    21: ['elliot', 'calm', '"I was looking for a way to recover revenue lost to chargebacks."', ''],
+    22: ['elliot', 'awe', '"I finally saw how much I was losing to chargebacks, for free."', '!'],
+    23: ['elliot', 'contempt', '"Then I saw the $0.20 transaction fee."', ''],
+    24: ['elliot', 'calm', '"But the first 1,000 transactions were free, so I could test it without much risk."', ''],
+    25: ['elliot', 'smileBig', '"Once Chargeflow became part of my workflow, $29 felt easier to justify."', ''],
+    26: ['elliot', 'awe', '"Then I saw the 25% recovery model. I only pay more when Chargeflow actually recovers more money."', '✦'],
+    27: ['maya', 'explaining', '"Problem → usage → proven value → outcome. As confidence rises, the price moves closer to the value."', '']
   };
   FACE_COMBOS = ['elliot-awe','elliot-calm','elliot-concernedFear','elliot-contempt','elliot-rage','elliot-smileBig','elliot-suspicious','marcus-calm','marcus-concerned','marcus-driven','maya-cheeky','maya-explaining','priya-awe','priya-blank','priya-calm','priya-concerned'];
   faceFlags(key) {
@@ -659,49 +786,19 @@ class Component extends DCLogic {
     for (const c of this.FACE_COMBOS) out['onFace_' + c.replace(/-/g, '_')] = c === key ? '1' : '0';
     return out;
   }
-  face(p, expr) {
-    return 'https://api.dicebear.com/9.x/open-peeps/svg?seed=' + p.seed + '&face=' + expr + '&head=' + p.head + '&facialHairProbability=0' + (p.acc || '&accessoriesProbability=0') + '&maskProbability=0&backgroundColor=transparent';
-  }
-  buildThread(s) {
-    const ids = [];
-    for (let i = s; i >= 1 && ids.length < 3; i--) if (this.BEATS[i]) ids.push(i);
-    ids.reverse();
-    const live = this.BEATS[s] ? s : null;
-    return ids.map((id, idx) => {
-      const [who, expr, text, doodle] = this.BEATS[id];
-      const p = this.PEOPLE[who];
-      const isLive = id === live;
-      const age = ids.length - 1 - idx;
-      return {
-        id, kind: isLive ? 'live' : 'past', live: isLive ? '1' : '0',
-        typing: isLive && this.state.typing ? '1' : '0',
-        name: p.name, role: p.role, tint: p.tint, paper: p.paper, accent: p.accent,
-        face: this.face(p, expr), text, doodle: isLive ? doodle : '',
-        opacity: isLive ? 1 : age === 1 ? 0.62 : 0.34,
-        scale: isLive ? 1 : 0.94,
-        avatarSize: isLive ? '4.6vw' : '3vw',
-        fontSize: isLive ? (text.length > 120 ? '1.18vw' : '1.34vw') : '.95vw'
-      };
-    });
-  }
   HIGHLIGHTS = {
-    1: ['Free Forever'], 3: ['thousands of dollars'], 10: ['$0.20 per scanned transaction'],
-    16: ['$29 charge per deflection'], 21: ['25% fee per recovered chargeback'],
-    22: ['cost is literally $0'], 26: ['You are sharing the direct economics of a successful result'],
-    14: ['first 1,000 scanned transactions for completely free'], 25: ['If they fail, they earn literally nothing'],
-    28: ['$0/mo with no credit card upfront'], 29: ['$0.20 per-transaction fee'], 30: ['first 1,000 scans are free'],
-    31: ['$29 charge per deflection'], 32: ['they take a 25% share'],
-    35: ['the more directly its pricing metric must extract a value-share from that specific event']
+    1: ['four different ways to charge'], 2: ['the same thing at every stage'],
+    4: ['$0'], 6: ['even a small price feels like a gamble'],
+    7: ['$0.20 per transaction'], 8: ['following the workflow'], 9: ['1,000 transactions free'],
+    10: ['delay the commitment'], 11: ['$29'], 12: ['Am I getting enough value to keep using it?'],
+    13: ['25%'], 14: ['the money Chargeflow actually recovers'], 16: ['the outcome the software creates'],
+    18: ['problem → usage → scale → outcome'], 19: ['the pricing moves closer to it'],
+    21: ['recover revenue lost to chargebacks'],
+    22: ['for free'], 23: ['$0.20 transaction fee'], 24: ['1,000 transactions were free'],
+    25: ['$29 felt easier to justify'], 26: ['25% recovery model'],
+    27: ['the price moves closer to the value']
   };
-  SCRIB_PATHS = [
-    ['M-4,16 C14,6 26,28 44,14 C58,4 72,26 102,10', '#EAB308', 4.8, '0s'],
-    ['M-3,22 C16,32 30,10 48,24 C64,34 80,8 101,19', '#FACC15', 4.2, '.06s'],
-    ['M-2,10 C20,20 34,2 52,16 C70,28 86,4 103,14', '#EAB308', 4.6, '.1s'],
-    ['M-3,26 C22,14 38,32 56,20 C72,10 88,30 100,22', '#FACC15', 3.8, '.16s'],
-    ['M-4,19 C24,9 40,27 58,15 C74,5 90,23 104,16', '#EAB308', 3.6, '.2s']
-  ];
   scribble(ph) {
-    const key = 'scr-' + ph;
     const blob = React.createElement('path', {
       key: 'blob', fill: '#f472b6',
       d: 'M-2,8 C10,3 30,10 50,5 C72,1 88,7 102,4 C104,9 103,14 102,17 C104,22 103,27 101,30 C82,33 60,27 38,31 C20,34 6,30 -2,28 C-4,22 -3,15 -2,8 Z',
@@ -711,7 +808,7 @@ class Component extends DCLogic {
       viewBox: '0 0 100 34', preserveAspectRatio: 'none',
       style: { position: 'absolute', inset: '-22% -5%', width: '110%', height: '144%', zIndex: -1, pointerEvents: 'none', mixBlendMode: 'screen', opacity: .35, overflow: 'visible' }
     }, blob);
-    return React.createElement('span', { key, style: { position: 'relative', display: 'inline-block', zIndex: 1, padding: '0 .12em' } }, svg, ph);
+    return React.createElement('span', { key: 'scr-' + ph, style: { position: 'relative', display: 'inline-block', zIndex: 1, padding: '0 .12em' } }, svg, ph);
   }
   hl(text, phrases) {
     if (!phrases || !phrases.length) return text;
@@ -727,17 +824,16 @@ class Component extends DCLogic {
     return parts;
   }
   subtitle(s) {
-    let id = s;
-    if (!this.BEATS[id]) { let f = id; while (f <= this.TOTAL && !this.BEATS[f]) f++; if (this.BEATS[f]) id = f; }
-    while (id > 1 && !this.BEATS[id]) id--;
+    let id = Math.max(1, Math.min(this.TOTAL, s));
     const b = this.BEATS[id];
     const p = this.PEOPLE[b[0]];
-    const isLive = true;
+    const isMaya = b[0] === 'maya';
     return {
-      barKind: isLive ? 'live' : 'none', speakerKey: b[0], faceKey: b[0] + '-' + b[1], cueKey: String(s),
-      barDir: b[0] === 'maya' ? 'row-reverse' : 'row', barJustify: b[0] === 'maya' ? 'flex-start' : 'flex-start', barTextAlign: b[0] === 'maya' ? 'right' : 'left',
-      barPadLeft: b[0] === 'maya' ? '4%' : '1.5%', barPadRight: b[0] === 'maya' ? '5px' : '4%',
-      barRowJustify: 'flex-start', barBarMargin: b[0] === 'maya' ? 'auto' : '0',
+      barKind: 'live', speakerKey: b[0], faceKey: b[0] + '-' + b[1], cueKey: String(s),
+      barSide: isMaya ? 'r' : 'l',
+      barDir: isMaya ? 'row-reverse' : 'row', barJustify: 'flex-start', barTextAlign: isMaya ? 'right' : 'left',
+      barPadLeft: isMaya ? '4%' : '1.5%', barPadRight: isMaya ? '5px' : '4%',
+      barRowJustify: 'flex-start', barBarMargin: isMaya ? 'auto' : '0',
       ...this.faceFlags(b[0] + '-' + b[1]),
       name: p.name, role: p.role, tint: p.tint, accent: p.accent,
       faceUrl: '', text: this.hl(b[2], this.HIGHLIGHTS[id]),
@@ -745,77 +841,79 @@ class Component extends DCLogic {
       fontSize: b[2].length > 140 ? '1.55vw' : b[2].length > 80 ? '1.8vw' : '2.2vw'
     };
   }
+  // columns: 1 INSIGHTS · 2 PREVENT · 3 AUTOMATION · 4 ALERTS
+  PLAN = {
+    3: [1, 'price'], 4: [1, 'price'],
+    5: [1, 'features'], 6: [1, 'features'],
+    7: [2, 'price'], 8: [2, 'price'],
+    9: [2, 'micro'], 10: [2, 'micro'],
+    11: [4, 'price'], 12: [4, 'price'],
+    13: [3, 'price'], 14: [3, 'price'],
+    15: [3, 'title'], 16: [3, 'title'],
+    22: [1, 'price'], 23: [2, 'price'], 24: [2, 'micro'], 25: [4, 'price'], 26: [3, 'price']
+  };
   hotspot(s) {
     const col = { 1: 10.2, 2: 30.3, 3: 50.3, 4: 70.4 };
-    const rows = {
-      title: [24.4, 4.2], price: [33.4, 4.4], button: [42.4, 5.2],
-      micro: [48.6, 2.6], features: [53.4, 36.5], badge: [87.5, 8]
-    };
-    const plan = {
-      1: [1, 'price'], 2: [1, 'micro', true], 3: [1, 'features'], 4: [1, 'button', true],
-      5: [1, 'title'], 6: [1, 'price'], 7: [1, 'features'],
-      8: [2, 'title'], 9: [2, 'title'], 10: [2, 'price', true], 11: [2, 'button'],
-      12: [2, 'micro'], 13: [2, 'micro'], 14: [2, 'micro', true],
-      15: [4, 'title'], 16: [4, 'price', true], 17: [4, 'micro'],
-      18: [4, 'features'], 19: [4, 'title'], 20: [3, 'title'],
-      21: [3, 'price', true], 22: [3, 'micro'],
-      23: [3, 'title'], 24: [3, 'title'], 25: [3, 'price'], 26: [3, 'features'],
-      28: [1, 'price', true], 29: [2, 'price', true], 30: [2, 'micro'], 31: [4, 'price', true], 32: [3, 'price', true]
-    };
-    const [c, row, click] = plan[s] || [1, 'title'];
+    const rows = { title: [24.4, 4.2], price: [33.4, 4.4], button: [42.4, 5.2], micro: [48.6, 2.6], features: [53.4, 36.5], badge: [87.5, 8] };
+    const [c, row] = this.PLAN[s] || [1, 'title'];
     const [top, height] = rows[row];
-    const left = c === 0 ? 10.2 : col[c];
-    const width = c === 0 ? 79.4 : 19.6;
+    const left = col[c];
     return {
-      fx: (left + 1) + '%', fy: top + '%', fw: (width - 2) + '%', fh: height + '%',
-      cx: (left + width * 0.62) + '%', cy: (top + height * 0.6) + '%',
-      hotOn: [5, 7, 23, 27, 33, 34, 35].indexOf(s) >= 0 ? '0' : '1',
-      onClick: click ? '1' : '0', hotKey: s + '-' + row, hotRow: row, hlColor: s === 22 || s === 32 ? '#28C840' : s >= 27 ? '#FF6B00' : s <= 7 ? '#FFE86B' : s <= 14 ? '#FF7BD5' : s <= 19 ? '#B388FF' : '#7CF5C8',
-      hotLabel: { title:'PLAN TIER', price:'PRICE METRIC', button:'ACTIVATION CTA', micro:'MICRO-COPY', features:'INCLUDED SCOPE', badge:'BUNDLED FREE' }[row] || 'FOCUS'
+      fx: (left + 1) + '%', fy: top + '%', fw: '17.6%', fh: height + '%',
+      hotOn: this.PLAN[s] ? '1' : '0', hotKey: s + '-' + row, hotRow: row,
+      hlColor: { 1: '#FFE86B', 2: '#FF7BD5', 3: '#7CF5C8', 4: '#B388FF' }[c]
     };
   }
+  focusCol(s) { const p = this.PLAN[s]; return p ? p[0] : 0; }
   renderVals() {
-    const s = this.state.stage;
+    const raw = this.state.stage;
+    const ctx = raw === 1;
+    const frame = this.frameFor(raw);
+    const s = frame.beat;
     const on = (n) => (s === n ? '1' : '0');
     const inSet = (a) => (a.indexOf(s) >= 0 ? '1' : '0');
     const range = (a, b) => (s >= a && s <= b ? '1' : '0');
-    const focus = s >= 33 ? 0 : s >= 27 ? ({ 28: 1, 29: 2, 30: 2, 31: 4, 32: 3 }[s] || 0) : s <= 7 ? 1 : s <= 14 ? 2 : s <= 19 ? 4 : s <= 26 ? 3 : 0;
-    const dim = (col) => (focus === 0 ? 0 : col === focus ? 0 : 0.62);
-    const buyer = range(1, 4), maya = inSet([5, 6, 7, 12, 13, 14, 18, 19, 23, 24, 25, 26]);
+    const focus = this.focusCol(s);
+    const allCols = s === 1 || s === 2;
+    const mapOn = s >= 21;
+    const law = frame.law ? '1' : '0';
+    const dim = (c) => (focus === 0 ? 0 : c === focus ? 0 : 0.62);
+    const glow = (c) => (allCols || focus === c ? '1' : '0');
     const vals = {
       stage: String(s), motion: String(this.props.artifactMotion ?? 'settle'),
-      atStart: s <= 0 ? '1' : '0', atEnd: s >= this.TOTAL ? '1' : '0',
-      navNext: () => window.scrollTo({ top: Math.min(this.TOTAL, s + 1) * window.innerHeight, behavior: 'smooth' }),
-      navPrev: () => window.scrollTo({ top: Math.max(0, s - 1) * window.innerHeight, behavior: 'smooth' }),
-      cam: s >= 27 ? 'journey' : focus === 1 ? 'c1' : focus === 2 ? 'c2' : focus === 3 ? 'c3' : focus === 4 ? 'c4' : 'wide',
-      anim: String(s % 4),
-      onIntro: s === 0 ? '1' : '0',
-      counter: Math.max(1, s) + ' / ' + this.TOTAL,
-      progress: Math.round((s / this.TOTAL) * 100) + '%',
-      onShell: s >= 33 ? '0' : '1',
-      jDimAll: s === 35 ? 1 : s >= 33 ? 0.55 : 1, jWidth: s === 35 ? '62%' : s >= 33 ? '92%' : '46%',
-      jNode1: s >= 28 ? '1' : '0', jNode2: s >= 29 ? '1' : '0', jNode3: s >= 30 ? '1' : '0', jNode4: s >= 31 ? '1' : '0', jNode5: s >= 32 ? '1' : '0',
-      onJourney: s >= 27 ? '1' : '0', onScrollCue: s >= this.TOTAL ? '0' : '1',
-      introX: s === 27 && this.state.introStep >= 1 ? '1' : '0', introY: s === 27 && this.state.introStep >= 2 ? '1' : '0',
-      introLabels: s === 27 && this.state.introStep >= 3 ? '1' : '0', introPencilX: s === 27 && this.state.introStep === 1 ? '1' : '0',
-      introPencilY: s === 27 && this.state.introStep === 2 ? '1' : '0',
-      introDrawing: s === 27 && this.state.introStep < 4 ? '1' : '0',
-      chartReady: s > 27 || (s === 27 && this.state.introStep >= 4) ? '1' : '0',
-      onElliot: buyer, onMarcus: '0', onPriya: '0', onMaya: maya,
-      onLeftCard: buyer === '1' ? '1' : '0',
-      onRightCard: maya === '1' ? '1' : '0',
-      leftPaper: '#FDF5A3',
-      rightPaper: '#FFE0B8',
-      onTransition: '0',
-      transitionText: s === 8 ? 'Scrolling right... into Column 2 ("PREVENT")...' : s === 15 ? 'Scrolling down to Column 3 ("ALERTS")...' : 'One more column... over to Column 4 ("AUTOMATION")...',
+      atStart: raw <= 0 ? '1' : '0', atEnd: raw >= this.TOTAL ? '1' : '0',
+      navNext: () => window.scrollTo({ top: Math.min(this.TOTAL, raw + 1) * window.innerHeight, behavior: 'smooth' }),
+      navPrev: () => window.scrollTo({ top: Math.max(0, raw - 1) * window.innerHeight, behavior: 'smooth' }),
+      cam: s >= 27 ? 'journey' : mapOn ? 'mini' : s >= 17 && s <= 20 ? 'wide' : focus === 1 ? 'c1' : focus === 2 ? 'c2' : focus === 3 ? 'c3' : focus === 4 ? 'c4' : 'wide',
+      anim: String(s % 4), popKey: raw % 2 === 0 ? 'a' : 'b',
+      onIntro: raw === 0 ? '1' : '0', onContext: ctx ? '1' : '0',
+      ctxAdvance: () => window.scrollTo({ top: 2 * window.innerHeight, behavior: 'smooth' }),
+      counter: Math.max(1, raw) + ' / ' + this.TOTAL,
+      progress: Math.round((raw / this.TOTAL) * 100) + '%',
+      onShell: ctx || s >= 27 || (s >= 17 && s <= 20) ? '0' : '1',
+      onDiagram: s >= 17 && s <= 20 ? '1' : '0', onDiagramHl: '0',
+      dgHlAxis: s >= 19 ? '1' : '0', dgHlNode: '0', dgCaption: s >= 19 ? '1' : '0',
+      dg1: s >= 17 ? '1' : '0',
+      onProgressLine: '0',
+      jDimAll: 1, jWidth: s >= 27 ? '62%' : '46%',
+      jNode1: s >= 22 ? '1' : '0', jNode2: s >= 23 ? '1' : '0', jNode3: s >= 24 ? '1' : '0', jNode4: s >= 25 ? '1' : '0', jNode5: s >= 26 ? '1' : '0',
+      onJourney: mapOn ? '1' : '0', onSummaryHead: mapOn ? '1' : '0', onScrollCue: raw >= this.TOTAL ? '0' : '1',
+      introX: s === 21 && this.state.introStep >= 1 ? '1' : '0', introY: s === 21 && this.state.introStep >= 2 ? '1' : '0',
+      introLabels: s === 21 && this.state.introStep >= 3 ? '1' : '0',
+      introPencilX: s === 21 && this.state.introStep === 1 ? '1' : '0',
+      introPencilY: s === 21 && this.state.introStep === 2 ? '1' : '0',
+      introDrawing: s === 21 && this.state.introStep < 4 ? '1' : '0',
+      chartReady: mapOn ? '1' : '0',
+      onTransition: '0', transitionText: '',
       ...this.subtitle(s),
-      onLaw: inSet([6, 13, 19, 24, 35]),
-      onCol1: range(1, 7), onCol2: range(9, 14), onCol3: range(21, 26), onCol4: range(16, 19),
-      onNoCard: range(3, 4), onHighlight: on(22), onSubNote: on(25),
-      onIntegration: on(3),
-      onAct1: range(1, 7), onAct2: range(8, 12), onAct3: range(13, 19), onAct4: range(20, 35), onLayerHead: range(1, 35),
+      ...(ctx || law === '1' ? { barKind: 'none' } : {}),
+      onLaw: law,
+      onNote3: on(3), onNote5: on(5), onNote15: on(15),
+      onIntegration: inSet([5, 6]),
+      onSubNote: '0',
+      onAct1: range(1, 6), onAct2: range(7, 10), onAct3: range(11, 12), onAct4: range(13, 18), onAct5: range(19, 27), onLayerHead: (s >= 1 && s <= 16) || s >= 21 ? '1' : '0',
       dim1: dim(1), dim2: dim(2), dim3: dim(3), dim4: dim(4),
-      glow1: focus === 1 ? '1' : '0', glow2: focus === 2 ? '1' : '0', glow3: focus === 3 ? '1' : '0', glow4: focus === 4 ? '1' : '0',
+      glow1: glow(1), glow2: glow(2), glow3: glow(3), glow4: glow(4),
       ...this.hotspot(s)
     };
     for (let i = 1; i <= this.TOTAL; i++) vals['on' + i] = on(i);
