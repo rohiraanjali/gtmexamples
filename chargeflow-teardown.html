@@ -126,6 +126,7 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
 [data-intro][data-on="0"] { opacity:0; visibility:hidden; transform:translateY(-6vh) scale(1.02); pointer-events:none; }
 [data-nav]:focus-visible { outline:2px solid #9BF3C8; outline-offset:3px; }
 [data-nav][data-off="1"] { opacity:.32; pointer-events:none; }
+[data-bar][data-side="r"] [data-r="meta"] { width:100%; justify-content:flex-end !important; text-align:right; }
 @media (min-width:1025px) { [data-r="nav"] { display:none !important; } }
 [data-stage="0"] [data-r="nav"] { display:none !important; }
 @media (max-width:1024px) {
@@ -167,8 +168,8 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
   [data-bar] { padding:20px 84px 26px 22px !important; gap:14px !important; flex-direction:row !important; }
   [data-bar][data-side="r"] { padding:20px 22px 26px 84px !important; flex-direction:row-reverse !important; }
   [data-r="cuecol"] { text-align:left !important; }
-  [data-bar][data-side="r"] [data-r="cuecol"] { text-align:right !important; }
-  [data-bar][data-side="r"] [data-r="meta"] { justify-content:flex-end !important; }
+  [data-bar][data-side="r"] [data-r="cuecol"] { margin-left:auto !important; text-align:right !important; }
+  [data-bar][data-side="r"] [data-r="meta"] { width:100% !important; justify-content:flex-end !important; text-align:right !important; }
   [data-r="cuebar"] { margin-left:0 !important; }
   [data-bar][data-side="r"] [data-r="cuebar"] { margin-left:auto !important; }
   [data-speaker] { width:104px !important; height:128px !important; margin-bottom:-6px !important; }
@@ -235,7 +236,7 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
   [data-bar] { padding:14px 74px 18px 14px !important; flex-direction:row !important; gap:10px !important; }
   [data-bar][data-side="r"] { padding:14px 14px 18px 74px !important; flex-direction:row-reverse !important; }
   [data-bar][data-side="r"] [data-r="cuecol"] { text-align:right !important; }
-  [data-bar][data-side="r"] [data-r="meta"] { justify-content:flex-end !important; }
+  [data-bar][data-side="r"] [data-r="meta"] { flex-direction:row-reverse !important; justify-content:flex-end !important; }
   [data-bar][data-side="r"] [data-r="cuebar"] { margin-left:auto !important; margin-right:0 !important; }
   [data-speaker] { width:62px !important; height:78px !important; margin-bottom:-3px !important; }
   [data-speaker] svg[data-kind] { width:34px !important; height:17px !important; top:8px !important; }
@@ -341,9 +342,8 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
     <div data-r="anno" data-artifact="" data-on="{{ onSubNote }}" style="position:absolute; right:2%; top:44%; width:15%;">
       <div style="font-family:'Caveat', cursive; font-weight:700; font-size:1.45vw; line-height:1.25; color:#B388FF; text-shadow:0 2px 8px rgba(0,0,0,.65);">1 free ➔ 3 paid. Every paid card reads as an upgrade, not a purchase.</div>
     </div>
-    <div data-r="sticky" data-artifact="" data-on="{{ onNote3 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(-2deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#FFE86B; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">Traditional dispute agencies only block fraud <em style="font-style:italic;">after</em> money is lost — and building internal manual tools causes massive engineering team fatigue.</div>
-    <div data-r="sticky" data-artifact="" data-on="{{ onNote5 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(1.6deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#FFE86B; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">By removing the upfront credit card wall and pulling data instantly via Stripe, this frictionless intake valve captures <span style="background:rgba(244,114,182,.38); mix-blend-mode:lighten; border-radius:3px; padding:0 .12em;">3X more successful team activation events</span>.</div>
-    <div data-r="sticky" data-artifact="" data-on="{{ onNote15 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(-1.4deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#7CF5C8; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">A 25% take-rate sounds high, but because the penalty fee on failure is literally $0, it completely removes procurement wall resistance.</div>
+    <div data-r="sticky" data-artifact="" data-on="{{ onNote5 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(1.6deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#FFE86B; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">By removing the upfront credit card wall and pulling data instantly via Stripe, this creates a frictionless intake path.</div>
+    <div data-r="sticky" data-artifact="" data-on="{{ onNote15 }}" style="position:absolute; left:3.4%; top:30%; width:19%; transform:rotate(-1.4deg); z-index:34; font-family:'Caveat', cursive; font-weight:700; font-size:1.42vw; line-height:1.24; color:#7CF5C8; text-shadow:0 2px 8px rgba(0,0,0,.75); text-wrap:pretty;">A 25% take-rate sounds high, but the $0 penalty fee on failure reduces procurement resistance.</div>
     <div data-r="anno" data-keep="1" data-artifact="" data-on="{{ onIntegration }}" style="position:absolute; left:15%; top:64%; width:14%; z-index:30;">
       <svg viewBox="0 0 200 100" style="position:absolute; left:36%; top:-90%; width:64%; height:92%; overflow:visible;">
         <g fill="none" stroke="#FFE86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 2px 5px rgba(0,0,0,.6));">
@@ -402,13 +402,13 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
         <div data-expr="{{ exprIcon }}" data-kind="quest" style="position:absolute; left:50%; top:.4vw; transform:translateX(-50%); display:none; font-family:'Caveat', cursive; font-weight:700; font-size:2.1vw; line-height:1; color:{{ accent }}; text-shadow:0 2px 8px rgba(0,0,0,.7); white-space:nowrap; animation:floaty 1.8s ease-in-out infinite;">? ? ?</div>
         <div data-expr="{{ exprIcon }}" data-kind="excl" style="position:absolute; left:50%; top:.4vw; transform:translateX(-50%); display:none; font-family:'Caveat', cursive; font-weight:700; font-size:2.7vw; line-height:1; color:{{ accent }}; text-shadow:0 2px 8px rgba(0,0,0,.7); animation:floaty 1.8s ease-in-out infinite;">!!</div>
       </div>
-      <div data-r="cuecol" style="flex:1 1 0; min-width:0; max-width:62vw; text-align:{{ barTextAlign }};">
-        <div data-r="meta" style="display:flex; align-items:center; gap:.6vw; margin-bottom:.55vw; font-family:'JetBrains Mono', monospace; font-weight:500; font-size:.74vw; letter-spacing:.18em; text-transform:uppercase; flex-direction:{{ barDir }}; justify-content:{{ barRowJustify }}; white-space:nowrap;">
+      <div data-r="cuecol" style="display:flex; flex:1 1 0; min-width:0; max-width:62vw; flex-direction:column; align-items:{{ barColumnAlign }}; text-align:{{ barTextAlign }};">
+        <div data-r="meta" style=" width:100%; align-items:center; gap:.6vw; margin-bottom:.55vw; font-family:'JetBrains Mono', monospace; font-weight:500; font-size:.74vw; letter-spacing:.18em; text-transform:uppercase; flex-direction:{{ barDir }}; justify-content:{{ barRowJustify }}; white-space:nowrap;">
           <span style="color:{{ accent }}; font-weight:700; flex-shrink:0;">{{ name }}</span>
           <span style="color:rgba(255,255,255,.6); flex-shrink:0;">{{ role }}</span>
           <span style="width:.4vw; height:.4vw; border-radius:50%; background:{{ accent }}; box-shadow:0 0 8px {{ accent }}; animation:dot 1.2s ease-in-out infinite;"></span>
         </div>
-        <div data-r="cue" data-cue="{{ cueKey }}" style="font-family:'Architects Daughter', cursive; font-size:{{ fontSize }}; line-height:1.45; color:#E8EAED; text-shadow:0 2px 10px rgba(0,0,0,.8); text-wrap:pretty; animation:cueIn .45s cubic-bezier(.2,.9,.3,1.2) both;">{{ text }}</div>
+        <div data-r="cue" data-cue="{{ cueKey }}" style="width:100%; font-family:'Architects Daughter', cursive; font-size:{{ fontSize }}; line-height:1.45; color:#E8EAED; text-shadow:0 2px 10px rgba(0,0,0,.8); text-wrap:pretty; animation:cueIn .45s cubic-bezier(.2,.9,.3,1.2) both;">{{ text }}</div>
         <div data-r="cuebar" style="margin-top:.8vw; height:.22vw; width:14vw; background:rgba(255,255,255,.15); border-radius:999px; overflow:hidden; margin-left:{{ barBarMargin }};">
           <div data-cue="{{ cueKey }}" style="height:100%; background:{{ accent }}; animation:cueBar 1.6s linear both;"></div>
         </div>
@@ -628,7 +628,7 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
         </svg>
       </div>
       <div data-r="inote" style="position:relative; background:#FDF5A3; color:#18181B; padding:.9vw 1.2vw 1.1vw; min-width:11vw; border:1px solid rgba(24,24,27,.55); border-radius:2px; box-shadow:0 18px 40px -16px rgba(0,0,0,.8); transform:rotate(-1.2deg);">
-        <div style="font-family:'Caveat', cursive; font-weight:600; font-size:1.35vw; line-height:1.15;"><span style="font-weight:700; font-size:1.65vw;">Scroll down</span><br>to view the story!&nbsp;</div>
+        <div style="font-family:'Caveat', cursive; font-weight:600; font-size:1.35vw; line-height:1.15;"><span style="font-weight:700; font-size:1.65vw;">Scroll down </span><span style="font-size:.72em;">to move through the teardown</span></div>
       </div>
       <span style="display:inline-flex; align-items:center; gap:.5vw; font-family:'JetBrains Mono', monospace; font-size:.74vw; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.75); white-space:nowrap;">Begin the teardown ›</span>
     </div>
@@ -668,6 +668,15 @@ class Component extends DCLogic {
     };
     this.onResize();
     window.addEventListener('resize', this.onResize, { passive: true });
+    this.onKeyDown = (event) => {
+      if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      const target = event.target;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/i.test(target.tagName))) return;
+      event.preventDefault();
+      const next = Math.max(0, Math.min(this.getTotal(), this.state.stage + (event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1)));
+      window.scrollTo({ top: next * window.innerHeight, behavior: 'smooth' });
+    };
+    window.addEventListener('keydown', this.onKeyDown);
     document.querySelectorAll('video').forEach(video => {
       video.muted = true; video.defaultMuted = true; video.volume = 0; video.setAttribute('muted', '');
     });
@@ -697,7 +706,7 @@ class Component extends DCLogic {
     this.setState({ mounted: true });
     this.onScroll();
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); clearInterval(this._vidTick); this.introT?.forEach(t => clearTimeout(t)); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKeyDown); clearInterval(this._vidTick); this.introT?.forEach(t => clearTimeout(t)); }
   playIntro() {
     this.introT?.forEach(t => clearTimeout(t));
     this.setState({ introStep: 0 });
@@ -805,9 +814,9 @@ class Component extends DCLogic {
     return {
       barKind: 'live', speakerKey: b[0], faceKey: b[0] + '-' + b[1], cueKey: String(s),
       barSide: isMaya ? 'r' : 'l',
-      barDir: isMaya ? 'row-reverse' : 'row', barJustify: 'flex-start', barTextAlign: isMaya ? 'right' : 'left',
+      barDir: isMaya ? 'row-reverse' : 'row', barJustify: 'flex-start', barColumnAlign: isMaya ? 'flex-end' : 'flex-start', barTextAlign: isMaya ? 'right' : 'left',
       barPadLeft: isMaya ? '4%' : '1.5%', barPadRight: isMaya ? '5px' : '4%',
-      barRowJustify: 'flex-start', barBarMargin: isMaya ? 'auto' : '0',
+      barRowJustify: isMaya ? 'flex-end' : 'flex-start', barBarMargin: isMaya ? 'auto' : '0',
       ...this.faceFlags(b[0] + '-' + b[1]),
       name: p.name, role: p.role, tint: p.tint, accent: p.accent,
       faceUrl: '', text: this.hl(b[2], this.HIGHLIGHTS[id]),
