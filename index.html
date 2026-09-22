@@ -38,6 +38,11 @@ input::placeholder{color:rgba(255,255,255,0.45)}
   .category-picker{display:block;width:min(66vw,360px);margin-left:auto}
   .cta-arrow{display:none}
   .board-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:18px !important}
+  .featured-heading{flex-direction:column !important;align-items:flex-start !important;gap:10px !important}
+  .featured-heading .featured-tag{order:0}
+  .featured-heading .featured-title{order:1;text-align:left !important;width:100%}
+  .featured-heading .featured-editor{order:2}
+  .featured-heading .featured-rule{display:none}
   .gate-modal{align-items:flex-start !important;overflow-y:auto !important;padding:80px 24px 28px !important}
   .gate-modal>div:last-child{gap:28px !important;padding:0 !important}
 }
@@ -157,15 +162,15 @@ input::placeholder{color:rgba(255,255,255,0.45)}
           </form>
         </sc-if>
       </sc-if>
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-      <span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:#f3df6e;color:#2a2410;font:700 10px Manrope,sans-serif;letter-spacing:0.08em;text-transform:uppercase;transform:rotate(-1.5deg);box-shadow:0 4px 10px rgba(0,0,0,0.35)">★ Featured</span>
+    <div class="featured-heading" style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <span class="featured-tag" style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:#f3df6e;color:#2a2410;font:700 10px Manrope,sans-serif;letter-spacing:0.08em;text-transform:uppercase;transform:rotate(-1.5deg);box-shadow:0 4px 10px rgba(0,0,0,0.35)">★ Featured</span>
       <sc-if value="{{ showEditorsPicks }}" hint-placeholder-val="{{ true }}">
-      <span style="font:600 20px Caveat,cursive;color:rgba(255,255,255,0.85)">Editor's picks this week</span>
+      <span class="featured-editor" style="font:600 20px Caveat,cursive;color:rgba(255,255,255,0.85)">Editor's picks this week</span>
       </sc-if>
       <sc-if value="{{ showSignedHeading }}" hint-placeholder-val="{{ false }}">
-        <h2 style="margin:0;font:600 30px Caveat,cursive;letter-spacing:-0.01em;line-height:1.08;color:#fff;text-wrap:balance">Real go-to-market blueprints from the <span style="background-image:linear-gradient(rgba(130,225,175,0.85),rgba(130,225,175,0.85));background-repeat:no-repeat;background-size:100% 3px;background-position:0 96%;padding-bottom:2px">world's best B2B and AI companies.</span></h2>
+        <h2 class="featured-title" style="margin:0;font:600 30px Caveat,cursive;letter-spacing:-0.01em;line-height:1.08;color:#fff;text-wrap:balance">Real go-to-market blueprints from the <span style="background-image:linear-gradient(rgba(130,225,175,0.85),rgba(130,225,175,0.85));background-repeat:no-repeat;background-size:100% 3px;background-position:0 96%;padding-bottom:2px">world's best B2B and AI companies.</span></h2>
       </sc-if>
-      <div style="flex:1;height:1px;background:rgba(255,255,255,0.08)"></div>
+      <div class="featured-rule" style="flex:1;height:1px;background:rgba(255,255,255,0.08)"></div>
     </div>
     <div class="board-grid" style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px">
       <sc-for list="{{ items }}" as="it" hint-placeholder-count="7">
