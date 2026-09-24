@@ -3,15 +3,30 @@
  * Apps Script project is bound to the spreadsheet or standalone.
  */
 const SPREADSHEET_ID = '1eXKJY3olVdqCPfiuqlZifj2fWSporZ5w3y8f_8wzMD0';
-const HANDLER_VERSION = 'dedupe-v2';
+const HANDLER_VERSION = 'verified-proxy-v3';
+
+function jsonResponse(payload) {
+  return ContentService.createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
 function doPost(e) {
   const values = e && e.parameter ? e.parameter : {};
   const email = String(values.email || '').trim().toLowerCase();
+  const configuredSecret = PropertiesService.getScriptProperties().getProperty('SIGNUP_PROXY_SECRET');
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'A valid email is required.' }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return jsonResponse({ ok: false, status: 400, error: 'A valid email is required.' });
+  }
+
+  // Apps Script cannot open raw SMTP sockets. The same-origin serverless proxy
+  // performs the MX, mailbox, and disposable-domain checks before this handler
+  // is called; this guard ensures unverified clients can never append a row.
+  if (!configuredSecret ||
+      String(values.proxySecret || '') !== configuredSecret ||
+      String(values.verifiedEmail || '').trim().toLowerCase() !== email ||
+      String(values.verificationStatus || '').toLowerCase() !== 'valid') {
+    return jsonResponse({ ok: false, status: 400, error: 'Please enter a valid, active global email address.' });
   }
 
   // The lock makes the email check and append atomic, so two fast requests
@@ -48,8 +63,7 @@ function doPost(e) {
       const emails = sheet.getRange(2, emailColumn, lastRow - 1, 1).getDisplayValues();
       for (let index = 0; index < emails.length; index += 1) {
         if (String(emails[index][0]).trim().toLowerCase() === email) {
-          return ContentService.createTextOutput(JSON.stringify({ ok: true, duplicate: true, version: HANDLER_VERSION }))
-            .setMimeType(ContentService.MimeType.JSON);
+          return jsonResponse({ ok: true, duplicate: true, version: HANDLER_VERSION });
         }
       }
     }
@@ -60,8 +74,7 @@ function doPost(e) {
     row[sourceColumn - 1] = String(values.source || 'email');
     row[subscribedAtColumn - 1] = String(values.subscribedAt || '');
     sheet.appendRow(row);
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, duplicate: false, version: HANDLER_VERSION }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return jsonResponse({ ok: true, duplicate: false, version: HANDLER_VERSION });
   } finally {
     lock.releaseLock();
   }
