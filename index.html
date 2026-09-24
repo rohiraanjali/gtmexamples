@@ -440,7 +440,7 @@ class Component extends DCLogic {
           const profile = await response.json();
           if (!profile.email) return;
           this._subscribe({ showSubscribeForm: true, gateStep: null, open: null }, profile.email, 'google');
-          if (selected && selected.thumb === 'ladder') window.location.assign('./chargeflow-teardown');
+          if (selected && selected.thumb === 'ladder') window.location.assign('./chargeflow-teardown.html');
         } catch (e) {}
       }
     });
@@ -458,7 +458,7 @@ class Component extends DCLogic {
     const finishGateSubscription = (source) => {
       const selected = open !== null ? items[open] : null;
       this._subscribe({ showSubscribeForm: true, gateStep: null, open: null }, source === 'email' ? this.state.email : '', source);
-      if (selected && selected.thumb === 'ladder') window.location.assign('./chargeflow-teardown');
+      if (selected && selected.thumb === 'ladder') window.location.assign('./chargeflow-teardown.html');
     };
     return {
       query, setQuery: e => this.setState({ query: e.target.value, page: 0 }),
@@ -469,7 +469,7 @@ class Component extends DCLogic {
       categoryOptions: catList.map((label, i) => ({ label, bg: cat === label ? 'rgba(127,227,174,.72)' : 'transparent', tilt: ['-.5deg','.3deg','-.2deg','.4deg','-.3deg','.2deg','-.4deg'][i], select: () => this.setState({ cat: label, categoryPickerLabel: label === 'All' ? 'All teardowns' : label, page: 0, categoryPickerOpen: false }) })),
       boardCount: items.length,
       cats: catList.map((label, i) => { const count = label === 'All' ? items.length : items.filter(it => it.cat === label).length; const active = cat === label; const big = count >= 5; const popping = this.state.popCat === label; return { label, count, anim: popping ? 'catPop .5s cubic-bezier(.34,1.56,.64,1)' : 'none', h: big ? '52px' : count >= 2 ? '44px' : '38px', fs: big ? '14px' : count >= 2 ? '12.5px' : '11.5px', tilt: ['-1.5deg','1deg','-0.6deg','1.4deg','-1deg','0.8deg','-1.2deg'][i % 7], indent: ['0px','14px','4px','22px','8px','18px','2px'][i % 7], bg: active ? '#7fe3ae' : 'rgba(255,255,255,0.06)', border: active ? '#7fe3ae' : 'rgba(255,255,255,0.18)', color: active ? '#06110c' : 'rgba(255,255,255,0.85)', select: () => { this.setState({ cat: label, categoryPickerLabel: label === 'All' ? 'All teardowns' : label, page: 0, popCat: label }); clearTimeout(this._popT); this._popT = setTimeout(() => this.setState({ popCat: null }), 520); } }; }),
-      items: pageItems.map(it => { const i = items.indexOf(it); const comingSoon = it.thumb !== 'ladder'; return { ...it, isLadder: !comingSoon, plainThumb: comingSoon, comingSoon, cursor: comingSoon ? 'not-allowed' : 'pointer', showText: false, cardPad: '0', thumbRatio: '4/3', thumbFlex: '0 0 auto', thumbRadius: '15px', pillLabel: it.cat, pillBg: ({'Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[it.cat] || '#e8e8e8', thumbLabel: it.thumb, thumbBg: thumbBgs[i % 3], tilt: ['-0.8deg','0.6deg','-0.5deg','1deg','-1deg','0.7deg'][i % 6], live: !!it.live, playable: !!it.playable, featured: !!it.featured, open: () => it.thumb === 'ladder' ? (subscribed ? window.location.assign('./chargeflow-teardown') : this.setState({ open: i })) : () => {} }; }),
+      items: pageItems.map(it => { const i = items.indexOf(it); const comingSoon = it.thumb !== 'ladder'; return { ...it, isLadder: !comingSoon, plainThumb: comingSoon, comingSoon, cursor: comingSoon ? 'not-allowed' : 'pointer', showText: false, cardPad: '0', thumbRatio: '4/3', thumbFlex: '0 0 auto', thumbRadius: '15px', pillLabel: it.cat, pillBg: ({'Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[it.cat] || '#e8e8e8', thumbLabel: it.thumb, thumbBg: thumbBgs[i % 3], tilt: ['-0.8deg','0.6deg','-0.5deg','1deg','-1deg','0.7deg'][i % 6], live: !!it.live, playable: !!it.playable, featured: !!it.featured, open: () => it.thumb === 'ladder' ? (subscribed ? window.location.assign('./chargeflow-teardown.html') : this.setState({ open: i })) : () => {} }; }),
       showPager: pageCount > 1,
       dots: Array.from({ length: pageCount }, (_, i) => ({ bg: safePage === i ? '#fff' : 'rgba(255,255,255,0.35)', go: () => this.setState({ page: i }) })),
       prev: () => this.setState({ page: Math.max(0, safePage - 1) }),
