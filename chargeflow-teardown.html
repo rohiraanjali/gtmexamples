@@ -628,7 +628,7 @@ a { color:#FFD84D; text-decoration:none; } a:hover { color:#FFFFFF; }
         </svg>
       </div>
       <div data-r="inote" style="position:relative; background:#FDF5A3; color:#18181B; padding:.9vw 1.2vw 1.1vw; min-width:11vw; border:1px solid rgba(24,24,27,.55); border-radius:2px; box-shadow:0 18px 40px -16px rgba(0,0,0,.8); transform:rotate(-1.2deg);">
-        <div style="font-family:'Caveat', cursive; font-weight:600; font-size:1.35vw; line-height:1.15;"><span style="font-weight:700; font-size:1.65vw;">Scroll down </span><span style="font-size:.72em;">to move through the teardown</span></div>
+        <div style="font-family:'Caveat', cursive; font-weight:600; font-size:1.35vw; line-height:1.15;"><span style="font-weight:700; font-size:1.65vw;"> Scroll down to move through the teardown </span></div>
       </div>
       <span style="display:inline-flex; align-items:center; gap:.5vw; font-family:'JetBrains Mono', monospace; font-size:.74vw; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.75); white-space:nowrap;">Begin the teardown ›</span>
     </div>
@@ -724,29 +724,29 @@ class Component extends DCLogic {
   // 14 dialogue beats × 2 lines, plus five dedicated GTM Law beats.
   BEATS = {
     1:  ['elliot', 'suspicious', `Wait... why the hell does a single automated fraud tool need four different ways to charge? It looks completely chaotic.`, ''],
-    2:  ['maya', 'explaining', `Because a merchant isn't paying for the same thing at every stage of their lifecycle. They are unbundling confidence.`, ''],
+    2:  ['maya', 'explaining', `Ya, It looks chaotic at first. Because a merchant isn't paying for the same thing at every stage of their lifecycle. They are actually unbundling confidence.`, ''],
     3:  ['elliot', 'calm', `Oh, $0 insights? If the audit layer is free forever, what stops a merchant from just sitting on the free tier, checking their leaks, and never upgrading?`, '?'],
-    4:  ['maya', 'explaining', `They don't care. They want merchants to see exactly how much money they are losing before asking them to pay.`, ''],
+    4:  ['maya', 'explaining', `Ya, They don't care. They want merchants to see exactly how much money they are losing before asking them to pay.`, ''],
     5:  ['elliot', 'awe', `So the free tier isn't a charity—it’s just a way to prove the problem exists?`, '!'],
     6:  ['maya', 'cheeky', `Exactly. If you can't see the bleeding numbers on your own dashboard yet, even a small price feels like a gamble.`, '✦'],
     7:  ['elliot', 'suspicious', `Fine, that hooks them. But then they slap you with a $0.20 fee per transaction scan. Why switch metrics out of nowhere?`, '?'],
     8:  ['maya', 'explaining', `Because now the code is actively running inside their checkout pipeline. The pricing metric starts mimicking their actual daily workflow.`, ''],
     9:  ['elliot', 'contempt', `But it still says the first 1,000 scans are free. Why give away that much volume if they already completed onboarding?`, ''],
-    10: ['maya', 'cheeky', `To delay the payment checkpoint. They don't ask for a financial commitment until the user has real proof that the product actually works.`, '✦'],
+    10: ['maya', 'cheeky', `Well, They don't want the customer to think about the bill yet. They don't ask for a financial commitment until the user has real proof that the product actually works.`, '✦'],
     11: ['elliot', 'calm', 'And once usage gets meaningful, it\'s $29? But why freeze it to a flat subscription after being transaction-based?', '?'],
     12: ['maya', 'explaining', `Yes. Because the buying question completely changes from “Should I buy this?” to “Am I getting enough value to keep using it?”`, ''],
-    13: ['elliot', 'concernedFear', `But then why jump all the way to 25%?`, '?'],
+    13: ['elliot', 'concernedFear', `Okay, but this is where I get lost. If $29 works... why jump all the way to 25%?`, '?'],
     14: ['maya', 'explaining', `Because now the value isn't usage. It's the money Chargeflow actually recovers.`, ''],
     15: ['elliot', 'suspicious', `So they completely stop charging for the software itself at the top tier?`, '?'],
-    16: ['maya', 'explaining', `Precisely. They shift the invoice away from lines of code and price directly against the economic outcome the software engineers.`, ''],
+    16: ['maya', 'explaining', `Precisely. They shift the invoice away from lines of code and price directly against the economic outcome the software creates.`, ''],
     21: ['elliot', 'calm', `I was looking for a way to recover revenue lost to chargebacks.`, ''],
     22: ['elliot', 'awe', `I finally saw how much I was losing to chargebacks, for free.`, '!'],
     23: ['elliot', 'contempt', `Then I saw the $0.20 transaction fee.`, ''],
     24: ['elliot', 'calm', `But the first 1,000 transactions were free, so I could test it without much risk.`, ''],
     25: ['elliot', 'smileBig', `Once Chargeflow became part of my workflow, $29 felt easier to justify.`, ''],
     26: ['elliot', 'awe', `Then I saw the 25% recovery model. I only pay more when Chargeflow actually recovers more money.`, '✦'],
-    27: ['elliot', 'suspicious', `So the ultimate lesson isn't just to use "standard success-based pricing".`, ''],
-    28: ['maya', 'explaining', `The lesson is to never force an upfront cost on an unproven value. You move your price closer to the outcome only as that outcome becomes completely visible.`, '']
+    27: ['elliot', 'suspicious', `So the lesson isn't just to use success-based pricing, but earn the right to charge for the outcome.`, ''],
+    28: ['maya', 'explaining', `Exactly. Don't force an upfront cost on unproven value. Move your price closer to the outcome as that value becomes undeniable.`, '']
 
   };
   FACE_COMBOS = ['elliot-awe','elliot-calm','elliot-concernedFear','elliot-contempt','elliot-rage','elliot-smileBig','elliot-suspicious','marcus-calm','marcus-concerned','marcus-driven','maya-cheeky','maya-explaining','priya-awe','priya-blank','priya-calm','priya-concerned'];
@@ -765,21 +765,21 @@ class Component extends DCLogic {
   7: ['$0.20 fee per transaction scan'],
   8: ['mimicking their actual daily workflow'],
   9: ['1,000 scans are free'],
-  10: ['delay the payment checkpoint'],
+  10: ['don\'t want the customer to think about the bill'],
   11: ['$29'],
   12: ['Am I getting enough value to keep using it?'],
   13: ['25%'],
   14: ['the money Chargeflow actually recovers'],
   15: ['stop charging for the software itself'],
-  16: ['economic outcome the software engineers'],
+  16: ['economic outcome the software creates'],
   21: ['recover revenue lost to chargebacks'],
   22: ['for free'],
   23: ['$0.20 transaction fee'],
   24: ['1,000 transactions were free'],
   25: ['$29 felt easier to justify'],
   26: ['25% recovery model'],
-  27: ['use standard success-based pricing'],
-  28: ['move your price closer to the outcome']
+  27: ['success-based pricing'],
+  28: ['Don\'t force an upfront cost on unproven value']
 };
   scribble(ph) {
     const blob = React.createElement('path', {
