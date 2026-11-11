@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#080B09}a{color:#fff}a:hover{color:#9be3b8}*{box-sizing:border-box}
+.poll-opt{transition:background .2s,border-color .2s,transform .2s,opacity .2s}
+.poll-opt:hover{border-color:rgba(127,227,174,0.6) !important;transform:translateX(3px)}
+.poll-opt[data-state="right"],.poll-opt[data-state="answer"]{background:rgba(127,227,174,0.14) !important;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"]{background:rgba(240,71,95,0.12) !important;border-color:#f0475f !important}
+.poll-opt[data-state="dim"]{opacity:.45}
+.poll-opt[data-state="right"] .poll-dot,.poll-opt[data-state="answer"] .poll-dot{background:#7fe3ae;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"] .poll-dot{background:#f0475f;border-color:#f0475f !important}
+.poll-dot::after{content:attr(data-mark);color:#080B09;font:800 12px Manrope,sans-serif}
+@keyframes dashFlow{to{stroke-dashoffset:-32}}
+@keyframes nudgeY{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(6px)}}
+@keyframes lensSpin{to{transform:rotate(360deg)}}
+.lens-dot{transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.lens-node:hover .lens-dot{transform:scale(1.08)}
+.lens-node[data-on="1"] .lens-dot{background:var(--c);color:#080B09 !important;transform:scale(1.15);box-shadow:0 0 0 6px rgba(255,255,255,0.06),0 0 24px var(--c)}
+@keyframes pollIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="cs-wrap" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:980px;margin:0 auto;padding:44px 40px 80px;color:#fff">
+  <nav class="cs-toc" style="position:sticky;top:44px;align-self:start;display:flex;flex-direction:column;gap:4px">
+    <span style="font:600 18px Caveat,cursive;color:#7fe3ae;padding:0 10px 8px">in this teardown</span>
+    <a href="#ab-intro" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The problem</a>
+    <a href="#ab-borrow" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">Borrowing distribution</a>
+    <a href="#ab-model" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">GTM Law</a>
+    <a href="#ab-end" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">Share this teardown</a>
+  </nav>
+  <article style="min-width:0;max-width:680px;display:flex;flex-direction:column;gap:20px;font:400 17px/1.75 Manrope,sans-serif;color:rgba(255,255,255,0.8)">
+    <header id="ab-intro" style="display:flex;flex-direction:column;gap:16px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,0.09);scroll-margin-top:24px">
+      <span style="align-self:flex-start;font:600 18px Caveat,cursive;color:#7fe3ae;transform:rotate(-2deg)">case study · distribution</span>
+      <h1 style="margin:0;font:800 clamp(32px,4.2vw,46px)/1.06 Manrope,sans-serif;letter-spacing:-0.035em;color:#fff;text-wrap:balance">How Airbnb Used <span style="background-image:linear-gradient(rgba(130,225,175,0.85),rgba(130,225,175,0.85));background-repeat:no-repeat;background-size:100% 4px;background-position:0 94%">Craigslist</span> to Get Its First Customers</h1>
+      <p style="margin:0;font:500 20px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">How Airbnb solved its chicken-and-egg problem by borrowing an audience it didn’t have.</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex"><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;background:#e07fbf"><img src="./avatars/maya-explaining.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;margin-left:-10px;background:#f2c95c"><img src="./avatars/elliot-calm.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+        <span style="font:600 12px Manrope,sans-serif;color:rgba(255,255,255,0.55)">GTM Examples · Aug 17, 2026 · {{ meta }} read</span>
+      </div>
+    </header>
+    <p style="margin:0;text-wrap:pretty">Airbnb wanted to make it easier for people to rent out spare rooms and homes to travelers.</p>
+    <p style="margin:0;text-wrap:pretty">But there was a problem.</p>
+    <p style="margin:0;text-wrap:pretty">It faced a <strong style="color:#fff">typical chicken-and-egg problem</strong>.</p>
+    <p style="margin:0;text-wrap:pretty">To attract travelers, Airbnb needed enough listings.</p>
+    <p style="margin:0;text-wrap:pretty">To convince people to list their homes, it needed enough travelers.</p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">The marketplace needed both sides before either side had a reason to show up.</strong></p>
+    <p style="margin:0;text-wrap:pretty">Building an audience from scratch would take time. But Airbnb didn’t need to create demand if it could find people who were already looking for accommodation.</p>
+    <p style="margin:0;text-wrap:pretty">So it looked elsewhere.</p>
+    <p style="margin:0;text-wrap:pretty">And the answer was Craigslist.</p>
+    <p style="margin:0;text-wrap:pretty">Airbnb used Craigslist to reach people already searching for accommodation, giving the company an initial source of demand while it built up its own marketplace.</p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!2-cH!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5de678e6-dbc3-4e87-89fc-d071577ed227_2216x1288.png" alt="Airbnb and Craigslist" style="display:block;width:100%"></figure>
+    <p style="margin:0;text-wrap:pretty">It wasn’t a scalable distribution strategy. But Airbnb didn’t need one yet.</p>
+    <p style="margin:0;text-wrap:pretty">It needed enough activity to get the marketplace moving.</p>
+    <h2 id="ab-borrow" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">Borrowing distribution before building it</h2>
+    <p style="margin:0;text-wrap:pretty">The Craigslist strategy gave Airbnb a way to get early demand while it worked on building its own supply.</p>
+    <p style="margin:0;text-wrap:pretty">As more hosts joined, Airbnb had more listings to offer travelers.</p>
+    <p style="margin:0;text-wrap:pretty">More listings attracted more guests.</p>
+    <p style="margin:0;text-wrap:pretty">Successful stays generated reviews, giving future travelers more confidence to book.</p>
+    <p style="margin:0;text-wrap:pretty">And as demand grew, more hosts had a reason to list their properties.</p>
+    <div style="padding:18px 20px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:8px">
+      <span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#f3df6e"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:110px;text-wrap:balance">More hosts join</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#8fc7ff"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:110px;text-wrap:balance">More listings</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#c4a8ff"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:110px;text-wrap:balance">More guests</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#7fe3ae"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:110px;text-wrap:balance">Reviews build confidence</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#f4a6c4"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:110px;text-wrap:balance">More hosts list ↺</span></span>
+    </div>
+    <p style="margin:0;text-wrap:pretty">The important decision wasn’t finding a clever way to use Craigslist.</p>
+    <p style="margin:0;text-wrap:pretty">It was recognizing that <strong style="color:#fff">Airbnb didn’t need to own distribution on day one.</strong></p>
+    <p style="margin:0;text-wrap:pretty">It could temporarily borrow an audience that already existed, use that traction to get both sides of the marketplace moving, and then build distribution of its own.</p>
+    <h2 id="ab-model" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">GTM Law</h2>
+    <p style="margin:0;text-wrap:pretty">When you’re solving an early distribution problem, don’t always try to build an audience from scratch.</p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">Find where your customers already are, borrow that distribution, and use the traction to build something you can eventually own.</strong></p>
+    <section id="ab-end" style="margin-top:14px;padding:22px 24px 24px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px">
+      <h2 style="margin:0;font:800 22px/1.25 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff">Found this useful?</h2>
+      <p style="margin:0;font:600 24px Caveat,cursive;color:#7fe3ae">Pass it on! 🙌</p>
+      <p style="margin:0;text-wrap:pretty">Share it with a founder or GTM lead who’s wrestling with the same problem.</p>
+      <div class="share-box" style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap"><div class="share-url" style="flex:1 1 220px;min-width:0;height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);font:500 14px Manrope,sans-serif;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all">https://gtmexamples.com/teardown/how-airbnb-used-craigslist-to-get-its-first-customers</div><button type="button" class="share-copy" data-url="https://gtmexamples.com/teardown/how-airbnb-used-craigslist-to-get-its-first-customers" style="flex:none;height:44px;padding:0 18px;border-radius:10px;border:0;background:#7fe3ae;color:#06110c;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#9be3b8">Copy link</button></div>
+      <p style="margin:4px 0 0">Until next time,</p>
+      <p style="margin:0;font:700 17px Manrope,sans-serif;color:#fff">gtmexamples! Ciao 🚀</p>
+    </section>
+  </article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:980,&quot;height&quot;:1400},&quot;meta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2 min&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() { return { meta: this.props.meta ?? '2 min' }; }
+}
+</script>
+</body>
+</html>

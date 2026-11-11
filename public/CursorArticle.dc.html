@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#080B09}a{color:#fff}a:hover{color:#9be3b8}*{box-sizing:border-box}
+.poll-opt{transition:background .2s,border-color .2s,transform .2s,opacity .2s}
+.poll-opt:hover{border-color:rgba(127,227,174,0.6) !important;transform:translateX(3px)}
+.poll-opt[data-state="right"],.poll-opt[data-state="answer"]{background:rgba(127,227,174,0.14) !important;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"]{background:rgba(240,71,95,0.12) !important;border-color:#f0475f !important}
+.poll-opt[data-state="dim"]{opacity:.45}
+.poll-opt[data-state="right"] .poll-dot,.poll-opt[data-state="answer"] .poll-dot{background:#7fe3ae;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"] .poll-dot{background:#f0475f;border-color:#f0475f !important}
+.poll-dot::after{content:attr(data-mark);color:#080B09;font:800 12px Manrope,sans-serif}
+@keyframes dashFlow{to{stroke-dashoffset:-32}}
+@keyframes nudgeY{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(6px)}}
+@keyframes lensSpin{to{transform:rotate(360deg)}}
+.lens-dot{transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.lens-node:hover .lens-dot{transform:scale(1.08)}
+.lens-node[data-on="1"] .lens-dot{background:var(--c);color:#080B09 !important;transform:scale(1.15);box-shadow:0 0 0 6px rgba(255,255,255,0.06),0 0 24px var(--c)}
+@keyframes pollIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="cs-wrap" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:980px;margin:0 auto;padding:44px 40px 80px;color:#fff">
+  <nav class="cs-toc" style="position:sticky;top:44px;align-self:start;display:flex;flex-direction:column;gap:4px">
+    <span style="font:600 18px Caveat,cursive;color:#7fe3ae;padding:0 10px 8px">in this teardown</span>
+    <a href="#cu-intro" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The record</a>
+    <a href="#cu-problem" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The Problem</a>
+    <a href="#cu-pivot" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The Adoption Pivot</a>
+    <a href="#cu-end" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">Share this teardown</a>
+  </nav>
+  <article style="min-width:0;max-width:680px;display:flex;flex-direction:column;gap:20px;font:400 17px/1.75 Manrope,sans-serif;color:rgba(255,255,255,0.8)">
+    <header id="cu-intro" style="display:flex;flex-direction:column;gap:16px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,0.09);scroll-margin-top:24px">
+      <span style="align-self:flex-start;font:600 18px Caveat,cursive;color:#7fe3ae;transform:rotate(-2deg)">case study · distribution</span>
+      <h1 style="margin:0;font:800 clamp(32px,4.2vw,46px)/1.06 Manrope,sans-serif;letter-spacing:-0.035em;color:#fff;text-wrap:balance">How Cursor Hit <span style="background-image:linear-gradient(rgba(130,225,175,0.85),rgba(130,225,175,0.85));background-repeat:no-repeat;background-size:100% 4px;background-position:0 94%">1 to 100 million ARR</span> in 12 months</h1>
+      <p style="margin:0;font:500 20px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">No enterprise sales, no high-ticket deals — just a genius distribution leverage.</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex"><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;background:#e07fbf"><img src="./avatars/maya-explaining.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;margin-left:-10px;background:#f2c95c"><img src="./avatars/elliot-calm.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+        <span style="font:600 12px Manrope,sans-serif;color:rgba(255,255,255,0.55)">GTM Examples · Oct 14, 2026 · {{ meta }} read</span>
+      </div>
+    </header>
+    <p style="margin:0;text-wrap:pretty">I was auditing Cursor’s distribution engine yesterday…</p>
+    <p style="margin:0;text-wrap:pretty">…and spotted a fascinating pivot that completely rewrites the SaaS scaling playbook.</p>
+    <figure style="margin:6px 0;display:flex;flex-direction:column;gap:10px">
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!42gT!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6fef74ed-f7da-4ec1-bfdc-3d46967c1737_2020x1714.png" alt="Years from $1M to $100M ARR" style="display:block;width:100%"></div>
+      <figcaption style="font:italic 500 14px Manrope,sans-serif;color:rgba(255,255,255,0.55);text-align:center">Years from $1M to $100M...</figcaption>
+    </figure>
+    <p style="margin:0;text-wrap:pretty">For perspective, look at some of the recent records for the fastest-growing SaaS startups to hit $100M ARR:</p>
+    <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px">
+      <li style="padding-left:4px"><strong style="color:#fff">Wiz: 18 months</strong></li>
+      <li style="padding-left:4px"><strong style="color:#fff">Deel: 20 months</strong></li>
+      <li style="padding-left:4px"><strong style="color:#fff">Ramp: 24 months</strong></li>
+    </ul>
+    <p style="margin:0;text-wrap:pretty">But Cursor did it in just 12 months..</p>
+    <p style="margin:0;text-wrap:pretty">And what’s even more surprising is that they did it with:</p>
+    <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px">
+      <li style="padding-left:4px"><strong style="color:#fff">Zero enterprise sales teams,</strong></li>
+      <li style="padding-left:4px"><strong style="color:#fff">Zero high-ticket contracts,</strong></li>
+      <li style="padding-left:4px"><strong style="color:#fff">Zero massive ad spend.</strong></li>
+    </ul>
+    <p style="margin:0;text-wrap:pretty">Rather than building a fresh IDE, Cursor weaponized VS Code’s existing 40M+ developer distribution base..</p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!Td1N!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6c58d2ca-bf7c-4405-8d05-34f6137568a4_3658x2317.png" alt="Cursor built on VS Code's developer base" style="display:block;width:100%"></figure>
+    <div style="position:relative;padding:22px 24px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <span style="font:700 10px Manrope,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5)">Quick poll</span>
+        <span style="font:600 12px Manrope,sans-serif;color:rgba(255,255,255,0.5)">{{ pollHint }}</span>
+      </div>
+      <div style="font:700 19px/1.4 Manrope,sans-serif;color:#fff;text-wrap:pretty">Q: What is the primary growth lever unlocked by forking an existing open-source ecosystem?</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ pollOpts }}" as="o" hint-placeholder-count="3">
+          <button class="poll-opt" data-state="{{ o.state }}" onClick="{{ o.pick }}" type="button" style="display:flex;align-items:flex-start;gap:12px;width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.88);font:500 15px/1.45 Manrope,sans-serif;text-align:left;cursor:pointer">
+            <span class="poll-dot" data-mark="{{ o.mark }}" style="flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center"></span>
+            <span><strong style="color:#fff">{{ o.key }})</strong> {{ o.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ pollAnswered }}" hint-placeholder-val="{{ false }}">
+        <div style="font:600 22px/1.25 Caveat,cursive;color:{{ pollVerdictColor }};animation:pollIn .35s ease both">{{ pollVerdict }}</div>
+      </sc-if>
+    </div>
+    <div aria-hidden="true" style="position:relative;height:520px;margin:-6px 0 -4px">
+      <svg viewBox="0 0 120 520" preserveAspectRatio="none" style="position:absolute;left:46px;top:0;width:120px;height:100%;overflow:visible">
+        <path d="M40 4 C 96 50, 0 100, 44 150 C 88 200, 2 250, 44 300 C 88 350, 4 400, 46 498" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 9" style="animation:dashFlow 1.4s linear infinite"></path>
+        <path d="M33 484 L46 504 L60 487" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div style="position:absolute;left:140px;top:170px;display:flex;align-items:center;gap:14px;animation:nudgeY 2.4s ease-in-out infinite">
+        <div style="position:relative;flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#f2c95c;border:2.5px solid #18181B;box-shadow:0 0 0 4px rgba(242,201,92,0.22),0 12px 24px rgba(0,0,0,0.5)">
+          <img src="https://api.dicebear.com/9.x/open-peeps/svg?seed=cf-elliot&face=suspicious&head=short4&facialHairProbability=0&accessoriesProbability=0&maskProbability=0&backgroundColor=transparent" alt="" style="position:absolute;left:0;top:8%;width:100%">
+        </div>
+        <div style="position:relative;padding:12px 16px 14px;background:#f3df6e;color:#2a2410;border-radius:3px;transform:rotate(-3deg);box-shadow:0 12px 26px rgba(0,0,0,0.45);font:600 24px/1.15 Caveat,cursive;white-space:nowrap">
+          <div style="position:absolute;top:-10px;left:50%;width:58px;height:18px;margin-left:-29px;transform:rotate(4deg);background:rgba(244,166,196,0.75);box-shadow:0 2px 4px rgba(0,0,0,0.3)"></div>
+          Take a moment to think.. 🤔<br><span style="font-size:28px;font-weight:700">no cheating .. 🙈👀</span>
+          <span style="position:absolute;right:-26px;top:-18px;font-size:26px;transform:rotate(14deg)">⏳</span>
+        </div>
+      </div>
+    </div>
+    <h2 id="cu-problem" style="margin:8px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">The Problem</h2>
+    <p style="margin:0;text-wrap:pretty">If you guessed <strong style="color:#7fe3ae">B</strong> (<strong style="color:#7fe3ae">Zero User Switching Costs</strong>), you are spot on! 👏</p>
+    <p style="margin:0;text-wrap:pretty">Developers are quite protective of their custom environments anyway...</p>
+    <p style="margin:0;text-wrap:pretty">Forcing them to adopt a brand-new interface would have killed activation instantly.</p>
+    <p style="margin:0;text-wrap:pretty">Instead, by forking Microsoft’s VS Code, Cursor eliminated that friction from day one.</p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!WZGp!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4564ea87-9d69-4bcb-afe0-4f45cbb65cec_1533x1016.png" alt="Cursor preserves the VS Code workspace" style="display:block;width:100%"></figure>
+    <p style="margin:0;text-wrap:pretty">The moment an engineer downloads Cursor, their usual workspace is already preserved:</p>
+    <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px">
+      <li style="padding-left:4px">Same keyboard shortcuts, keeping muscle memory intact.</li>
+      <li style="padding-left:4px">Same extension files, so favorite tools are right there.</li>
+      <li style="padding-left:4px">Same custom visual themes, so it feels like home.</li>
+    </ul>
+    <p style="margin:0;text-wrap:pretty">By completely removing the learning curve, the product mirrored a tool developers already used every single day.</p>
+    <h2 id="cu-pivot" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">The Adoption Pivot</h2>
+    <p style="margin:0"><strong style="color:#fff">Q: How do you scale to $100M ARR without enterprise sales?</strong></p>
+    <p style="margin:0;text-wrap:pretty">Well, you find a third option: Monetize the massive “<strong style="color:#fff">middle</strong>” of the market.</p>
+    <p style="margin:0;text-wrap:pretty">Instead of fighting multi-month enterprise sales cycles, Cursor executed frictionless PLG directly for individual engineers:</p>
+    <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px">
+      <li style="padding-left:4px"><strong style="color:#fff">Zero Sales Friction:</strong> No calls or credit cards required to test core features.</li>
+      <li style="padding-left:4px"><strong style="color:#fff">Massive User Volume:</strong> 360,000+ mid-ticket users outpaced enterprise revenue velocity.</li>
+      <li style="padding-left:4px"><strong style="color:#fff">Explosive Timing:</strong> Launching right when AI demand peaked resulted in an automatic referral loop.</li>
+    </ul>
+    <p style="margin:0;text-wrap:pretty">This single strategic alignment drives engineers straight from downloads into <strong style="color:#fff">active daily usage.</strong></p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!t0q1!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F539a89f3-fa99-43c8-ac4e-42034c7df200_3040x672.png" alt="GTM Law: Piggyback on existing habits" style="display:block;width:100%"></figure>
+    <p style="margin:0;text-wrap:pretty">When reviewing your product roadmap this week, filter your features through this exact diagnostic lens:</p>
+    <ol style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px">
+      <li style="padding-left:4px"><strong style="color:#fff">Capture</strong>: What daily tool does your audience already live inside?</li>
+      <li style="padding-left:4px"><strong style="color:#fff">Interpret</strong>: Which core workflows are non-negotiable to their routine?</li>
+      <li style="padding-left:4px"><strong style="color:#fff">Improve</strong>: How can you build on top of that system to drop switching friction to zero?</li>
+      <li style="padding-left:4px"><strong style="color:#fff">Measure</strong>: Did eliminating friction measurably boost day-30 retention?</li>
+      <li style="padding-left:4px"><strong style="color:#fff">Compound</strong>: Does that seamless habit trigger organic word-of-mouth?</li>
+    </ol>
+    <p style="margin:0;text-wrap:pretty">This creates a powerful growth loop...</p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">Frictionless onboarding drives active usage,</strong> <strong style="color:#fff">active usage feeds product improvements, and a superior experience powers organic referrals</strong>.</p>
+    <p style="margin:0;text-wrap:pretty">If your startup is trying to win a crowded market by just shipping more standalone features, you might be fighting an uphill battle.</p>
+    <p style="margin:0;text-wrap:pretty">But nicely done, Cursor 🙏</p>
+    <section id="cu-end" style="margin-top:14px;padding:22px 24px 24px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px">
+      <h2 style="margin:0;font:800 22px/1.25 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff">Found this useful?</h2>
+      <p style="margin:0;font:600 24px Caveat,cursive;color:#7fe3ae">Pass it on! 🙌</p>
+      <p style="margin:0;text-wrap:pretty">Share it with a founder or GTM lead who’s wrestling with the same problem.</p>
+      <div class="share-box" style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap"><div class="share-url" style="flex:1 1 220px;min-width:0;height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);font:500 14px Manrope,sans-serif;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all">https://gtmexamples.com/teardown/how-cursor-hit-1-to-100-million-arr-in-12-months</div><button type="button" class="share-copy" data-url="https://gtmexamples.com/teardown/how-cursor-hit-1-to-100-million-arr-in-12-months" style="flex:none;height:44px;padding:0 18px;border-radius:10px;border:0;background:#7fe3ae;color:#06110c;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#9be3b8">Copy link</button></div>
+      <p style="margin:4px 0 0">Until next time,</p>
+      <p style="margin:0;font:700 17px Manrope,sans-serif;color:#fff">gtmexamples! Ciao 🚀</p>
+    </section>
+  </article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:980,&quot;height&quot;:1400},&quot;meta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4 min&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { pick: null, lens: 0, lensAuto: true };
+  LENS = [
+    ['Capture', 'What daily tool does your audience already live inside?'],
+    ['Interpret', 'Which core workflows are non-negotiable to their routine?'],
+    ['Improve', 'How can you build on top of that system to drop switching friction to zero?'],
+    ['Measure', 'Did eliminating friction measurably boost day-30 retention?'],
+    ['Compound', 'Does that seamless habit trigger organic word-of-mouth?']
+  ];
+  OPTS = [['A', 'Viral Loop Mechanics'], ['B', 'Zero User Switching Costs'], ['C', 'Higher Contract Values']];
+  renderVals() {
+    const pick = this.state.pick, answered = pick != null, right = pick === 'B';
+    return {
+      meta: this.props.meta ?? '4 min',
+      ...Object.fromEntries([0,1,2,3,4].flatMap(k => [['lens' + k, this.state.lens === k ? '1' : '0'], ['pickLens' + k, () => this.setState({ lens: k, lensAuto: false })]])),
+      lensKey: String(this.state.lens), lensNum: '0' + (this.state.lens + 1), lensName: this.LENS[this.state.lens][0], lensQ: this.LENS[this.state.lens][1],
+      pollOpts: this.OPTS.map(([key, label]) => ({
+        key, label,
+        state: !answered ? 'idle' : key === 'B' ? (right ? 'right' : 'answer') : key === pick ? 'wrong' : 'dim',
+        mark: !answered ? '' : key === 'B' ? '✓' : key === pick ? '✕' : '',
+        pick: () => this.setState({ pick: key })
+      })),
+      pollAnswered: answered,
+      pollHint: answered ? 'Tap another to change' : 'Pick one',
+      pollVerdict: right ? 'Spot on! Keep reading 👇' : 'Not quite. The answer is B — read on 👇',
+      pollVerdictColor: right ? '#7fe3ae' : '#f3df6e'
+    };
+  }
+}
+</script>
+</body>
+</html>

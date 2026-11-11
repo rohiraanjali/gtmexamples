@@ -19,6 +19,118 @@ body{margin:0;background:#120f0c;font-family:Manrope,Helvetica,Arial,sans-serif;
 a{color:#fff}a:hover{color:#9be3b8}
 *{box-sizing:border-box}
 input::placeholder{color:rgba(255,255,255,0.45)}
+@keyframes sheetIn{from{transform:translate3d(calc(100% + 24px),0,0);opacity:.88}to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes sheetOut{from{transform:translate3d(0,0,0);opacity:1}to{transform:translate3d(calc(100% + 24px),0,0);opacity:.88}}
+@keyframes sheetFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sheet-panel>*{animation:sheetFade .45s ease .22s both}
+.sheet-wrap{animation:sheetIn .52s cubic-bezier(.16,1,.3,1) both;will-change:transform,opacity}
+.sheet-wrap .sheet-panel{animation:none !important}
+.sheet-wrap[data-switching="1"] .sheet-panel{animation:none !important}
+.sheet-wrap[data-switching="1"] .sheet-panel>*{animation:none !important}
+.sheet-wrap[data-switching="1"]{animation:none !important;will-change:auto}
+.sheet-wrap[data-closing="1"]{animation:sheetOut .3s cubic-bezier(.4,0,1,1) both !important}
+.sheet-wrap[data-closing="1"]{pointer-events:none}
+.sheet-wrap[data-layout="drawer"]{top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:auto !important;display:flex;justify-content:flex-end;background:rgba(6,5,4,0.55);transition:none}
+.sheet-wrap[data-layout="drawer"] .sheet-panel{width:min(760px,100%) !important;border-radius:20px 0 0 20px !important;border-right:0 !important}
+.sheet-wrap[data-layout="drawer"] .sheet-expand{display:none !important}
+.sheet-wrap{transition:width .6s cubic-bezier(.22,1,.36,1)}
+.sheet-wrap[data-full="1"]{width:calc(100vw - 24px) !important}
+html,body{background:#0b0907}
+[data-split]{height:100vh;overflow-x:hidden !important;overflow-y:auto !important;transition:width .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1),margin .6s cubic-bezier(.22,1,.36,1),border-radius .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1),border-color .6s ease}
+[data-split="0"]{width:100%;margin:0;border-radius:0;border:1px solid transparent;box-shadow:0 0 0 rgba(0,0,0,0)}
+[data-split="1"]{margin:12px;width:calc(100% - var(--pane-w,clamp(420px,40vw,640px)) - 36px) !important;height:calc(100vh - 24px);min-height:0 !important;overflow-y:auto !important;overscroll-behavior:contain;border-radius:20px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 24px 60px rgba(0,0,0,0.55)}
+[data-split="1"] .board-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+.board-grid{transition:gap .6s cubic-bezier(.22,1,.36,1)}
+.board-sidebar{flex-basis:200px;transition:flex-basis .46s cubic-bezier(.2,.8,.2,1),width .46s cubic-bezier(.2,.8,.2,1),margin .46s cubic-bezier(.2,.8,.2,1),opacity .32s ease-out,transform .46s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.board-content{transition:gap .46s cubic-bezier(.2,.8,.2,1),padding .46s cubic-bezier(.2,.8,.2,1)}
+[data-split="1"] .board-sidebar{flex-basis:0 !important;width:0 !important;margin-right:-26px;opacity:0;transform:translateX(-16px);pointer-events:none;transition:flex-basis .46s cubic-bezier(.2,.8,.2,1),width .46s cubic-bezier(.2,.8,.2,1),margin .46s cubic-bezier(.2,.8,.2,1),opacity .32s ease-in,transform .46s cubic-bezier(.2,.8,.2,1)}
+[data-split="1"] .board-content{padding-left:24px !important}
+[data-split="1"] .board-count{display:none}
+[data-split="1"] .cta-arrow{display:none}
+[data-active="1"]{border-color:#7fe3ae !important;box-shadow:0 0 0 2px #7fe3ae,0 18px 40px rgba(0,0,0,0.55) !important;transform:rotate(0deg) !important}
+.sheet-wrap .cs-toc{display:none !important}
+.sheet-wrap .cs-wrap{grid-template-columns:1fr !important;padding:30px 30px 64px !important}
+.sheet-wrap .cs-stages{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.motif-art{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.tcard:hover .motif-art{transform:scale(1.08) translateY(-2%)}
+.sheet-wrap .cs-wrap header > h1,.sheet-wrap .cs-wrap header > p,.sheet-wrap .cs-wrap header > span:first-child{display:none !important}
+.sheet-wrap .cs-wrap header{gap:0 !important;padding:2px 0 22px !important}
+.sheet-wrap .cs-wrap{padding-top:22px !important}
+@media (max-width:600px){.sheet-banner{margin:18px 18px 0 !important;min-height:200px !important}}
+.cs-wrap figure img{cursor:zoom-in}
+@keyframes sheetDim{from{opacity:0}to{opacity:1}}
+@keyframes lbIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.sheet-panel{border:1.5px solid var(--pc,#7fe3ae) !important;box-shadow:0 0 0 1px color-mix(in srgb,var(--pc,#7fe3ae) 18%,transparent),0 0 40px color-mix(in srgb,var(--pc,#7fe3ae) 16%,transparent),0 24px 60px rgba(0,0,0,0.6) !important}
+.sheet-panel{height:calc(100% - 28px) !important;margin-top:28px;border-top-left-radius:0 !important}
+.sheet-tab,.sheet-back{animation:none !important;will-change:auto}
+html[data-dragging="1"] .sheet-wrap,html[data-dragging="1"] [data-split]{transition:none !important}
+html[data-dragging="1"]{user-select:none;cursor:col-resize}
+.sheet-divider span{transition:border-color .2s,height .2s,background .2s}
+.sheet-divider:hover span{border-color:var(--pc,#7fe3ae);height:64px}
+.sheet-wrap[data-full="1"] .sheet-divider{display:none}
+@media (max-width:980px){.sheet-divider{display:none !important}}
+@media (max-width:980px){
+  .sheet-back{display:none !important}
+  .sheet-wrap{background:#080B09 !important}
+  .sheet-panel{border-left:0 !important;border-right:0 !important;border-bottom:0 !important;box-shadow:none !important;border-radius:0 !important}
+  .sheet-tab{top:0 !important}
+  .sheet-wrap{padding-top:env(safe-area-inset-top)}
+  .sheet-tab{left:12px !important}
+  .sheet-head{gap:10px !important;padding:12px 16px !important}
+  .sheet-head a[href*="Chargeflow"]{display:none !important}
+}
+@media (max-width:600px){
+  .sheet-head > div:first-child > div:last-child{font-size:15px !important}
+  .sheet-head button[aria-label="Close teardown"]{width:36px !important;height:36px !important}
+  .sheet-wrap .cs-wrap{padding:18px 18px 56px !important}
+  .sheet-wrap .cs-wrap article{font-size:16px !important;line-height:1.7 !important;gap:16px !important}
+  .sheet-wrap .cs-wrap h2{font-size:22px !important;margin-top:18px !important}
+  .sheet-wrap .cs-wrap h3{font-size:17px !important}
+  .cs-wrap div[aria-hidden="true"]:has(> svg[viewBox="0 0 120 520"]){height:380px !important;margin:-6px 0 -4px !important}
+  .cs-wrap div[aria-hidden="true"]:has(> svg[viewBox="0 0 120 520"]) > svg{left:6px !important;width:80px !important}
+  .cs-wrap div[aria-hidden="true"]:has(> svg[viewBox="0 0 120 520"]) > div{left:72px !important;right:0 !important;top:120px !important;gap:10px !important}
+  .cs-wrap div[aria-hidden="true"]:has(> svg[viewBox="0 0 120 520"]) > div > div:first-child{width:56px !important;height:56px !important}
+  .cs-wrap div[aria-hidden="true"]:has(> svg[viewBox="0 0 120 520"]) > div > div:last-child{white-space:normal !important;font-size:20px !important;padding:10px 12px 12px !important;min-width:0;max-width:calc(100% - 66px)}
+  .cs-wrap div[aria-hidden="true"]:has(> svg[viewBox="0 0 120 520"]) > div > div:last-child > span:last-child{right:-6px !important;top:-14px !important}
+  .sheet-wrap .cs-wrap{overflow-x:hidden}
+  .poll-opt{font-size:14px !important;padding:11px 12px !important}
+  .board-header{padding:14px 16px !important;gap:10px !important}
+  .board-content{padding:10px 16px 6px !important;gap:16px !important}
+  .board-grid{gap:14px !important}
+  .board-footer{padding:12px 16px 20px !important}
+  .sheet-head{padding:10px 14px !important;gap:8px !important}
+  .sheet-head button{flex:none}
+  .sheet-banner{margin:14px 14px 0 !important;border-radius:12px !important;min-height:180px !important}
+  .sheet-wrap .cs-wrap{padding:14px 16px 48px !important}
+  .sheet-wrap .cs-wrap header{padding:0 0 16px !important}
+  .sheet-wrap .cs-wrap article{gap:14px !important}
+  .sheet-wrap .cs-wrap h2{margin-top:14px !important;line-height:1.2 !important}
+  .sheet-wrap .cs-wrap figure{margin:2px 0 !important}
+  .sheet-wrap .cs-wrap ul,.sheet-wrap .cs-wrap ol{padding-left:20px !important;gap:8px !important}
+  .sheet-wrap .cs-wrap section[id$="-end"]{padding:18px 16px 20px !important;margin-top:8px !important}
+  .sheet-wrap .cs-wrap div[style*="padding: 18px 20px"],.sheet-wrap .cs-wrap div[style*="padding: 22px 24px"]{padding:14px 14px !important}
+  .tcard .thumb-pad{padding:12px}
+}
+.sheet-banner{transition:max-width .6s cubic-bezier(.22,1,.36,1)}
+.sheet-wrap[data-full="1"] .sheet-banner{max-width:920px;margin-left:auto !important;margin-right:auto !important}
+@media (max-width:600px){
+  [data-split] .board-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}
+  [data-split] .tcard > div:first-child{aspect-ratio:4/5 !important}
+  [data-split] .tcard{border-radius:14px !important}
+  [data-split] .tcard .tcard-sub,[data-split] .tcard .tcard-meta{display:none !important}
+  [data-split] .tcard .tcard-soon{left:8px !important;bottom:36px !important;padding:4px 8px !important;font-size:8px !important}
+  [data-split] .tcard > div:first-child > div[style*="right: 12px"]{right:8px !important;bottom:8px !important;padding:4px 8px !important;font-size:9px !important;max-width:calc(100% - 16px) !important}
+}
+@media (max-width:360px){[data-split] .board-grid{grid-template-columns:1fr !important}}
+@keyframes skelShine{0%{background-position:-400px 0}100%{background-position:400px 0}}
+.skel{background:linear-gradient(90deg,rgba(255,255,255,0.05) 0%,rgba(255,255,255,0.11) 50%,rgba(255,255,255,0.05) 100%);background-size:800px 100%;animation:skelShine 1.4s linear infinite}
+.sheet-scroll:has(.cs-wrap) .sheet-skel{display:none}
+.sheet-banner:empty{background:linear-gradient(90deg,#131317 0%,#1b1b20 50%,#131317 100%) !important;background-size:800px 100% !important;animation:skelShine 1.4s linear infinite}
+.sheet-wrap .cs-wrap figure img:not(.is-loaded){background:linear-gradient(90deg,#121512 0%,#1a1d1a 50%,#121512 100%);background-size:800px 100%;animation:skelShine 1.4s linear infinite;min-height:140px}
+@media (max-width:600px){.sheet-skel{padding:16px 16px 40px !important}}
+button[data-empty="1"]{opacity:.38}
+button[data-empty="1"]:hover{opacity:.7}
+@media (min-width:981px){.board-sidebar{position:sticky !important;top:20px;align-self:flex-start;max-height:calc(100vh - 40px)}}
 @keyframes heroIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes catPop{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-2deg)}65%{transform:scale(0.94) rotate(1.5deg)}100%{transform:scale(1) rotate(0deg)}}
 /* Board layout: fluid desktop, tablet, and phone arrangements. */
@@ -26,11 +138,16 @@ input::placeholder{color:rgba(255,255,255,0.45)}
 .category-picker{display:none}
 @media (min-width:981px){.newsletter-copy{white-space:nowrap}}
 @media (max-width:980px){
+  [data-split="1"]{margin:0 !important;width:100% !important;border-radius:0 !important;border:0 !important}
+  .sheet-wrap{top:0 !important;right:0 !important;bottom:0 !important;width:100% !important}
+  .sheet-panel{border-radius:0 !important}
+  .cs-wrap{grid-template-columns:1fr !important;padding:28px 24px 60px !important}
+  .cs-toc{display:none !important}
   .board-header{grid-template-columns:1fr auto !important;padding:22px 24px !important}
   .board-header>div:nth-child(2){grid-column:1/-1;grid-row:2;width:100% !important;margin-top:4px}
   .board-count{display:none}
   .board-content{flex-direction:column !important;gap:20px !important;padding:20px 24px 8px !important}
-  .board-sidebar{width:100% !important;flex-direction:row !important;align-items:center;justify-content:space-between;gap:14px !important;padding-top:0 !important}
+  .board-sidebar{width:100% !important;flex-basis:auto !important;flex-direction:row !important;align-items:center;justify-content:space-between;gap:14px !important;padding-top:0 !important}
   .board-sidebar>div:last-child{display:none}
   .board-sidebar>div:first-child{display:flex !important;flex:none;padding:0 !important}
   .board-sidebar>div:first-child svg{display:none}
@@ -47,6 +164,10 @@ input::placeholder{color:rgba(255,255,255,0.45)}
   .gate-modal>div:last-child{gap:28px !important;padding:0 !important}
 }
 @media (max-width:600px){
+  .sheet-panel{width:100vw !important;border-radius:0 !important}
+  .sheet-head{padding:14px 16px !important}
+  .cs-wrap{padding:22px 18px 48px !important}
+  .cs-tiers,.cs-stages{grid-template-columns:1fr !important}
   .board-header{padding:18px 20px !important;gap:12px !important}
   .board-header>div:first-child>div:nth-child(2)>span{font-size:18px !important}
   .board-header>div:nth-child(2){height:42px !important;padding:0 14px !important}
@@ -62,10 +183,7 @@ input::placeholder{color:rgba(255,255,255,0.45)}
 }
 </style>
 </helmet>
-<div data-screen-label="Board" style="position:relative;width:100%;min-height:100vh;overflow:hidden;background:#15110d;display:flex;flex-direction:column">
-  <div style="position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,0.045) 0.8px,transparent 1px),radial-gradient(rgba(0,0,0,0.5) 0.9px,transparent 1.2px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px"></div>
-  <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(110,220,160,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(110,220,160,0.05) 1px,transparent 1px);background-size:48px 48px"></div>
-  <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(60,50,40,0.25) 0%,rgba(0,0,0,0) 50%),linear-gradient(180deg,rgba(0,0,0,0.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0.55) 100%)"></div>
+<div data-screen-label="Board" data-split="{{ split }}" style="position:relative;width:100%;min-height:100vh;min-height:100dvh;overflow:hidden;background-color:#15110d;background-image:radial-gradient(rgba(255,255,255,0.045) 0.8px,transparent 1px),radial-gradient(rgba(0,0,0,0.5) 0.9px,transparent 1.2px),linear-gradient(rgba(110,220,160,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(110,220,160,0.05) 1px,transparent 1px);background-size:7px 7px,11px 11px,48px 48px,48px 48px;background-position:0 0,3px 5px,0 0,0 0;background-attachment:local;display:flex;flex-direction:column">
 
   <div class="board-header" style="position:relative;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:26px 32px">
     <div style="display:flex;align-items:center;gap:12px;justify-self:start;position:relative">
@@ -100,8 +218,9 @@ input::placeholder{color:rgba(255,255,255,0.45)}
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
         <sc-for list="{{ cats }}" as="c" hint-placeholder-count="7">
-          <button onClick="{{ c.select }}" style="display:inline-flex;align-items:center;gap:10px;height:{{ c.h }};padding:0 18px 0 16px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.color }};font:600 {{ c.fs }} Manrope,sans-serif;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,box-shadow .2s;transform:rotate({{ c.tilt }});margin-left:{{ c.indent }};box-shadow:0 8px 20px rgba(0,0,0,0.3);animation:{{ c.anim }}" style-hover="transform:rotate(0deg) translateY(-2px);border-color:rgba(255,255,255,0.5);box-shadow:0 12px 26px rgba(0,0,0,0.45)" style-active="transform:scale(0.96)">
-            <span style="white-space:nowrap">{{ c.label }}</span>
+          <button class="cat-btn" onClick="{{ c.select }}" data-empty="{{ c.emptyFlag }}" data-on="{{ c.onFlag }}" style="display:inline-flex;align-items:center;gap:10px;height:{{ c.h }};padding:0 18px 0 16px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.color }};font:600 {{ c.fs }} Manrope,sans-serif;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,box-shadow .2s;transform:rotate({{ c.tilt }});margin-left:{{ c.indent }};box-shadow:0 8px 20px rgba(0,0,0,0.3);animation:{{ c.anim }}" style-hover="transform:rotate(0deg) translateY(-2px);border-color:rgba(255,255,255,0.5);box-shadow:0 12px 26px rgba(0,0,0,0.45)" style-active="transform:scale(0.96)">
+            <span style="position:relative;white-space:nowrap">{{ c.label }}<sc-if value="{{ c.isActive }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:-4%;right:-4%;bottom:-7px;width:108%;height:8px;overflow:visible"><path d="M2 7 C 22 3, 46 10, 70 5 S 94 6, 98 4" fill="none" stroke="#06110c" stroke-width="2.4" stroke-linecap="round" opacity=".55"></path></svg></sc-if></span>
+            <span class="cat-count" style="font:700 11px Manrope,sans-serif;opacity:.6">{{ c.liveLabel }}</span>
           </button>
         </sc-for>
       </div>
@@ -174,7 +293,7 @@ input::placeholder{color:rgba(255,255,255,0.45)}
     </div>
     <div class="board-grid" style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px">
       <sc-for list="{{ items }}" as="it" hint-placeholder-count="7">
-        <div onClick="{{ it.open }}" style="position:relative;overflow:visible;border-radius:16px;background:rgba(24,24,26,0.86);border:1px solid rgba(255,255,255,0.09);padding:{{ it.cardPad }};display:flex;flex-direction:column;gap:10px;cursor:{{ it.cursor }};box-shadow:0 12px 28px rgba(0,0,0,0.45);transform:rotate({{ it.tilt }});transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .35s,border-color .25s;z-index:1" style-hover="transform:rotate(0deg) translateY(-12px) scale(1.05);background:rgba(40,40,44,0.96);box-shadow:0 28px 56px rgba(0,0,0,0.6),0 0 0 1px rgba(127,227,174,0.35);border-color:rgba(127,227,174,0.35);z-index:2">
+        <div class="tcard" onClick="{{ it.open }}" data-active="{{ it.active }}" style="position:relative;overflow:visible;border-radius:16px;background:rgba(24,24,26,0.86);border:1px solid rgba(255,255,255,0.09);padding:{{ it.cardPad }};display:flex;flex-direction:column;gap:10px;cursor:{{ it.cursor }};box-shadow:0 12px 28px rgba(0,0,0,0.45);transform:rotate({{ it.tilt }});transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .35s,border-color .25s;z-index:1" style-hover="transform:rotate(0deg) translateY(-12px) scale(1.05);background:rgba(40,40,44,0.96);box-shadow:0 28px 56px rgba(0,0,0,0.6),0 0 0 1px rgba(127,227,174,0.35);border-color:rgba(127,227,174,0.35);z-index:2">
           <div style="position:relative;aspect-ratio:{{ it.thumbRatio }};flex:{{ it.thumbFlex }};min-height:0;border-radius:{{ it.thumbRadius }};overflow:hidden;background:{{ it.thumbBg }};display:flex;align-items:center;justify-content:center;container-type:size;width:100%">
             <div style="position:absolute;inset:0;background:rgba(28,28,32,0.76);pointer-events:none"></div>
             <sc-if value="{{ it.isLadder }}" hint-placeholder-val="{{ false }}">
@@ -193,26 +312,134 @@ input::placeholder{color:rgba(255,255,255,0.45)}
                 </g>
               </svg>
             </sc-if>
+            <sc-if value="{{ it.hasImg }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;background-image:url({{ it.thumbImg }});background-size:cover;background-position:center;opacity:.55"></div>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,24,0.85) 0%,rgba(20,20,24,0.35) 55%,rgba(20,20,24,0.7) 100%)"></div>
+            </sc-if>
+            <sc-if value="{{ it.hasLogos }}" hint-placeholder-val="{{ false }}">
+              <sc-if value="{{ it.bgMode }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;inset:0;background:linear-gradient(150deg,{{ it.brand }} -10%,#111114 82%)"></div>
+              <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.16) 1px,transparent 1.2px);background-size:14px 14px;opacity:.5"></div>
+              <sc-if value="{{ it.firstLogo }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;right:-12%;bottom:-18%;width:78cqmin;height:78cqmin;background-image:url({{ it.firstLogo }});background-size:contain;background-repeat:no-repeat;background-position:center;opacity:.18;transform:rotate(-14deg);filter:grayscale(1) brightness(2.2)"></div>
+              </sc-if>
+              </sc-if>
+              <sc-if value="{{ it.motifMode }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:0;background:#111114"></div><div style="position:absolute;inset:0;background:linear-gradient(150deg,{{ it.brand }} -10%,#111114 82%);opacity:.55"></div>
+                <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.16) 1px,transparent 1.2px);background-size:14px 14px;opacity:.3"></div>
+                <sc-if value="{{ it.firstLogo }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;right:-12%;bottom:-18%;width:78cqmin;height:78cqmin;background-image:url({{ it.firstLogo }});background-size:contain;background-repeat:no-repeat;background-position:center;opacity:.07;transform:rotate(-14deg);filter:grayscale(1) brightness(2.2)"></div>
+                </sc-if>
+                <sc-if value="{{ it.mCollapse }}" hint-placeholder-val="{{ false }}">
+                <div class="motif-art" style="position:absolute;left:16px;right:16px;top:40%;bottom:calc(12px + 34px);display:flex;align-items:center;justify-content:center;gap:3cqmin"><div style="display:flex;align-items:flex-end;gap:1.6cqmin"><span style="width:4.4cqmin;height:8cqmin;border-radius:1cqmin;background:{{ it.brand }};opacity:0.55"></span><span style="width:4.4cqmin;height:12cqmin;border-radius:1cqmin;background:{{ it.brand }};opacity:0.7"></span><span style="width:4.4cqmin;height:16cqmin;border-radius:1cqmin;background:{{ it.brand }};opacity:0.85"></span><span style="width:4.4cqmin;height:20cqmin;border-radius:1cqmin;background:{{ it.brand }};opacity:1"></span></div><span style="flex:none;font:700 7cqmin/1 Manrope,sans-serif;color:rgba(255,255,255,0.55)">→</span><div style="flex:none;width:15cqmin;height:15cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoB }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div></div>
+                </sc-if>
+                <sc-if value="{{ it.mBridge }}" hint-placeholder-val="{{ false }}">
+                <div class="motif-art" style="position:absolute;left:16px;right:16px;top:40%;bottom:calc(12px + 34px);display:flex;align-items:center;justify-content:center;gap:3cqmin"><div style="flex:none;width:13cqmin;height:13cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoA }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div><span style="flex:0 1 18cqmin;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.5) 0 6px,transparent 6px 11px)"></span><span style="flex:none;font:700 7cqmin/1 Manrope,sans-serif;color:rgba(255,255,255,0.55)">→</span><div style="flex:none;width:16cqmin;height:16cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoB }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div></div>
+                </sc-if>
+                <sc-if value="{{ it.mLoop }}" hint-placeholder-val="{{ false }}">
+                <div class="motif-art" style="position:absolute;left:16px;right:16px;top:40%;bottom:calc(12px + 34px);display:flex;align-items:center;justify-content:center;gap:3cqmin"><div style="position:relative;width:30cqmin;height:30cqmin;border-radius:50%;border:2px dashed {{ it.brand }};display:flex;align-items:center;justify-content:center"><div style="flex:none;width:14cqmin;height:14cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoB }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div><span style="position:absolute;right:-1cqmin;top:1cqmin;font:800 7cqmin/1 Manrope,sans-serif;color:{{ it.brand }}">↻</span></div></div>
+                </sc-if>
+                <sc-if value="{{ it.mJump }}" hint-placeholder-val="{{ false }}">
+                <div class="motif-art" style="position:absolute;left:16px;right:16px;top:40%;bottom:calc(12px + 34px);display:flex;align-items:center;justify-content:center;gap:3cqmin"><div style="display:flex;align-items:flex-end;gap:4cqmin"><div style="display:flex;flex-direction:column;align-items:center;gap:1.2cqmin"><span style="font:700 clamp(11px,5cqmin,15px)/1 Manrope,sans-serif;color:rgba(255,255,255,0.7)">{{ it.jumpA }}</span><span style="width:8cqmin;height:4cqmin;border-radius:1cqmin;background:rgba(255,255,255,0.3)"></span></div><div style="display:flex;flex-direction:column;align-items:center;gap:1.2cqmin"><span style="font:800 clamp(13px,6.4cqmin,20px)/1 Manrope,sans-serif;color:#fff">{{ it.jumpB }}</span><span style="width:8cqmin;height:22cqmin;border-radius:1cqmin;background:{{ it.brand }}"></span></div></div><div style="flex:none;width:13cqmin;height:13cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoB }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div></div>
+                </sc-if>
+                <sc-if value="{{ it.mTimeline }}" hint-placeholder-val="{{ false }}">
+                <div class="motif-art" style="position:absolute;left:16px;right:16px;top:40%;bottom:calc(12px + 34px);display:flex;align-items:center;justify-content:center;gap:3cqmin"><div style="flex:none;width:12cqmin;height:12cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoB }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div><div style="position:relative;flex:1;max-width:44cqmin;height:2px;background:rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:space-between"><span style="width:3cqmin;height:3cqmin;border-radius:50%;background:{{ it.brand }}"></span><span style="width:3cqmin;height:3cqmin;border-radius:50%;background:{{ it.brand }}"></span><span style="width:3cqmin;height:3cqmin;border-radius:50%;background:{{ it.brand }}"></span><span style="width:3cqmin;height:3cqmin;border-radius:50%;background:#f0475f"></span><span style="position:absolute;right:-3cqmin;bottom:3cqmin;font:600 clamp(13px,6cqmin,18px)/1 Caveat,cursive;color:#f0475f;white-space:nowrap">priced here</span><span style="position:absolute;left:0;top:3cqmin;font:600 clamp(13px,6cqmin,18px)/1 Caveat,cursive;color:rgba(255,255,255,0.7);white-space:nowrap">value starts</span></div></div>
+                </sc-if>
+                <sc-if value="{{ it.mCliff }}" hint-placeholder-val="{{ false }}">
+                <div class="motif-art" style="position:absolute;left:16px;right:16px;top:40%;bottom:calc(12px + 34px);display:flex;align-items:center;justify-content:center;gap:3cqmin"><div style="position:relative;width:56cqmin;height:24cqmin"><span style="position:absolute;left:0;top:10cqmin;width:34cqmin;height:2px;background:rgba(255,255,255,0.55)"></span><span style="position:absolute;left:34cqmin;top:10cqmin;width:2px;height:14cqmin;background:rgba(255,255,255,0.25)"></span><div style="position:absolute;left:0;top:1cqmin"><div style="flex:none;width:8cqmin;height:8cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoA }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div></div><div style="position:absolute;left:28cqmin;top:-1cqmin;transform:rotate(16deg)"><div style="flex:none;width:11cqmin;height:11cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoB }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div></div><span style="position:absolute;left:38cqmin;top:12cqmin;font:600 clamp(13px,6cqmin,18px)/1 Caveat,cursive;color:#f0475f;white-space:nowrap">rules change</span></div></div>
+                </sc-if>
+                <sc-if value="{{ it.mBubble }}" hint-placeholder-val="{{ false }}">
+                <div class="motif-art" style="position:absolute;left:16px;right:16px;top:40%;bottom:calc(12px + 34px);display:flex;align-items:center;justify-content:center;gap:3cqmin"><div style="position:relative;padding:2.4cqmin 4cqmin;border-radius:4cqmin 4cqmin 4cqmin 1cqmin;background:rgba(255,255,255,0.12);font:800 7cqmin/1 Manrope,sans-serif;color:rgba(255,255,255,0.55);text-decoration:line-through">• • •</div><span style="flex:none;font:700 7cqmin/1 Manrope,sans-serif;color:rgba(255,255,255,0.55)">→</span><div style="display:flex;align-items:center;gap:1.6cqmin;padding:2cqmin 3.4cqmin;border-radius:3cqmin;background:{{ it.brand }};font:700 clamp(12px,5.4cqmin,16px)/1 'JetBrains Mono',ui-monospace,monospace;color:#fff">ICP = true</div></div>
+                </sc-if>
+              </sc-if>
+              <sc-if value="{{ it.caseMode }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1d1a14 0%,#111114 90%)"></div>
+                <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 100%,{{ it.brand }}40 0%,rgba(0,0,0,0) 60%)"></div>
+                <div style="position:absolute;left:16px;right:16px;bottom:calc(12px + 34px);height:42%;transform:rotate(-1.4deg)">
+                  <div style="position:absolute;left:0;top:-4.4cqmin;width:30%;height:5cqmin;background:#cdb98a;border-radius:1.4cqmin 1.4cqmin 0 0"></div>
+                  <div style="position:absolute;inset:0;background:#d9c79e;border-radius:0 1.4cqmin 1.4cqmin 1.4cqmin;box-shadow:0 2cqmin 5cqmin rgba(0,0,0,0.55);background-image:repeating-linear-gradient(0deg,rgba(90,70,30,0.08) 0 1px,transparent 1px 6cqmin)"></div>
+                  <div style="position:absolute;inset:0;padding:3.4cqmin 4cqmin;display:flex;align-items:center;gap:3.4cqmin">
+                    <div style="display:flex;flex:none">
+                      <sc-for list="{{ it.logos }}" as="l" hint-placeholder-count="1">
+                        <div style="width:14cqmin;height:14cqmin;margin-right:-2cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2cqmin rgba(0,0,0,0.25)"><div style="width:64%;height:64%;background-image:url({{ l.src }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div>
+                      </sc-for>
+                      <sc-if value="{{ it.hasMono }}" hint-placeholder-val="{{ false }}">
+                        <div style="width:14cqmin;height:14cqmin;border-radius:3.4cqmin;background:#fff;color:#111114;display:flex;align-items:center;justify-content:center;font:800 8cqmin/1 Manrope,sans-serif">{{ it.mono }}</div>
+                      </sc-if>
+                    </div>
+                    <div style="min-width:0;display:flex;flex-direction:column;gap:1cqmin;margin-left:2cqmin">
+                      <span style="font:500 clamp(10px,4.4cqmin,13px)/1 'JetBrains Mono',ui-monospace,Menlo,monospace;color:rgba(42,36,16,0.6)">verdict</span>
+                      <span style="font:700 clamp(15px,7.6cqmin,24px)/1.05 Caveat,cursive;color:#2a2410;text-wrap:balance">{{ it.verdict }}</span>
+                    </div>
+                  </div>
+                  <div style="position:absolute;right:3cqmin;top:-6cqmin;padding:1.2cqmin 2.6cqmin;border:2px solid #d9443a;border-radius:1.6cqmin;color:#d9443a;font:700 clamp(10px,4.6cqmin,14px)/1 'JetBrains Mono',ui-monospace,Menlo,monospace;transform:rotate(8deg);background:rgba(17,17,20,0.35);opacity:.92">{{ it.caseNo }}</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ it.polMode }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:0;background:#1b1611"></div>
+                <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.06) 0.8px,transparent 1px),radial-gradient(rgba(0,0,0,0.5) 0.9px,transparent 1.2px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px"></div>
+                <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 70%,{{ it.brand }}33 0%,rgba(0,0,0,0) 60%)"></div>
+                <div style="position:absolute;left:14%;bottom:calc(12px + 34px);width:38cqmin;padding:2cqmin 2cqmin 0;background:#f7f4ec;box-shadow:0 2cqmin 5cqmin rgba(0,0,0,0.55);transform:rotate({{ it.tiltA }});display:flex;flex-direction:column">
+                  <div style="position:absolute;top:-3cqmin;left:50%;width:20cqmin;height:6cqmin;margin-left:-10cqmin;background:rgba(243,223,110,0.78);transform:rotate(-3deg);box-shadow:0 0.6cqmin 1.2cqmin rgba(0,0,0,0.3)"></div>
+                  <div style="position:relative;aspect-ratio:1;background:linear-gradient(150deg,{{ it.brand }} 0%,#141416 100%);display:flex;align-items:center;justify-content:center;gap:1.6cqmin">
+                    <sc-for list="{{ it.logos }}" as="l" hint-placeholder-count="1">
+                      <div style="width:15cqmin;height:15cqmin;border-radius:4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1cqmin 2.4cqmin rgba(0,0,0,0.35)"><div style="width:64%;height:64%;background-image:url({{ l.src }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div>
+                    </sc-for>
+                    <sc-if value="{{ it.hasMono }}" hint-placeholder-val="{{ false }}">
+                      <div style="width:15cqmin;height:15cqmin;border-radius:4cqmin;background:#fff;color:#111114;display:flex;align-items:center;justify-content:center;font:800 9cqmin/1 Manrope,sans-serif">{{ it.mono }}</div>
+                    </sc-if>
+                  </div>
+                  <div style="padding:1.6cqmin 0 2.6cqmin;text-align:center;font:600 clamp(13px,6.4cqmin,20px)/1 Caveat,cursive;color:#2a2410;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.who }}</div>
+                </div>
+                <div style="position:absolute;left:56%;bottom:calc(12px + 48px);width:32cqmin;padding:2.6cqmin 2.8cqmin 3cqmin;background:#f3df6e;color:#2a2410;box-shadow:0 1.6cqmin 4cqmin rgba(0,0,0,0.5);transform:rotate({{ it.tiltB }});display:flex;flex-direction:column;gap:0.6cqmin">
+                  <span style="font:700 clamp(16px,8cqmin,26px)/1 Caveat,cursive">{{ it.stat }}</span>
+                  <span style="font:600 clamp(12px,5.2cqmin,16px)/1.1 Caveat,cursive;opacity:.85">{{ it.statLabel }}</span>
+                </div>
+              </sc-if>
+              <sc-if value="{{ it.tileMode }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;left:0;right:0;top:57%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:0">
+                <sc-for list="{{ it.logos }}" as="l" hint-placeholder-count="1">
+                  <div style="width:24cqmin;height:24cqmin;margin:0 -2cqmin;border-radius:6cqmin;background:#fff;box-shadow:0 1.6cqmin 4cqmin rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)">
+                    <div style="width:62%;height:62%;background-image:url({{ l.src }});background-size:contain;background-repeat:no-repeat;background-position:center"></div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ it.hasMono }}" hint-placeholder-val="{{ false }}">
+                  <div style="width:24cqmin;height:24cqmin;border-radius:6cqmin;background:#fff;color:#111114;box-shadow:0 1.6cqmin 4cqmin rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;font:800 14cqmin/1 Manrope,sans-serif;transform:rotate(-4deg)">{{ it.mono }}</div>
+                </sc-if>
+              </div>
+              </sc-if>
+              <sc-if value="{{ it.numMode }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;left:16px;right:16px;top:44%;display:flex;flex-direction:column;gap:1cqmin">
+                  <div style="display:flex;align-items:center;gap:3cqmin">
+                    <span style="font:800 clamp(28px,19cqmin,60px)/1 Manrope,sans-serif;letter-spacing:-0.04em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,0.5);white-space:nowrap">{{ it.stat }}</span>
+                    <sc-if value="{{ it.firstLogo }}" hint-placeholder-val="{{ false }}">
+                      <div style="flex:none;width:12cqmin;height:12cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1cqmin 3cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.firstLogo }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div>
+                    </sc-if>
+                  </div>
+                  <span style="font:600 clamp(12px,6cqmin,16px)/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.8)">{{ it.statLabel }}</span>
+                </div>
+              </sc-if>
+            </sc-if>
             <sc-if value="{{ it.plainThumb }}" hint-placeholder-val="{{ true }}">
               
             </sc-if>
             <div style="position:absolute;left:16px;right:16px;top:16px;display:flex;flex-direction:column;gap:9px">
               <div style="font:800 clamp(16px,9cqmin,26px)/1.14 Manrope,sans-serif;color:#fff;letter-spacing:-0.025em;text-shadow:0 2px 10px rgba(0,0,0,0.7);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ it.title }}</div>
-              <div style="font:500 clamp(11.5px,5.8cqmin,15px)/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-shadow:0 1px 6px rgba(0,0,0,0.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none">{{ it.sub }}</div>
+              <div class="tcard-sub" style="font:500 clamp(11.5px,5.8cqmin,15px)/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-shadow:0 1px 6px rgba(0,0,0,0.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none">{{ it.sub }}</div>
             </div>
-            <sc-if value="{{ !it.comingSoon }}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{ it.showPlay }}" hint-placeholder-val="{{ true }}">
             <div style="position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:clamp(34px,17cqmin,46px);height:clamp(34px,17cqmin,46px);border-radius:50%;background:rgba(255,255,255,0.16);border:1.5px solid rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.5)">
               <svg viewBox="0 0 24 24" style="width:42%;height:42%"><path d="M8 5v14l11-7z" fill="#fff"></path></svg>
             </div>
             </sc-if>
             <sc-if value="{{ !it.comingSoon }}" hint-placeholder-val="{{ true }}">
-            <div style="position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(120,120,128,0.55);backdrop-filter:blur(4px);font:600 11px Manrope,sans-serif;color:#fff">
+            <div class="tcard-meta" style="position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(120,120,128,0.55);backdrop-filter:blur(4px);font:600 11px Manrope,sans-serif;color:#fff">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.6.5-.9 1.2-1 2.1h-5c-.1-.9-.4-1.6-1-2.1A6 6 0 0 1 12 3z"></path></svg>
               <span>{{ it.meta }}</span>
             </div>
             </sc-if>
             <sc-if value="{{ it.comingSoon }}" hint-placeholder-val="{{ false }}">
-              <div style="position:absolute;left:12px;bottom:12px;padding:5px 9px;border-radius:999px;background:rgba(18,18,21,0.62);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.18);font:600 9px Manrope,sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.78)">Coming soon</div>
+              <div class="tcard-soon" style="position:absolute;left:12px;bottom:12px;padding:5px 9px;border-radius:999px;background:rgba(18,18,21,0.62);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.18);font:600 9px Manrope,sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.78)">Coming soon</div>
             </sc-if>
             <div style="position:absolute;right:12px;bottom:12px;max-width:calc(100% - 92px);padding:5px 12px;border-radius:999px;background:{{ it.pillBg }};color:#1a1a1a;font:600 10px Manrope,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.pillLabel }}</div>
           </div>
@@ -295,7 +522,6 @@ input::placeholder{color:rgba(255,255,255,0.45)}
         </div>
         <div style="flex:1 1 320px;min-width:0;max-width:400px;display:flex;flex-direction:column;gap:14px">
           <h2 style="margin:0;font:700 clamp(26px,3vw,36px) Manrope,sans-serif;letter-spacing:-0.03em;line-height:1.1;color:#fff">Subscribe to keep reading<span style="color:#7fe3ae">.</span></h2>
-          <div style="font:400 17px Manrope,sans-serif;color:rgba(255,255,255,0.7)">Already a subscriber? <a href="#" onClick="{{ fakeLogin }}" style="color:#fff;text-decoration:underline">Log in here</a>.</div>
           <sc-if value="{{ gateEmailForm }}" hint-placeholder-val="{{ false }}">
             <form onSubmit="{{ submitGateSubscribe }}" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
               <input type="email" required="{{ true }}" value="{{ emailValue }}" onChange="{{ setEmail }}" placeholder="you@company.com" style="height:54px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.06);color:#fff;font:15px Manrope,sans-serif;outline:0" />
@@ -318,6 +544,134 @@ input::placeholder{color:rgba(255,255,255,0.45)}
           <div style="font:400 14px Manrope,sans-serif;color:rgba(255,255,255,0.6);margin-top:4px">We'll also send you our future teardowns so you don't miss them!</div>
         </div>
       </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="sheet-wrap" key="{{ sheetKey }}" data-layout="{{ layout }}" data-full="{{ sheetFull }}" data-closing="{{ sheetClosing }}" data-switching="{{ sheetSwitching }}" onClick="{{ sheetBackdrop }}" style="position:fixed;top:12px;right:12px;bottom:12px;width:var(--pane-w,clamp(420px,40vw,640px));z-index:14">
+      <div class="sheet-divider" onPointerDown="{{ startDrag }}" title="Drag to resize" role="separator" aria-orientation="vertical" style="position:absolute;left:-15px;top:28px;bottom:0;width:14px;cursor:col-resize;display:flex;align-items:center;justify-content:center;z-index:3">
+        <span style="width:10px;height:48px;border-radius:6px;background:#1c1c20;border:1px solid rgba(255,255,255,0.18);display:grid;grid-template-columns:repeat(2,2px);grid-auto-rows:2px;gap:4px 2px;align-content:center;justify-content:center"><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i></span>
+      </div>
+      <div aria-hidden="true" class="sheet-back" style="position:absolute;left:10px;right:-4px;top:34px;bottom:-6px;border-radius:20px;background:#17150f;border:1px solid rgba(255,255,255,0.08);transform:rotate(.7deg);box-shadow:0 20px 50px rgba(0,0,0,0.5)"></div>
+      <div aria-hidden="true" class="sheet-tab" style="position:absolute;left:0;top:0;height:30px;padding:0 36px 0 16px;display:flex;align-items:center;gap:8px;background:{{ sheetPill }};border-radius:12px 16px 0 0;clip-path:polygon(0 0,86% 0,100% 100%,0 100%);font:700 12px Manrope,sans-serif;color:#1a1a1a;z-index:2">{{ sheetTag }}<span style="font:600 16px/1 Caveat,cursive;color:rgba(26,26,26,0.6)">· case file</span></div>
+      <aside class="sheet-panel" role="region" aria-label="{{ sheetTitle }}" style="--pc:{{ sheetPill }};position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:#080B09;border:1px solid rgba(255,255,255,0.1);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.55);animation:sheetIn .78s cubic-bezier(.22,.61,.36,1) both;will-change:translate,opacity">
+        <div class="sheet-head" style="display:flex;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,0.09);background:#15110d">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font:600 11px Manrope,sans-serif;color:rgba(255,255,255,0.5)">{{ sheetMeta }}</span>
+            </div>
+            <div style="font:800 18px/1.2 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sheetTitle }}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex:none">
+            <button onClick="{{ sheetPrev }}" aria-label="Previous teardown" title="Previous teardown" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:rgba(255,255,255,0.08)">←</button>
+            <button onClick="{{ sheetNext }}" aria-label="Next teardown" title="Next teardown" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:rgba(255,255,255,0.08)">→</button>
+          </div>
+          <button class="sheet-expand" onClick="{{ toggleFull }}" aria-label="{{ fullLabel }}" title="{{ fullLabel }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;font:600 12px Manrope,sans-serif;white-space:nowrap;cursor:pointer" style-hover="background:rgba(255,255,255,0.06)">{{ fullLabel }}</button>
+          <button onClick="{{ closeSheet }}" aria-label="Close teardown" style="width:40px;height:40px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,0.08);color:#fff;font-size:20px;cursor:pointer" style-hover="background:rgba(255,255,255,0.16)">×</button>
+        </div>
+        <sc-if value="{{ sheetIsLadder }}" hint-placeholder-val="{{ true }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="ChargeflowArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetCursor }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="CursorArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetSubstack }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="SubstackArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetHubspot }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="HubspotArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetPinterest }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="PinterestArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetZoom }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="ZoomArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetLinear }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="LinearArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetAirbnb }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="AirbnbArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetMidjourney }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="MidjourneyArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetSurveymonkey }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="SurveyMonkeyArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetZynga }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="ZyngaArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetJev }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="JevArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetEmergent }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <dc-import name="EmergentArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetSoon }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px;text-align:center;background-image:linear-gradient(rgba(110,220,160,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(110,220,160,0.05) 1px,transparent 1px);background-size:48px 48px">
+            <div style="padding:16px 20px 18px;background:#f3df6e;color:#2a2410;font:600 26px/1.15 Caveat,cursive;transform:rotate(-2deg);box-shadow:0 12px 26px rgba(0,0,0,0.45);max-width:360px">This teardown is still on the drafting table.</div>
+            <div style="font:500 14px Manrope,sans-serif;color:rgba(255,255,255,0.6);max-width:380px;text-wrap:pretty">{{ sheetSub }}</div>
+          </div>
+        </sc-if>
+      </aside>
+    </div>
+  </sc-if>
+  <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ lightboxBackdrop }}" role="dialog" aria-label="{{ lightboxAlt }}" style="position:fixed;inset:0;z-index:40;background:rgba(4,4,6,0.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:56px 28px 28px;animation:sheetDim .25s ease both">
+      <button onClick="{{ closeLightbox }}" aria-label="Close image" style="position:absolute;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,0.12);color:#fff;font-size:22px;line-height:1;cursor:pointer" style-hover="background:rgba(255,255,255,0.22)">×</button>
+      <div role="img" aria-label="{{ lightboxAlt }}" onClick="{{ closeLightbox }}" style="width:100%;height:100%;background-image:url({{ lightboxSrc }});background-size:contain;background-repeat:no-repeat;background-position:center;cursor:zoom-out;animation:lbIn .3s cubic-bezier(.22,1,.36,1) both;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.6))"></div>
     </div>
   </sc-if>
   <sc-if value="{{ openItem }}" hint-placeholder-val="{{ false }}">
@@ -369,10 +723,22 @@ input::placeholder{color:rgba(255,255,255,0.45)}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;resetSubscription&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;,&quot;description&quot;:&quot;Turn on to forget the saved subscription so the gate shows again&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;thumbStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;motif&quot;,&quot;case&quot;,&quot;polaroid&quot;,&quot;logo&quot;,&quot;number&quot;],&quot;default&quot;:&quot;motif&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Thumbnails&quot;},&quot;resetSubscription&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;,&quot;description&quot;:&quot;Turn on to forget the saved subscription so the gate shows again&quot;}}">
 class Component extends DCLogic {
-  state = { page: 0, open: null, query: '', cat: 'All', categoryPickerLabel: 'All teardowns', categoryPickerOpen: false, showSubscribeForm: false, subscribed: false, email: '', items: [
-    { title: "Chargeflow's Pricing Ladder", sub: '…how one principle got priced four ways.', tag: 'Pricing & Monetization', cat: 'Pricing & Monetization', meta: '4 min', thumb: 'ladder', featured: false },
+  state = { page: 0, open: null, query: '', cat: 'All', categoryPickerLabel: 'All teardowns', categoryPickerOpen: false, showSubscribeForm: false, subscribed: false, email: '', switching: false, items: [
+    { title: 'Chargeflow’s Pricing Disconnect', sub: 'Marketing built a 4-tier pricing wall. Product built a zero-risk core stack. Here’s what happened next...', tag: 'Pricing & Monetization', cat: 'Pricing & Monetization', meta: '4 min', article: 'chargeflow', slug: 'chargeflows-pricing-disconnect', thumbImg: 'https://substackcdn.com/image/fetch/$s_!r7zq!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc54db18f-8394-4e46-b7ea-783d5c24b0d5_5638x3545.png', motif: 'collapse', verdict: "priced four ways", who: "Chargeflow", stat: "4 → 1", statLabel: "pricing tiers", law: "Collapse confusing choices into one core stack.", brand: '#5B4BFF', domains: ["chargeflow.io"], thumb: 'ladder', featured: false },
+    { title: 'How Cursor Hit 1 to 100 million ARR in 12 months', sub: 'No enterprise sales, no high-ticket deals — just a genius distribution leverage.', tag: 'Distribution', cat: 'Distribution', meta: '4 min', article: 'cursor', slug: 'how-cursor-hit-1-to-100-million-arr-in-12-months', motif: 'bridge', verdict: "borrowed the habit", who: "Cursor × VS Code", stat: "12 mo", statLabel: "to $100M ARR", law: "Piggyback on the habits users already have.", brand: '#2B2B33', domains: ["cursor.com","code.visualstudio.com"], thumb: 'cursor', thumbImg: 'https://substackcdn.com/image/fetch/$s_!-Uxa!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F061d1546-051b-4cfc-9cba-874e4f3cab61_2400x1308.png' },
+    { title: 'How Substack Built a $1B+ Network Without Owning Content', sub: 'A teardown of the two compounding engines driving Substack’s creator acquisition, network discovery, and platform liquidity.', tag: 'Growth', cat: 'Growth', meta: '5 min', article: 'substack', slug: 'how-substack-built-a-1b-network-without-owning-content', isNew: true, motif: 'loop', verdict: "creators bring the crowd", who: "Substack", stat: "$1B+", statLabel: "network, zero owned content", law: "Let creators bring their own distribution.", brand: '#FF6719', domains: ["substack.com"], thumb: 'substack', thumbImg: 'https://substackcdn.com/image/fetch/$s_!UmKY!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2b59886c-d128-4b8e-ae98-2fb93834c5a9_1280x1280.png' },
+    { title: 'How HubSpot Built a Compounding Growth Loop', sub: 'Why standard content engines become expensive treadmills and how structural SEO lowers CAC at scale', tag: 'Growth', cat: 'Growth', meta: '5 min', article: 'hubspot', slug: 'how-hubspot-built-a-compounding-growth-loop', isNew: true, motif: 'loop', verdict: "treadmill, not flywheel", who: "HubSpot", stat: "LTV > CAC", statLabel: "or it’s a treadmill", law: "If round 1 doesn’t make round 2 cheaper, it isn’t a loop.", brand: '#FF7A59', domains: ["hubspot.com"], thumb: 'hubspot', thumbImg: 'https://substackcdn.com/image/fetch/$s_!Y9EI!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffad960f3-8c3e-46bc-b17a-d99b6bde9d91_1280x720.gif' },
+    { title: "Pinterest's 3K to 10M growth hack", sub: 'Do you think flatlining growth is a product problem? Here’s how Pinterest fixed theirs without writing a single line of code.', tag: 'Growth', cat: 'Growth', meta: '3 min', article: 'pinterest', slug: 'pinterests-3k-to-10m-growth-hack', isNew: true, motif: 'jump', jumpA: '3K', jumpB: '10M', verdict: "offline first", who: "Pinterest", stat: "3K → 10M", statLabel: "monthly users", law: "You can’t automate word-of-mouth early on.", brand: '#E60023', domains: ["pinterest.com"], thumb: 'pinterest', thumbImg: 'https://substackcdn.com/image/fetch/$s_!c1qh!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F40bb8008-2c18-4759-9a33-5fc4e5b56b4f_2536x1747.png' },
+    { title: 'Zoom Grew 30×. Why Stay Free?', sub: 'The monetization decision that shaped Zoom’s growth.', tag: 'Pricing & Monetization', cat: 'Pricing & Monetization', meta: '3 min', article: 'zoom', slug: 'zoom-grew-30x-why-stay-free', motif: 'jump', jumpA: '10M', jumpB: '300M', verdict: "free on purpose", who: "Zoom", stat: "30×", statLabel: "daily meeting participants", law: "Pricing should strengthen how a product spreads.", brand: '#2D8CFF', domains: ["zoom.us"], thumb: 'zoom', thumbImg: 'https://substackcdn.com/image/fetch/$s_!Y8vk!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdba54bba-aa3b-4484-a393-3640c8e48773_5073x2987.png' },
+    { title: 'How Linear Scaled to $100M ARR Without Any Marketing', sub: 'How Linear turned product into its biggest growth engine.', tag: 'Growth', cat: 'Growth', meta: '4 min', article: 'linear', slug: 'how-linear-scaled-to-100m-arr-without-any-marketing', motif: 'loop', verdict: "product as marketing", who: "Linear", stat: "$100M", statLabel: "ARR, no marketing", law: "Specificity reduces complexity.", brand: '#5E6AD2', domains: ["linear.app"], thumb: 'linear', thumbImg: 'https://substackcdn.com/image/fetch/$s_!lidm!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F858ffd89-25b4-4114-8c44-ab015724ed5b_2166x1260.png' },
+    { title: 'How Airbnb Used Craigslist to Get Its First Customers', sub: 'How Airbnb solved its chicken-and-egg problem by borrowing an audience it didn’t have.', tag: 'Distribution', cat: 'Distribution', meta: '2 min', article: 'airbnb', slug: 'how-airbnb-used-craigslist-to-get-its-first-customers', motif: 'bridge', verdict: "borrowed audience", who: "Airbnb × Craigslist", stat: "Borrowed", statLabel: "an audience it didn’t have", law: "Borrow distribution, then build your own.", brand: '#FF5A5F', domains: ["airbnb.com","craigslist.org"], thumb: 'airbnb', thumbImg: 'https://substackcdn.com/image/fetch/$s_!2-cH!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5de678e6-dbc3-4e87-89fc-d071577ed227_2216x1288.png' },
+    { title: 'How Midjourney Turned User Votes Into Its Moat', sub: 'Instead of fighting copycats by shipping endless features, the real moat comes from turning daily customer actions into a self-improving engine.', tag: 'Growth', cat: 'Growth', meta: '4 min', article: 'midjourney', slug: 'how-midjourney-turned-user-votes-into-its-moat', motif: 'loop', verdict: "votes become the moat", who: "Midjourney", stat: "1 vote", statLabel: "feeds two loops", law: "Turn daily customer actions into a self-improving engine.", brand: '#7B6CF6', domains: ["midjourney.com"], thumb: 'midjourney', thumbImg: 'https://substackcdn.com/image/fetch/$s_!dxPg!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0fd5f73e-aadd-4637-888b-e7f41c0d8807_1698x926.png' },
+    { title: 'Why SurveyMonkey’s Enterprise Plan Failed', sub: 'The pricing mistake that revealed how enterprise customers actually adopt software', tag: 'Pricing & Monetization', cat: 'Pricing & Monetization', meta: '2 min', article: 'surveymonkey', slug: 'why-surveymonkeys-enterprise-plan-failed', motif: 'timeline', verdict: "priced too late", who: "SurveyMonkey", stat: "When", statLabel: "not what, customers valued", law: "Price around how customers experience value.", brand: '#00BF6F', domains: ["surveymonkey.com"], thumb: 'surveymonkey', thumbImg: 'https://substackcdn.com/image/fetch/$s_!UR0V!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F412e2fda-719c-4f4d-b877-b340e565ff9c_3460x1956.png' },
+    { title: 'Why Zynga’s 30M DAU Engine Collapsed', sub: 'The $1B growth mistake of building an entire distribution engine on rented land.', tag: 'Distribution', cat: 'Distribution', meta: '3 min', article: 'zynga', slug: 'why-zyngas-30m-dau-engine-collapsed', motif: 'cliff', verdict: "rented land", who: "Zynga × Facebook", stat: "30M", statLabel: "DAU on rented land", law: "Build what you control before the rules change.", brand: '#E5322D', domains: ["zynga.com","facebook.com"], thumb: 'zynga', thumbImg: 'https://substackcdn.com/image/fetch/$s_!c9-v!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F24edb9bf-f481-412b-abd2-2d7dbc69829f_1376x768.png' },
+    { title: 'Jev Killed the Chat Window and Got 38M Views in Days', sub: 'The $40M seed launch proving that open text prompts have turned into a massive product liability', tag: 'Onboarding', cat: 'Onboarding', meta: '4 min', article: 'jev', slug: 'jev-killed-the-chat-window-and-got-38m-views-in-days', motif: 'bubble', verdict: "no small talk", who: "Jev", stat: "38M", statLabel: "launch views", law: "Skip the small talk and execute.", brand: '#2FA37A', domains: [], mono: 'J', thumb: 'jev', thumbImg: 'https://substackcdn.com/image/fetch/$s_!Qz-7!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7565f983-ba29-4377-a54d-74a69ad97737_1456x643.jpeg' },
+    { title: 'How Emergent Labs Hit $10M ARR in Two Months', sub: 'Lessons on How Emergent Labs Cracked Trust, Growth & Tech Distribution.', tag: 'Growth', cat: 'Growth', meta: '3 min', article: 'emergent', slug: 'how-emergent-labs-hit-10m-arr-in-two-months', motif: 'jump', jumpA: '$0', jumpB: '$10M', verdict: "trust first", who: "Emergent Labs", stat: "$10M", statLabel: "ARR in two months", law: "Sell trust and revenue follows.", brand: '#8B5CF6', domains: ["emergent.sh"], thumb: 'emergent', thumbImg: 'https://substackcdn.com/image/fetch/$s_!8WHb!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7a9d9328-2513-48ef-8de2-7a179956ec25_2200x1466.png' },
     { title: 'Linear launch week, in audio', sub: 'Linear · Launch', tag: 'Distribution', cat: 'Distribution', meta: '18 min', playable: true, thumb: 'audio teardown' },
     { title: "Loom's viral share loop", sub: 'Loom · Virality', tag: 'Growth', cat: 'Growth', meta: '12 min', thumb: 'share-link funnel' },
     { title: "Clay's community-led outbound", sub: 'Clay · Community', tag: 'Distribution', cat: 'Distribution', meta: '7 min', thumb: 'community map' },
@@ -380,7 +746,6 @@ class Component extends DCLogic {
     { title: 'Figma Config content engine', sub: 'Figma · Events', tag: 'Branding', cat: 'Branding', meta: '11 min', thumb: 'event site' },
     { title: "Glean's enterprise AI onboarding", sub: 'Glean · Enterprise AI', tag: 'Onboarding', cat: 'Onboarding', meta: 'live', live: true, playable: true, thumb: 'AI workspace setup' },
     { title: 'Superhuman white-glove onboarding', sub: 'Superhuman · Activation', tag: 'Onboarding', cat: 'Onboarding', meta: '14 min', thumb: 'onboarding call' },
-    { title: "Cursor's AI developer retention loop", sub: 'Cursor · Developer AI', tag: 'Retention', cat: 'Retention', meta: '10 min', thumb: 'developer workflow loop' },
     { title: "Slack's free-tier message cap", sub: 'Slack · Packaging', tag: 'Pricing & Monetization', cat: 'Pricing & Monetization', meta: '8 min', thumb: 'pricing page' },
     { title: 'Framer usage-based pricing rework', sub: 'Framer · Pricing', tag: 'Pricing & Monetization', cat: 'Pricing & Monetization', meta: '13 min', thumb: 'plan comparison' },
     { title: "Cal.com's open-source distribution wedge", sub: 'Cal.com · Open source', tag: 'Distribution', cat: 'Distribution', meta: '9 min', thumb: 'GitHub → signup path' },
@@ -389,13 +754,58 @@ class Component extends DCLogic {
     { title: 'Lovable free-to-paid credit gate', sub: 'Lovable · Monetization', tag: 'Pricing & Monetization', cat: 'Pricing & Monetization', meta: '8 min', thumb: 'credit paywall' },
   ]};
   componentDidMount() {
+    this._esc = e => { if (e.key !== 'Escape') return; if (this.state.lightbox) { this.setState({ lightbox: null }); return; } if (this.state.sheet != null) this._closeSheet(); };
+    this._imgClick = e => { const img = e.target.closest && e.target.closest('.cs-wrap figure img'); if (!img) return; e.preventDefault(); e.stopPropagation(); this.setState({ lightbox: img.currentSrc || img.src, lightboxAlt: img.alt || '' }); };
+    document.addEventListener('click', this._imgClick, true);
+    this._copyClick = e => { const b = e.target.closest && e.target.closest('.share-copy'); if (!b) return; const url = b.getAttribute('data-url'); const done = () => { b.textContent = 'Copied!'; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Copy link'; }, 1600); }; if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (err) {} ta.remove(); done(); } };
+    document.addEventListener('click', this._copyClick);
+    this._imgLoad = e => { if (e.target && e.target.tagName === 'IMG') e.target.classList.add('is-loaded'); };
+    document.addEventListener('load', this._imgLoad, true); document.addEventListener('error', this._imgLoad, true);
+    this._imgSweep = setInterval(() => document.querySelectorAll('.cs-wrap figure img:not(.is-loaded)').forEach(i => { if (i.complete) i.classList.add('is-loaded'); }), 500);
+    const route = (location.pathname.match(/\/teardown\/([a-z0-9-]+)/) || location.hash.match(/teardown\/([a-z0-9-]+)/) || [])[1];
+    if (route) { const j = this.state.items.findIndex(x => x.slug === route || x.article === route); if (j >= 0) setTimeout(() => this.setState({ sheet: j, closing: false }), 50); }
+    window.addEventListener('keydown', this._esc);
     try {
-      if (localStorage.getItem('gx-subscribed') === '1') {
-        this.setState({ subscribed: true, email: localStorage.getItem('gx-subscriber-email') || '' });
+      const savedEmail = (localStorage.getItem('gx-subscriber-email') || '').trim().toLowerCase();
+      if (localStorage.getItem('gx-subscribed') === '1' || savedEmail) {
+        this.setState({ subscribed: true, email: savedEmail });
       }
     } catch (e) {}
   }
-  componentDidUpdate(prev) {
+  _fillBanner() {
+    clearTimeout(this._bannerT);
+    this._bannerT = setTimeout(() => {
+      const banner = document.querySelector('.sheet-banner');
+      const thumb = document.querySelector('.tcard[data-active="1"] > div');
+      if (!banner || !thumb) return;
+      const clone = thumb.cloneNode(true);
+      clone.style.cssText += ';position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;container-type:size';
+      const mob = window.innerWidth < 600;
+      [...clone.children].forEach(ch => { const s = ch.getAttribute('style') || ''; if (/bottom:\s*12px/.test(s)) ch.remove(); else if (/top:\s*16px/.test(s)) { ch.style.left = mob ? '20px' : '32px'; ch.style.right = mob ? '20px' : '48%'; ch.style.top = '50%'; ch.style.transform = 'translateY(-50%)'; ch.style.gap = '12px'; [...ch.children].forEach((c, k) => { c.style.webkitLineClamp = 'unset'; c.style.whiteSpace = 'normal'; c.style.fontSize = k === 0 ? 'clamp(20px, 9.5cqmin, 30px)' : 'clamp(13px, 5cqmin, 16px)'; c.style.lineHeight = k === 0 ? '1.15' : '1.45'; c.style.display = 'block'; c.style.overflow = 'visible'; }); } });
+      clone.querySelectorAll('.motif-art').forEach(m => { if (mob) { m.style.display = 'none'; return; } m.style.top = '16%'; m.style.bottom = '16%'; m.style.left = '54%'; m.style.right = '32px'; });
+      banner.replaceChildren(clone);
+    }, 60);
+  }
+  _startDrag(e) {
+    e.preventDefault();
+    const html = document.documentElement;
+    html.dataset.dragging = '1';
+    const move = ev => { const w = Math.max(380, Math.min(window.innerWidth - 460, window.innerWidth - ev.clientX - 12)); html.style.setProperty('--pane-w', w + 'px'); };
+    const up = () => { delete html.dataset.dragging; window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  }
+  _closeSheet() {
+    if (this.state.sheet == null || this.state.closing) return;
+    this.setState({ closing: true });
+    clearTimeout(this._closeT);
+    this._closeT = setTimeout(() => this.setState({ sheet: null, closing: false, full: false, switching: false }), 300);
+  }
+  componentWillUnmount() { document.removeEventListener('click', this._imgClick, true); document.removeEventListener('click', this._copyClick); document.removeEventListener('load', this._imgLoad, true); document.removeEventListener('error', this._imgLoad, true); clearInterval(this._imgSweep); clearTimeout(this._closeT); window.removeEventListener('keydown', this._esc); document.body.style.overflow = ''; }
+  componentDidUpdate(prev, prevState) {
+    if (this._lastSheet !== this.state.sheet) { this._lastSheet = this.state.sheet; document.body.style.overflow = this.state.sheet != null ? 'hidden' : ''; try { const a = this.state.sheet != null ? (this.state.items[this.state.sheet].slug || this.state.items[this.state.sheet].article) : null; history.replaceState(null, '', a ? '#teardown/' + a : location.pathname + location.search); } catch (e) {} }
+    if (this.state.sheet != null && (!prevState || prevState.sheet !== this.state.sheet || prev.thumbStyle !== this.props.thumbStyle)) this._fillBanner();
+    if (prevState && (prevState.sheet != null) !== (this.state.sheet != null)) document.body.style.overflow = this.state.sheet != null ? 'hidden' : '';
     if (this.props.resetSubscription && !prev.resetSubscription) {
       try { localStorage.removeItem('gx-subscribed'); localStorage.removeItem('gx-subscriber-email'); } catch (e) {}
       this.setState({ subscribed: false, showSubscribeForm: false, email: '' });
@@ -440,7 +850,7 @@ class Component extends DCLogic {
           const profile = await response.json();
           if (!profile.email) return;
           this._subscribe({ showSubscribeForm: true, gateStep: null, open: null }, profile.email, 'google');
-          if (selected && selected.thumb === 'ladder') window.location.assign('./chargeflow-teardown.html');
+          if (selected) this.setState({ sheet: this.state.items.indexOf(selected) });
         } catch (e) {}
       }
     });
@@ -448,6 +858,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const { page, open, items, query, cat, subscribed } = this.state;
+    const layout = 'split';
     const catList = ['All','Branding','Onboarding','Retention','Pricing & Monetization','Distribution','Growth'];
     const thumbBgs = ['repeating-linear-gradient(135deg,rgba(255,255,255,0.09) 0 7px,rgba(255,255,255,0.025) 7px 14px)','repeating-linear-gradient(135deg,rgba(130,225,175,0.16) 0 7px,rgba(130,225,175,0.04) 7px 14px)','repeating-linear-gradient(135deg,rgba(243,223,110,0.14) 0 7px,rgba(243,223,110,0.035) 7px 14px)'];
     const q = query.trim().toLowerCase();
@@ -458,18 +869,18 @@ class Component extends DCLogic {
     const finishGateSubscription = (source) => {
       const selected = open !== null ? items[open] : null;
       this._subscribe({ showSubscribeForm: true, gateStep: null, open: null }, source === 'email' ? this.state.email : '', source);
-      if (selected && selected.thumb === 'ladder') window.location.assign('./chargeflow-teardown.html');
+      if (selected) this.setState({ sheet: open });
     };
     return {
       query, setQuery: e => this.setState({ query: e.target.value, page: 0 }),
-      scrollToTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+      scrollToTop: () => { const r = document.querySelector('[data-split]'); if (r) r.scrollTo({ top: 0, behavior: 'smooth' }); },
       categoryPickerOpen: this.state.categoryPickerOpen,
       categoryPickerLabel: this.state.categoryPickerLabel,
       toggleCategoryPicker: () => this.setState({ categoryPickerOpen: !this.state.categoryPickerOpen }),
       categoryOptions: catList.map((label, i) => ({ label, bg: cat === label ? 'rgba(127,227,174,.72)' : 'transparent', tilt: ['-.5deg','.3deg','-.2deg','.4deg','-.3deg','.2deg','-.4deg'][i], select: () => this.setState({ cat: label, categoryPickerLabel: label === 'All' ? 'All teardowns' : label, page: 0, categoryPickerOpen: false }) })),
-      boardCount: items.length,
-      cats: catList.map((label, i) => { const count = label === 'All' ? items.length : items.filter(it => it.cat === label).length; const active = cat === label; const big = count >= 5; const popping = this.state.popCat === label; return { label, count, anim: popping ? 'catPop .5s cubic-bezier(.34,1.56,.64,1)' : 'none', h: big ? '52px' : count >= 2 ? '44px' : '38px', fs: big ? '14px' : count >= 2 ? '12.5px' : '11.5px', tilt: ['-1.5deg','1deg','-0.6deg','1.4deg','-1deg','0.8deg','-1.2deg'][i % 7], indent: ['0px','14px','4px','22px','8px','18px','2px'][i % 7], bg: active ? '#7fe3ae' : 'rgba(255,255,255,0.06)', border: active ? '#7fe3ae' : 'rgba(255,255,255,0.18)', color: active ? '#06110c' : 'rgba(255,255,255,0.85)', select: () => { this.setState({ cat: label, categoryPickerLabel: label === 'All' ? 'All teardowns' : label, page: 0, popCat: label }); clearTimeout(this._popT); this._popT = setTimeout(() => this.setState({ popCat: null }), 520); } }; }),
-      items: pageItems.map(it => { const i = items.indexOf(it); const comingSoon = it.thumb !== 'ladder'; return { ...it, isLadder: !comingSoon, plainThumb: comingSoon, comingSoon, cursor: comingSoon ? 'not-allowed' : 'pointer', showText: false, cardPad: '0', thumbRatio: '4/3', thumbFlex: '0 0 auto', thumbRadius: '15px', pillLabel: it.cat, pillBg: ({'Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[it.cat] || '#e8e8e8', thumbLabel: it.thumb, thumbBg: thumbBgs[i % 3], tilt: ['-0.8deg','0.6deg','-0.5deg','1deg','-1deg','0.7deg'][i % 6], live: !!it.live, playable: !!it.playable, featured: !!it.featured, open: () => it.thumb === 'ladder' ? (subscribed ? window.location.assign('./chargeflow-teardown.html') : this.setState({ open: i })) : () => {} }; }),
+      boardCount: items.filter(x => x.article).length,
+      cats: catList.map((label, i) => { const count = label === 'All' ? items.length : items.filter(it => it.cat === label).length; const active = cat === label; const big = count >= 5; const popping = this.state.popCat === label; const live = label === 'All' ? items.filter(it => it.article).length : items.filter(it => it.cat === label && it.article).length; return { label, count, live, liveLabel: String(live), isActive: active, emptyFlag: live === 0 && label !== 'All' ? '1' : '0', onFlag: active ? '1' : '0', dot: ({'All':'#7fe3ae','Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[label] || '#fff', anim: popping ? 'catPop .5s cubic-bezier(.34,1.56,.64,1)' : 'none', h: big ? '52px' : count >= 2 ? '44px' : '38px', fs: big ? '14px' : count >= 2 ? '12.5px' : '11.5px', tilt: ['-1.5deg','1deg','-0.6deg','1.4deg','-1deg','0.8deg','-1.2deg'][i % 7], indent: ['0px','14px','4px','22px','8px','18px','2px'][i % 7], bg: active ? '#7fe3ae' : 'rgba(255,255,255,0.06)', border: active ? '#7fe3ae' : 'rgba(255,255,255,0.18)', color: active ? '#06110c' : 'rgba(255,255,255,0.85)', select: () => { this.setState({ cat: label, categoryPickerLabel: label === 'All' ? 'All teardowns' : label, page: 0, popCat: label }); clearTimeout(this._popT); this._popT = setTimeout(() => this.setState({ popCat: null }), 520); } }; }),
+      items: pageItems.map(it => { const i = items.indexOf(it); const comingSoon = !it.article; return { ...it, isLadder: false, hasLogos: !!it.brand, numMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'number', tileMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'logo', polMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'polaroid', caseMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'case', ...(() => { const on = !!it.brand && (this.props.thumbStyle ?? 'motif') === 'motif'; const L = (it.domains || []).map(d => 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128'); return { motifMode: on, mCollapse: on && it.motif === 'collapse', mBridge: on && it.motif === 'bridge', mLoop: on && it.motif === 'loop', mJump: on && it.motif === 'jump', mTimeline: on && it.motif === 'timeline', mCliff: on && it.motif === 'cliff', mBubble: on && it.motif === 'bubble', logoA: L[1] || L[0] || '', logoB: L[0] || '', jumpA: it.jumpA || '', jumpB: it.jumpB || '' }; })(), bgMode: !!it.brand && ['logo','number'].includes(this.props.thumbStyle ?? 'motif'), verdict: it.verdict || '', caseNo: 'case #' + String(i + 1).padStart(2, '0'), who: it.who || '', tiltA: ['-5deg','4deg','-3deg','5deg','-4deg','3deg'][i % 6], tiltB: ['6deg','-5deg','4deg','-6deg','5deg','-4deg'][i % 6], law: it.law || '', hasLaw: !!it.law, brand: it.brand || '#222', logos: (it.domains || []).map(d => ({ src: 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128' })), mono: it.mono || '', hasMono: !!it.mono, firstLogo: it.domains && it.domains[0] ? 'https://www.google.com/s2/favicons?domain=' + it.domains[0] + '&sz=128' : '', hasImg: !!it.thumbImg && !it.brand, showPlay: !comingSoon && !it.brand, plainThumb: comingSoon, comingSoon, cursor: 'pointer', showText: false, cardPad: '0', thumbRatio: '4/3', thumbFlex: '0 0 auto', thumbRadius: '15px', pillLabel: it.cat, pillBg: ({'Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[it.cat] || '#e8e8e8', thumbLabel: it.thumb, thumbBg: thumbBgs[i % 3], tilt: ['-0.8deg','0.6deg','-0.5deg','1deg','-1deg','0.7deg'][i % 6], live: !!it.live, playable: !!it.playable, featured: !!it.featured, isNew: !!it.isNew, active: this.state.sheet === i ? '1' : '0', open: () => (comingSoon || subscribed) ? (clearTimeout(this._closeT), this.setState({ sheet: i, closing: false, switching: this.state.sheet != null && this.state.sheet !== i })) : this.setState({ open: i }) }; }),
       showPager: pageCount > 1,
       dots: Array.from({ length: pageCount }, (_, i) => ({ bg: safePage === i ? '#fff' : 'rgba(255,255,255,0.35)', go: () => this.setState({ page: i }) })),
       prev: () => this.setState({ page: Math.max(0, safePage - 1) }),
@@ -481,6 +892,40 @@ class Component extends DCLogic {
       openTag: open !== null ? items[open].tag : '',
       openThumb: open !== null ? items[open].thumb : '',
       close: () => this.setState({ open: null, gateStep: null }),
+      layout,
+      sheetOpen: this.state.sheet != null && layout !== 'inline',
+      split: this.state.sheet != null && !this.state.closing && layout === 'split' ? '1' : '0',
+      sheetFull: this.state.full && layout === 'split' ? '1' : '0',
+      fullLabel: this.state.full ? 'Shrink ⤡' : 'Expand ⤢',
+      toggleFull: () => this.setState({ full: !this.state.full }),
+      sheetPrev: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this.setState({ sheet: live[(p - 1 + live.length) % live.length], closing: false, switching: true }); },
+      sheetNext: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this.setState({ sheet: live[(p + 1) % live.length], closing: false, switching: true }); },
+      startDrag: e => this._startDrag(e),
+      sheetBackdrop: e => { if (e.target === e.currentTarget) this._closeSheet(); },
+      sheetClosing: this.state.closing ? '1' : '0',
+      sheetSwitching: this.state.switching ? '1' : '0',
+      sheetKey: this.state.sheet != null ? (items[this.state.sheet].slug || items[this.state.sheet].article || this.state.sheet) : 'closed',
+      sheetIsLadder: this.state.sheet != null && items[this.state.sheet].thumb === 'ladder',
+      sheetSoon: this.state.sheet != null && !items[this.state.sheet].article,
+      sheetCursor: this.state.sheet != null && items[this.state.sheet].article === 'cursor',
+      sheetSubstack: this.state.sheet != null && items[this.state.sheet].article === 'substack',
+      sheetHubspot: this.state.sheet != null && items[this.state.sheet].article === 'hubspot',
+      sheetPinterest: this.state.sheet != null && items[this.state.sheet].article === 'pinterest',
+      sheetZoom: this.state.sheet != null && items[this.state.sheet].article === 'zoom',
+      sheetLinear: this.state.sheet != null && items[this.state.sheet].article === 'linear',
+      sheetAirbnb: this.state.sheet != null && items[this.state.sheet].article === 'airbnb',
+      sheetMidjourney: this.state.sheet != null && items[this.state.sheet].article === 'midjourney',
+      sheetSurveymonkey: this.state.sheet != null && items[this.state.sheet].article === 'surveymonkey',
+      sheetZynga: this.state.sheet != null && items[this.state.sheet].article === 'zynga',
+      sheetJev: this.state.sheet != null && items[this.state.sheet].article === 'jev',
+      sheetEmergent: this.state.sheet != null && items[this.state.sheet].article === 'emergent',
+      sheetTitle: this.state.sheet != null ? items[this.state.sheet].title : '',
+      sheetSub: this.state.sheet != null ? items[this.state.sheet].sub : '',
+      sheetTag: this.state.sheet != null ? items[this.state.sheet].cat : '',
+      sheetMeta: this.state.sheet != null ? items[this.state.sheet].meta : '',
+      sheetPill: this.state.sheet != null ? (({'Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[items[this.state.sheet].cat] || '#e8e8e8') : '#e8e8e8',
+      closeSheet: () => this._closeSheet(),
+      lightboxOpen: !!this.state.lightbox, lightboxSrc: this.state.lightbox || '', lightboxAlt: this.state.lightboxAlt || '', closeLightbox: () => this.setState({ lightbox: null }), lightboxBackdrop: e => { if (e.target === e.currentTarget) this.setState({ lightbox: null }); },
       stop: e => e.stopPropagation(),
       showCtaButtons: !this.state.showSubscribeForm && !subscribed,
       showSubscribeForm: this.state.showSubscribeForm,
@@ -496,7 +941,6 @@ class Component extends DCLogic {
       submitGateSubscribe: e => { e.preventDefault(); finishGateSubscription('email'); },
       submitGateGoogle: () => this._subscribeWithGoogle(),
       submitGoogleSubscribe: () => this._subscribeWithGoogle(),
-      fakeLogin: e => { if (e) e.preventDefault(); this._subscribe({}); },
       gateChoices: this.state.gateStep !== 'email',
       gateEmailForm: this.state.gateStep === 'email',
       gateShowEmail: () => this.setState({ gateStep: 'email' }),

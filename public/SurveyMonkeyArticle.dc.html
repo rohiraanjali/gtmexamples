@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#080B09}a{color:#fff}a:hover{color:#9be3b8}*{box-sizing:border-box}
+.poll-opt{transition:background .2s,border-color .2s,transform .2s,opacity .2s}
+.poll-opt:hover{border-color:rgba(127,227,174,0.6) !important;transform:translateX(3px)}
+.poll-opt[data-state="right"],.poll-opt[data-state="answer"]{background:rgba(127,227,174,0.14) !important;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"]{background:rgba(240,71,95,0.12) !important;border-color:#f0475f !important}
+.poll-opt[data-state="dim"]{opacity:.45}
+.poll-opt[data-state="right"] .poll-dot,.poll-opt[data-state="answer"] .poll-dot{background:#7fe3ae;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"] .poll-dot{background:#f0475f;border-color:#f0475f !important}
+.poll-dot::after{content:attr(data-mark);color:#080B09;font:800 12px Manrope,sans-serif}
+@keyframes dashFlow{to{stroke-dashoffset:-32}}
+@keyframes nudgeY{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(6px)}}
+@keyframes lensSpin{to{transform:rotate(360deg)}}
+.lens-dot{transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.lens-node:hover .lens-dot{transform:scale(1.08)}
+.lens-node[data-on="1"] .lens-dot{background:var(--c);color:#080B09 !important;transform:scale(1.15);box-shadow:0 0 0 6px rgba(255,255,255,0.06),0 0 24px var(--c)}
+@keyframes pollIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="cs-wrap" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:980px;margin:0 auto;padding:44px 40px 80px;color:#fff">
+  <nav class="cs-toc" style="position:sticky;top:44px;align-self:start;display:flex;flex-direction:column;gap:4px">
+    <span style="font:600 18px Caveat,cursive;color:#7fe3ae;padding:0 10px 8px">in this teardown</span>
+    <a href="#sm-intro" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The expectation</a>
+    <a href="#sm-journey" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">Understanding the adoption journey</a>
+    <a href="#sm-pricing" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">Pricing around customer value</a>
+    <a href="#sm-law" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">GTM Law</a>
+    <a href="#sm-end" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">Share this teardown</a>
+  </nav>
+  <article style="min-width:0;max-width:680px;display:flex;flex-direction:column;gap:20px;font:400 17px/1.75 Manrope,sans-serif;color:rgba(255,255,255,0.8)">
+    <header id="sm-intro" style="display:flex;flex-direction:column;gap:16px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,0.09);scroll-margin-top:24px">
+      <span style="align-self:flex-start;font:600 18px Caveat,cursive;color:#7fe3ae;transform:rotate(-2deg)">case study · pricing</span>
+      <h1 style="margin:0;font:800 clamp(32px,4.2vw,46px)/1.06 Manrope,sans-serif;letter-spacing:-0.035em;color:#fff;text-wrap:balance">Why SurveyMonkey’s <span style="background-image:linear-gradient(rgba(130,225,175,0.85),rgba(130,225,175,0.85));background-repeat:no-repeat;background-size:100% 4px;background-position:0 94%">Enterprise Plan</span> Failed</h1>
+      <p style="margin:0;font:500 20px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">The pricing mistake that revealed how enterprise customers actually adopt software</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex"><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;background:#e07fbf"><img src="./avatars/maya-explaining.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;margin-left:-10px;background:#f2c95c"><img src="./avatars/elliot-calm.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+        <span style="font:600 12px Manrope,sans-serif;color:rgba(255,255,255,0.55)">GTM Examples · Jul 29, 2026 · {{ meta }} read</span>
+      </div>
+    </header>
+    <p style="margin:0;text-wrap:pretty">SurveyMonkey made online surveys simple. By 2012, it had a successful self-serve business used by individuals and teams across thousands of organisations.</p>
+    <p style="margin:0;text-wrap:pretty">The next phase of growth was enterprise: more users, more complex requirements, bigger budgets. With more employees using the product, charging per user seemed logical.</p>
+    <p style="margin:0;text-wrap:pretty">But when it launched its enterprise plan, many companies stayed on the cheaper self-serve plans, even if it meant giving up enterprise features.</p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!UR0V!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F412e2fda-719c-4f4d-b877-b340e565ff9c_3460x1956.png" alt="SurveyMonkey enterprise plan vs self-serve" style="display:block;width:100%"></figure>
+    <p style="margin:0;text-wrap:pretty">That left the team with one question.</p>
+    <div style="position:relative;padding:22px 24px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <span style="font:700 10px Manrope,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5)">Quick poll</span>
+        <span style="font:600 12px Manrope,sans-serif;color:rgba(255,255,255,0.5)">{{ pollHint }}</span>
+      </div>
+      <div style="font:700 19px/1.4 Manrope,sans-serif;color:#fff;text-wrap:pretty">Q: Why weren’t customers willing to pay for features SurveyMonkey believed were valuable?</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ pollOpts }}" as="o" hint-placeholder-count="3">
+          <button class="poll-opt" data-state="{{ o.state }}" onClick="{{ o.pick }}" type="button" style="display:flex;align-items:flex-start;gap:12px;width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.88);font:500 15px/1.45 Manrope,sans-serif;text-align:left;cursor:pointer">
+            <span class="poll-dot" data-mark="{{ o.mark }}" style="flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center"></span>
+            <span><strong style="color:#fff">{{ o.key }})</strong> {{ o.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ pollAnswered }}" hint-placeholder-val="{{ false }}">
+        <div style="font:600 22px/1.25 Caveat,cursive;color:{{ pollVerdictColor }};animation:pollIn .35s ease both">{{ pollVerdict }}</div>
+      </sc-if>
+    </div>
+    <div aria-hidden="true" style="position:relative;height:520px;margin:-6px 0 -4px">
+      <svg viewBox="0 0 120 520" preserveAspectRatio="none" style="position:absolute;left:46px;top:0;width:120px;height:100%;overflow:visible">
+        <path d="M40 4 C 96 50, 0 100, 44 150 C 88 200, 2 250, 44 300 C 88 350, 4 400, 46 498" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 9" style="animation:dashFlow 1.4s linear infinite"></path>
+        <path d="M33 484 L46 504 L60 487" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div style="position:absolute;left:140px;top:170px;display:flex;align-items:center;gap:14px;animation:nudgeY 2.4s ease-in-out infinite">
+        <div style="position:relative;flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#f2c95c;border:2.5px solid #18181B;box-shadow:0 0 0 4px rgba(242,201,92,0.22),0 12px 24px rgba(0,0,0,0.5)">
+          <img src="https://api.dicebear.com/9.x/open-peeps/svg?seed=cf-elliot&face=suspicious&head=short4&facialHairProbability=0&accessoriesProbability=0&maskProbability=0&backgroundColor=transparent" alt="" style="position:absolute;left:0;top:8%;width:100%">
+        </div>
+        <div style="position:relative;padding:12px 16px 14px;background:#f3df6e;color:#2a2410;border-radius:3px;transform:rotate(-3deg);box-shadow:0 12px 26px rgba(0,0,0,0.45);font:600 24px/1.15 Caveat,cursive;white-space:nowrap">
+          <div style="position:absolute;top:-10px;left:50%;width:58px;height:18px;margin-left:-29px;transform:rotate(4deg);background:rgba(244,166,196,0.75);box-shadow:0 2px 4px rgba(0,0,0,0.3)"></div>
+          Take a moment to think.. 🤔<br><span style="font-size:28px;font-weight:700">no cheating .. 🙈👀</span>
+          <span style="position:absolute;right:-26px;top:-18px;font-size:26px;transform:rotate(14deg)">⏳</span>
+        </div>
+      </div>
+    </div>
+    <p style="margin:0;text-wrap:pretty">If you guessed <strong style="color:#7fe3ae">B (it was about when, not what)</strong>, you’re spot on! 👏</p>
+    <h2 id="sm-journey" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">Understanding the adoption journey</h2>
+    <p style="margin:0;text-wrap:pretty">Instead of asking <em>“What enterprise features should we charge for?”</em>, the team asked who uses the product inside a company, how teams discover it, and what makes them willing to pay.</p>
+    <p style="margin:0;text-wrap:pretty">The answer: enterprise adoption wasn’t a company-wide rollout. It spread team by team.</p>
+    <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:10px">
+      <li style="padding-left:4px">Marketing used it for customer research.</li>
+      <li style="padding-left:4px">HR used it for employee surveys.</li>
+      <li style="padding-left:4px">Product teams used it to gather user feedback.</li>
+    </ul>
+    <p style="margin:0;text-wrap:pretty">By the time procurement or IT got involved, SurveyMonkey had often already gained traction across multiple teams.</p>
+    <div style="padding:18px 20px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:8px">
+      <span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#f3df6e"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:110px;text-wrap:balance">Teams try it on their own</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#8fc7ff"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:110px;text-wrap:balance">Traction spreads across teams</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#c4a8ff"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:110px;text-wrap:balance">Procurement and IT get involved</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#7fe3ae"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:110px;text-wrap:balance">The buying decision</span></span>
+    </div>
+    <p style="margin:0;text-wrap:pretty">Pricing was designed around the moment a company decided to buy. But customers experienced value long before that.</p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">The issue wasn’t what customers valued. It was when they valued it.</strong></p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!BZA_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F38bd1deb-deb6-4080-b005-3fb55e38489b_3452x1884.png" alt="SurveyMonkey adoption journey" style="display:block;width:100%"></figure>
+    <h2 id="sm-pricing" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">Pricing around customer value</h2>
+    <p style="margin:0;text-wrap:pretty">SurveyMonkey replaced per-user pricing with a flat enterprise fee for unlimited users, plus an extra fee for power users who collected more than 100 survey responses a month.</p>
+    <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:10px">
+      <li style="padding-left:4px">Organisations paid for enterprise capabilities.</li>
+      <li style="padding-left:4px">Teams adopted it without worrying about seat limits.</li>
+      <li style="padding-left:4px">Heavy users paid more because they generated more usage.</li>
+    </ul>
+    <p style="margin:0;text-wrap:pretty">Instead of pricing around access, SurveyMonkey priced around value.</p>
+    <h2 id="sm-law" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">GTM Law</h2>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">Successful pricing reflects how customers experience value, not the assumptions a business makes about it.</strong></p>
+    <p style="margin:0;text-wrap:pretty">Every pricing model reflects how well a company understands how customers discover, adopt, and realise value from its product.</p>
+    <section id="sm-end" style="margin-top:14px;padding:22px 24px 24px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px">
+      <h2 style="margin:0;font:800 22px/1.25 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff">Found this useful?</h2>
+      <p style="margin:0;font:600 24px Caveat,cursive;color:#7fe3ae">Pass it on! 🙌</p>
+      <p style="margin:0;text-wrap:pretty">Share it with a founder or GTM lead who’s wrestling with the same problem.</p>
+      <div class="share-box" style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap"><div class="share-url" style="flex:1 1 220px;min-width:0;height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);font:500 14px Manrope,sans-serif;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all">https://gtmexamples.com/teardown/why-surveymonkeys-enterprise-plan-failed</div><button type="button" class="share-copy" data-url="https://gtmexamples.com/teardown/why-surveymonkeys-enterprise-plan-failed" style="flex:none;height:44px;padding:0 18px;border-radius:10px;border:0;background:#7fe3ae;color:#06110c;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#9be3b8">Copy link</button></div>
+      <p style="margin:4px 0 0">Until next time,</p>
+      <p style="margin:0;font:700 17px Manrope,sans-serif;color:#fff">gtmexamples! Ciao 🚀</p>
+    </section>
+  </article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:980,&quot;height&quot;:1400},&quot;meta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2 min&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { pick: null };
+  OPTS = [['A', 'The enterprise features weren’t actually valuable.'], ['B', 'Customers valued the product long before the buying decision, and pricing was built around the purchase moment.'], ['C', 'The self-serve plans were simply cheaper.']];
+  renderVals() {
+    const pick = this.state.pick, answered = pick != null, right = pick === 'B';
+    return {
+      meta: this.props.meta ?? '2 min',
+      pollOpts: this.OPTS.map(([key, label]) => ({
+        key, label,
+        state: !answered ? 'idle' : key === 'B' ? (right ? 'right' : 'answer') : key === pick ? 'wrong' : 'dim',
+        mark: !answered ? '' : key === 'B' ? '✓' : key === pick ? '✕' : '',
+        pick: () => this.setState({ pick: key })
+      })),
+      pollAnswered: answered,
+      pollHint: answered ? 'Tap another to change' : 'Pick one',
+      pollVerdict: right ? 'Spot on! Keep reading 👇' : 'Not quite. The answer is B — read on 👇',
+      pollVerdictColor: right ? '#7fe3ae' : '#f3df6e'
+    };
+  }
+}
+</script>
+</body>
+</html>

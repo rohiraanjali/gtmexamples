@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#080B09}a{color:#fff}a:hover{color:#9be3b8}*{box-sizing:border-box}
+.poll-opt{transition:background .2s,border-color .2s,transform .2s,opacity .2s}
+.poll-opt:hover{border-color:rgba(127,227,174,0.6) !important;transform:translateX(3px)}
+.poll-opt[data-state="right"],.poll-opt[data-state="answer"]{background:rgba(127,227,174,0.14) !important;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"]{background:rgba(240,71,95,0.12) !important;border-color:#f0475f !important}
+.poll-opt[data-state="dim"]{opacity:.45}
+.poll-opt[data-state="right"] .poll-dot,.poll-opt[data-state="answer"] .poll-dot{background:#7fe3ae;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"] .poll-dot{background:#f0475f;border-color:#f0475f !important}
+.poll-dot::after{content:attr(data-mark);color:#080B09;font:800 12px Manrope,sans-serif}
+@keyframes dashFlow{to{stroke-dashoffset:-32}}
+@keyframes nudgeY{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(6px)}}
+@keyframes pollIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="cs-wrap" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:980px;margin:0 auto;padding:44px 40px 80px;color:#fff">
+  <nav class="cs-toc" style="position:sticky;top:44px;align-self:start;display:flex;flex-direction:column;gap:4px">
+    <span style="font:600 18px Caveat,cursive;color:#7fe3ae;padding:0 10px 8px">in this teardown</span>
+    <a href="#cs-intro" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The disconnect</a>
+    <a href="#cs-onboarding" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The Onboarding Fix</a>
+    <a href="#cs-lifecycle" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The Dispute Lifecycle</a>
+    <a href="#cs-end" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">Share this teardown</a>
+  </nav>
+  <article style="min-width:0;max-width:680px;display:flex;flex-direction:column;gap:20px;font:400 17px/1.75 Manrope,sans-serif;color:rgba(255,255,255,0.8)">
+    <header id="cs-intro" style="display:flex;flex-direction:column;gap:16px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,0.09);scroll-margin-top:24px">
+      <span style="align-self:flex-start;font:600 18px Caveat,cursive;color:#7fe3ae;transform:rotate(-2deg)">case study · pricing</span>
+      <h1 style="margin:0;font:800 clamp(34px,4.4vw,50px)/1.04 Manrope,sans-serif;letter-spacing:-0.035em;color:#fff;text-wrap:balance">Chargeflow’s <span style="background-image:linear-gradient(rgba(130,225,175,0.85),rgba(130,225,175,0.85));background-repeat:no-repeat;background-size:100% 4px;background-position:0 94%">Pricing Disconnect</span></h1>
+      <p style="margin:0;font:500 20px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Marketing built a 4-tier pricing wall. Product built a zero-risk core stack. Here’s what happened next...</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex"><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;background:#e07fbf"><img src="./avatars/maya-explaining.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;margin-left:-10px;background:#f2c95c"><img src="./avatars/elliot-calm.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+        <span style="font:600 12px Manrope,sans-serif;color:rgba(255,255,255,0.55)">GTM Examples · Oct 07, 2026 · {{ meta }} read</span>
+      </div>
+    </header>
+    <p style="margin:0;text-wrap:pretty">I was auditing Chargeflow’s pricing page yesterday…</p>
+    <p style="margin:0;text-wrap:pretty">…and spotted a huge disconnect between Marketing and Product.</p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">Quick context</strong>: <a href="https://www.chargeflow.io/" target="_blank" rel="noopener" style="text-decoration:underline;text-decoration-color:rgba(127,227,174,0.7);text-underline-offset:3px">Chargeflow</a> is an automated chargeback management platform for e-commerce merchants on Shopify and Stripe.</p>
+    <p style="margin:0;text-wrap:pretty">They use AI to collect evidence and recover lost revenue from bank disputes.</p>
+    <p style="margin:0;text-wrap:pretty">On their website pricing page, they show a massive 4-tier pricing plan to new visitors:</p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!r7zq!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc54db18f-8394-4e46-b7ea-783d5c24b0d5_5638x3545.png" alt="Chargeflow's 4-tier pricing page" style="display:block;width:100%"></figure>
+    <div style="position:relative;padding:22px 22px 20px;border-radius:16px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <span style="font:700 10px Manrope,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7fe3ae">Quick poll</span>
+        <span style="font:600 12px Manrope,sans-serif;color:rgba(255,255,255,0.5)">{{ pollHint }}</span>
+      </div>
+      <div style="font:700 19px/1.4 Manrope,sans-serif;color:#fff;text-wrap:pretty">Q: What’s the biggest risk with this pricing strategy?</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ pollOpts }}" as="o" hint-placeholder-count="3">
+          <button class="poll-opt" data-state="{{ o.state }}" onClick="{{ o.pick }}" type="button" style="display:flex;align-items:flex-start;gap:12px;width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.88);font:500 15px/1.45 Manrope,sans-serif;text-align:left;cursor:pointer">
+            <span class="poll-dot" data-mark="{{ o.mark }}" style="flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center"></span>
+            <span><strong style="color:#fff">{{ o.key }})</strong> {{ o.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ pollAnswered }}" hint-placeholder-val="{{ false }}">
+        <div style="font:600 22px/1.25 Caveat,cursive;color:{{ pollVerdictColor }};animation:pollIn .35s ease both">{{ pollVerdict }}</div>
+      </sc-if>
+    </div>
+    <div aria-hidden="true" style="position:relative;height:520px;margin:-6px 0 -4px">
+      <svg viewBox="0 0 120 520" preserveAspectRatio="none" style="position:absolute;left:46px;top:0;width:120px;height:100%;overflow:visible">
+        <path d="M40 4 C 96 50, 0 100, 44 150 C 88 200, 2 250, 44 300 C 88 350, 4 400, 46 498" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 9" style="animation:dashFlow 1.4s linear infinite"></path>
+        <path d="M33 484 L46 504 L60 487" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div style="position:absolute;left:140px;top:170px;display:flex;align-items:center;gap:14px;animation:nudgeY 2.4s ease-in-out infinite">
+        <div style="position:relative;flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#f2c95c;border:2.5px solid #18181B;box-shadow:0 0 0 4px rgba(242,201,92,0.22),0 12px 24px rgba(0,0,0,0.5)">
+          <img src="https://api.dicebear.com/9.x/open-peeps/svg?seed=cf-elliot&face=suspicious&head=short4&facialHairProbability=0&accessoriesProbability=0&maskProbability=0&backgroundColor=transparent" alt="" style="position:absolute;left:0;top:8%;width:100%">
+        </div>
+        <div style="position:relative;padding:12px 16px 14px;background:#f3df6e;color:#2a2410;border-radius:3px;transform:rotate(-3deg);box-shadow:0 12px 26px rgba(0,0,0,0.45);font:600 24px/1.15 Caveat,cursive;white-space:nowrap">
+          <div style="position:absolute;top:-10px;left:50%;width:58px;height:18px;margin-left:-29px;transform:rotate(4deg);background:rgba(244,166,196,0.75);box-shadow:0 2px 4px rgba(0,0,0,0.3)"></div>
+          Take a moment to think.. 🤔<br><span style="font-size:28px;font-weight:700">no cheating .. 🙈👀</span>
+          <span style="position:absolute;right:-26px;top:-18px;font-size:26px;transform:rotate(14deg)">⏳</span>
+        </div>
+      </div>
+    </div>
+    <p style="margin:0;text-wrap:pretty">If you <strong style="color:#7fe3ae">guessed B (Choice Overload),</strong> you’re spot on! 👏</p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!oUz4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F420db117-9238-46d8-9aab-c6aee4c54c5b_4302x3136.png" alt="Four tiers, four invoice metrics" style="display:block;width:100%"></figure>
+    <p style="margin:0;text-wrap:pretty">Four separate products. And four completely different invoice metrics, side by side.</p>
+    <div class="cs-tiers" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <div style="padding:14px 16px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:6px"><span style="font:700 10px Manrope,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#f3df6e">Insights</span><span style="font:700 16px/1.3 Manrope,sans-serif;color:#fff">$0 Free Forever</span></div>
+      <div style="padding:14px 16px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:6px"><span style="font:700 10px Manrope,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#8fc7ff">Prevent</span><span style="font:700 16px/1.3 Manrope,sans-serif;color:#fff">$0.20 per transaction scan</span></div>
+      <div style="padding:14px 16px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:6px"><span style="font:700 10px Manrope,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#7fe3ae">Automation</span><span style="font:700 16px/1.3 Manrope,sans-serif;color:#fff">25% fee on recovery</span></div>
+      <div style="padding:14px 16px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:6px"><span style="font:700 10px Manrope,sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#c4a8ff">Alerts</span><span style="font:700 16px/1.3 Manrope,sans-serif;color:#fff">$29 per deflected dispute</span></div>
+    </div>
+    <p style="margin:0;text-wrap:pretty">When any prospects land here, they hit a Metric Paralysis:</p>
+    <blockquote style="margin:0;padding:4px 0 4px 18px;border-left:2px solid rgba(255,255,255,0.25);font:600 26px/1.25 Caveat,cursive;color:#f3df6e">“Why does one platform make me evaluate four separate ways to pay?”</blockquote>
+    <h2 id="cs-onboarding" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">The Onboarding Fix</h2>
+    <p style="margin:0;text-wrap:pretty">But the moment a buyer clicks “<strong style="color:#fff">Start for Free</strong>“, Chargeflow completely changes the UX to remove any decision fatigue.</p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!ZfSa!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F67b590d3-521f-481d-b853-441ee0ff8662_4142x2566.png" alt="Chargeflow onboarding: core stack pre-selected" style="display:block;width:100%"></figure>
+    <p style="margin:0"><strong style="color:#fff">Look closely!</strong></p>
+    <p style="margin:0;text-wrap:pretty">The very first thing they do in their onboarding is to collapse 4 confusing choices into <strong style="color:#fff">1 clear core stack:</strong></p>
+    <div style="padding:16px 18px;border-radius:12px;background:#f3df6e;color:#2a2410;font:600 22px/1.3 Caveat,cursive;transform:rotate(-0.6deg);box-shadow:0 10px 24px rgba(0,0,0,0.4)">(Free Insights + 25% Automation engine pre-selected by default as mandatory)</div>
+    <p style="margin:0"><strong style="color:#fff">Why this works:</strong></p>
+    <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+      <li style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;width:7px;height:7px;border-radius:50%;background:#7fe3ae;transform:translateY(-2px)"></span><span><strong style="color:#fff">Zero-budget risk:</strong> Pay only 25% when cash is recovered <strong style="color:#fff">($0 recovered = $0 fee)</strong>.</span></li>
+      <li style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;width:7px;height:7px;border-radius:50%;background:#7fe3ae;transform:translateY(-2px)"></span><span><strong style="color:#fff">No upfront friction:</strong> No credit card required to activate.</span></li>
+      <li style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;width:7px;height:7px;border-radius:50%;background:#7fe3ae;transform:translateY(-2px)"></span><span><strong style="color:#fff">Land &amp; Expand:</strong> Add-ons <strong style="color:#fff">($0.20 scans &amp; $29 alerts)</strong> are cross-sold later when trust is high.</span></li>
+    </ul>
+    <p style="margin:0;text-wrap:pretty">This single UX pivot pushes users directly into <strong style="color:#fff">immediate activation</strong>.</p>
+    <h2 id="cs-lifecycle" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">The Dispute Lifecycle</h2>
+    <div style="padding:18px 20px;border-radius:14px;background:rgba(127,227,174,0.08);border:1px solid rgba(127,227,174,0.28);font:700 18px/1.45 Manrope,sans-serif;color:#fff;text-wrap:pretty">Q: How does Chargeflow price 4 completely different features without confusing buyers in-app?</div>
+    <p style="margin:0;text-wrap:pretty">You map them strictly to the <strong style="color:#fff">customer journey</strong>.</p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!oVIj!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb7fd4299-c765-4c5a-8dcf-1f62a5c9d25c_2536x1747.png" alt="Chargeflow dispute lifecycle pricing map" style="display:block;width:100%"></figure>
+    <p style="margin:0;text-wrap:pretty">If you didn’t notice yet, Chargeflow doesn’t really sell isolated features;</p>
+    <p style="margin:0;text-wrap:pretty">They price each dispute stage of a chargeback:</p>
+    <div class="cs-stages" style="display:flex;flex-direction:column;gap:18px;padding:22px 20px 20px;border-radius:16px;background:#121512;border:1px solid rgba(255,255,255,0.1)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <span style="font:700 10px Manrope,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55)">Chargeback lifecycle</span>
+        <span style="font:600 18px Caveat,cursive;color:#7fe3ae">time →</span>
+      </div>
+      <ol style="position:relative;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+        <span aria-hidden="true" style="position:absolute;left:16.66%;right:16.66%;top:16px;height:2px;background:linear-gradient(90deg,#8fc7ff,#c4a8ff,#7fe3ae);opacity:.7"></span>
+        <li style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:0">
+          <span style="position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:#080B09;border:2px solid #8fc7ff;box-shadow:0 0 0 5px rgba(8,11,9,1),0 0 18px #8fc7ff55;display:flex;align-items:center;justify-content:center;font:800 13px Manrope,sans-serif;color:#8fc7ff">01</span>
+          <span style="font:700 10px Manrope,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#8fc7ff">Pre-Checkout</span>
+          <span style="font:800 clamp(18px,2vw,22px)/1.15 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff">$0.20/scan</span>
+        </li>
+        <li style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:0">
+          <span style="position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:#080B09;border:2px solid #c4a8ff;box-shadow:0 0 0 5px rgba(8,11,9,1),0 0 18px #c4a8ff55;display:flex;align-items:center;justify-content:center;font:800 13px Manrope,sans-serif;color:#c4a8ff">02</span>
+          <span style="font:700 10px Manrope,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#c4a8ff">Pre-Dispute</span>
+          <span style="font:800 clamp(18px,2vw,22px)/1.15 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff">$29/alert</span>
+        </li>
+        <li style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:0">
+          <span style="position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:#080B09;border:2px solid #7fe3ae;box-shadow:0 0 0 5px rgba(8,11,9,1),0 0 18px #7fe3ae55;display:flex;align-items:center;justify-content:center;font:800 13px Manrope,sans-serif;color:#7fe3ae">03</span>
+          <span style="font:700 10px Manrope,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#7fe3ae">Post-Dispute</span>
+          <span style="font:800 clamp(18px,2vw,22px)/1.15 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff">25% fee on cash won</span>
+        </li>
+      </ol>
+      <div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:10px;background:rgba(243,223,110,0.1);border:1px dashed rgba(243,223,110,0.55)">
+        <span style="font:700 10px Manrope,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#f3df6e">Baseline</span>
+        <span style="font:700 15px/1.35 Manrope,sans-serif;color:#fff">$0 Free Insights across all stages</span>
+      </div>
+    </div>
+    <p style="margin:0;text-wrap:pretty">So, you might think, where’s the gap?...</p>
+    <p style="margin:0;text-wrap:pretty">Well! Displaying utility add-ons as standalone pricing tiers on the landing page killed their risk-free core offer.</p>
+    <p style="margin:0;text-wrap:pretty">Probably, their Marketing and Product UX need better cross-functional alignment.</p>
+    <p style="margin:0;text-wrap:pretty">But overall... Nicely done, Chargeflow 🙏</p>
+    <div style="margin:10px 0;padding:24px;border-radius:16px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="align-self:flex-start;padding:4px 10px;border-radius:999px;background:rgba(196,168,255,0.16);color:#c4a8ff;font:800 10px Manrope,sans-serif;letter-spacing:0.14em;text-transform:uppercase">GTM Law</span>
+        <h3 style="margin:0;font:800 24px/1.2 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff;text-wrap:balance">The Law of Value Coupled Activation</h3>
+      </div>
+      <div style="display:flex;flex-wrap:nowrap;gap:8px">
+        <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:26px;height:26px;border-radius:50%;background:#f3df6e;color:#0b0d0b;font:800 12px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;flex:none">1</span>
+            <span style="font:800 18px Manrope,sans-serif;letter-spacing:-0.01em;color:#fff">Land</span>
+          </div>
+          <span style="font:500 14px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Isolate the single metric that delivers <strong style="color:#fff;font-weight:700">instant, zero risk value</strong></span>
+        </div>
+        <span aria-hidden="true" class="law-arrow" style="flex:none;align-self:center;font:700 18px Manrope,sans-serif;color:rgba(255,255,255,0.35)">→</span>
+        <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:26px;height:26px;border-radius:50%;background:#8fc7ff;color:#0b0d0b;font:800 12px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;flex:none">2</span>
+            <span style="font:800 18px Manrope,sans-serif;letter-spacing:-0.01em;color:#fff">Lock</span>
+          </div>
+          <span style="font:500 14px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Collapse <strong style="color:#fff;font-weight:700">confusing choices</strong> into <strong style="color:#fff;font-weight:700">One mandatory core stack</strong> during product onboarding</span>
+        </div>
+        <span aria-hidden="true" class="law-arrow" style="flex:none;align-self:center;font:700 18px Manrope,sans-serif;color:rgba(255,255,255,0.35)">→</span>
+        <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:26px;height:26px;border-radius:50%;background:#7fe3ae;color:#0b0d0b;font:800 12px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;flex:none">3</span>
+            <span style="font:800 18px Manrope,sans-serif;letter-spacing:-0.01em;color:#fff">Expand</span>
+          </div>
+          <span style="font:500 14px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Introduce secondary <strong style="color:#fff;font-weight:700">pricing metrics only post-trust</strong> (after clear ROI)</span>
+        </div>
+      </div>
+    </div>
+    <section id="cs-end" style="margin-top:14px;padding:22px 24px 24px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px">
+      <h2 style="margin:0;font:800 22px/1.25 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff">Found this useful?</h2>
+      <p style="margin:0;font:600 24px Caveat,cursive;color:#7fe3ae">Pass it on! 🙌</p>
+      <p style="margin:0;text-wrap:pretty">Share it with a founder or GTM lead who’s wrestling with the same problem.</p>
+      <div class="share-box" style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap"><div class="share-url" style="flex:1 1 220px;min-width:0;height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);font:500 14px Manrope,sans-serif;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all">https://gtmexamples.com/teardown/chargeflows-pricing-disconnect</div><button type="button" class="share-copy" data-url="https://gtmexamples.com/teardown/chargeflows-pricing-disconnect" style="flex:none;height:44px;padding:0 18px;border-radius:10px;border:0;background:#7fe3ae;color:#06110c;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#9be3b8">Copy link</button></div>
+      <p style="margin:4px 0 0">Until next time,</p>
+      <p style="margin:0;font:700 17px Manrope,sans-serif;color:#fff">gtmexamples! Ciao 🚀</p>
+    </section>
+  </article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:980,&quot;height&quot;:1400},&quot;meta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4 min&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { pick: null };
+  OPTS = [
+    ['A', 'The prices are too expensive for small e-commerce merchants.'],
+    ['B', 'Forcing cold visitors to evaluate four separate billing metrics creates choice overload.'],
+    ['C', 'Merchants will only use the $0 free plan and never upgrade.']
+  ];
+  renderVals() {
+    const pick = this.state.pick, answered = pick != null, right = pick === 'B';
+    return {
+      meta: this.props.meta ?? '4 min',
+      pollOpts: this.OPTS.map(([key, label]) => ({
+        key, label,
+        state: !answered ? 'idle' : key === 'B' ? (pick === 'B' ? 'right' : 'answer') : key === pick ? 'wrong' : 'dim',
+        mark: !answered ? '' : key === 'B' ? '✓' : key === pick ? '✕' : '',
+        pick: () => this.setState({ pick: key })
+      })),
+      pollAnswered: answered, pollUnanswered: !answered,
+      pollHint: answered ? 'Tap another to change' : 'Pick one',
+      pollVerdict: right ? 'Spot on! Keep reading 👇' : 'Not quite. The answer is B — read on 👇',
+      pollVerdictColor: right ? '#7fe3ae' : '#f3df6e'
+    };
+  }
+}
+</script>
+</body>
+</html>

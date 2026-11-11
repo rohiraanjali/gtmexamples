@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#080B09}a{color:#fff}a:hover{color:#9be3b8}*{box-sizing:border-box}
+.poll-opt{transition:background .2s,border-color .2s,transform .2s,opacity .2s}
+.poll-opt:hover{border-color:rgba(127,227,174,0.6) !important;transform:translateX(3px)}
+.poll-opt[data-state="right"],.poll-opt[data-state="answer"]{background:rgba(127,227,174,0.14) !important;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"]{background:rgba(240,71,95,0.12) !important;border-color:#f0475f !important}
+.poll-opt[data-state="dim"]{opacity:.45}
+.poll-opt[data-state="right"] .poll-dot,.poll-opt[data-state="answer"] .poll-dot{background:#7fe3ae;border-color:#7fe3ae !important}
+.poll-opt[data-state="wrong"] .poll-dot{background:#f0475f;border-color:#f0475f !important}
+.poll-dot::after{content:attr(data-mark);color:#080B09;font:800 12px Manrope,sans-serif}
+@keyframes dashFlow{to{stroke-dashoffset:-32}}
+@keyframes nudgeY{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(6px)}}
+@keyframes lensSpin{to{transform:rotate(360deg)}}
+.lens-dot{transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.lens-node:hover .lens-dot{transform:scale(1.08)}
+.lens-node[data-on="1"] .lens-dot{background:var(--c);color:#080B09 !important;transform:scale(1.15);box-shadow:0 0 0 6px rgba(255,255,255,0.06),0 0 24px var(--c)}
+@keyframes pollIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="cs-wrap" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:980px;margin:0 auto;padding:44px 40px 80px;color:#fff">
+  <nav class="cs-toc" style="position:sticky;top:44px;align-self:start;display:flex;flex-direction:column;gap:4px">
+    <span style="font:600 18px Caveat,cursive;color:#7fe3ae;padding:0 10px 8px">in this teardown</span>
+    <a href="#zm-intro" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The question</a>
+    <a href="#zm-discover" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">How customers discovered Zoom</a>
+    <a href="#zm-monet" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">Monetization beyond revenue</a>
+    <a href="#zm-model" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">The Mental Model</a>
+    <a href="#zm-end" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)" style-hover="background:rgba(255,255,255,0.06);color:#fff">Share this teardown</a>
+  </nav>
+  <article style="min-width:0;max-width:680px;display:flex;flex-direction:column;gap:20px;font:400 17px/1.75 Manrope,sans-serif;color:rgba(255,255,255,0.8)">
+    <header id="zm-intro" style="display:flex;flex-direction:column;gap:16px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,0.09);scroll-margin-top:24px">
+      <span style="align-self:flex-start;font:600 18px Caveat,cursive;color:#7fe3ae;transform:rotate(-2deg)">case study · pricing</span>
+      <h1 style="margin:0;font:800 clamp(32px,4.2vw,46px)/1.06 Manrope,sans-serif;letter-spacing:-0.035em;color:#fff;text-wrap:balance">Zoom Grew 30×. <span style="background-image:linear-gradient(rgba(130,225,175,0.85),rgba(130,225,175,0.85));background-repeat:no-repeat;background-size:100% 4px;background-position:0 94%">Why Stay Free?</span></h1>
+      <p style="margin:0;font:500 20px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">The monetization decision that shaped Zoom’s growth.</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex"><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;background:#e07fbf"><img src="./avatars/maya-explaining.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;margin-left:-10px;background:#f2c95c"><img src="./avatars/elliot-calm.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+        <span style="font:600 12px Manrope,sans-serif;color:rgba(255,255,255,0.55)">GTM Examples · Aug 10, 2026 · {{ meta }} read</span>
+      </div>
+    </header>
+    <p style="margin:0;text-wrap:pretty">Zoom built one of the fastest-growing SaaS companies by making video meetings reliable, high-quality, and easy to join.</p>
+    <p style="margin:0;text-wrap:pretty">In December 2019, Zoom had 10 million daily meeting participants.</p>
+    <p style="margin:0;text-wrap:pretty">By April 2020, that number had reached 300 million.</p>
+    <div style="padding:18px 20px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:14px">
+      <span style="font:500 13px Manrope,sans-serif;color:rgba(255,255,255,0.5)">Daily meeting participants</span>
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:12px;font:500 14px Manrope,sans-serif;color:rgba(255,255,255,0.75)"><span>December 2019</span><span style="font-weight:800;color:#8fc7ff">10 million</span></div><div style="height:10px;border-radius:999px;background:rgba(255,255,255,0.07);overflow:hidden"><div style="width:3.33%;min-width:6px;height:100%;border-radius:999px;background:#8fc7ff"></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:12px;font:500 14px Manrope,sans-serif;color:rgba(255,255,255,0.75)"><span>April 2020</span><span style="font-weight:800;color:#7fe3ae">300 million</span></div><div style="height:10px;border-radius:999px;background:rgba(255,255,255,0.07);overflow:hidden"><div style="width:100%;min-width:6px;height:100%;border-radius:999px;background:#7fe3ae"></div></div></div>
+    </div>
+    <p style="margin:0;text-wrap:pretty">Yet Zoom kept its free plan.</p>
+    <p style="margin:0;text-wrap:pretty">The company offered paid plans for businesses that needed longer meetings, larger participant limits, cloud recording, and administrative controls.</p>
+    <p style="margin:0;text-wrap:pretty">But it didn’t push every user toward a paid plan.</p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">Why?</strong></p>
+    <h2 id="zm-discover" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">Understanding how customers discovered Zoom</h2>
+    <p style="margin:0;text-wrap:pretty">Zoom had millions of people using the product who weren’t paying for it.</p>
+    <p style="margin:0;text-wrap:pretty">But many of those people weren’t coming to Zoom on their own.</p>
+    <p style="margin:0;text-wrap:pretty">They were introduced to it through someone else’s meeting.</p>
+    <p style="margin:0;text-wrap:pretty">People came across Zoom in different settings – a colleague sharing a meeting link, a client setting up a call, or a teacher hosting a class.</p>
+    <p style="margin:0;text-wrap:pretty">The experience gave people a reason to use Zoom for their own meetings.</p>
+    <p style="margin:0;text-wrap:pretty">Some became hosts themselves and introduced Zoom to more people.</p>
+    <p style="margin:0;text-wrap:pretty">The product could spread from one meeting to the next, and the free plan made that easier.</p>
+    <div style="padding:18px 20px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:8px">
+      <span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#f3df6e"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:120px;text-wrap:balance">Someone shares a meeting link</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#8fc7ff"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:120px;text-wrap:balance">You join for free</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#c4a8ff"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:120px;text-wrap:balance">You host your own meetings</span></span><span style="flex:0 1 40px;min-width:8px;height:2px;align-self:flex-start;margin-top:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.35) 0 6px,transparent 6px 11px)"></span><span style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0"><span style="width:14px;height:14px;border-radius:50%;background:#7fe3ae"></span><span style="font:500 13px/1.3 Manrope,sans-serif;color:rgba(255,255,255,0.75);text-align:center;max-width:120px;text-wrap:balance">More people join ↺</span></span>
+    </div>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!yR4i!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fce0ee5e4-06b4-4891-80bb-76d5d923d61b_4512x2904.png" alt="How Zoom spread from meeting to meeting" style="display:block;width:100%"></figure>
+    <p style="margin:0;text-wrap:pretty">People could join without paying, while new hosts could start using Zoom without committing to a paid plan.</p>
+    <h2 id="zm-monet" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">Monetization beyond revenue</h2>
+    <p style="margin:0;text-wrap:pretty">A paid-only product could have increased revenue from existing users.</p>
+    <p style="margin:0;text-wrap:pretty">But it could also have made it harder for people to experience Zoom through someone else’s meeting.</p>
+    <p style="margin:0;text-wrap:pretty">Some of those people might not go on to become hosts themselves.</p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">So Zoom had to consider not just what it could charge but also how that pricing would affect how the product spread.</strong></p>
+    <p style="margin:0;text-wrap:pretty">Keeping the free plan made that easier, while Zoom could still charge businesses for features they were willing to pay for.</p>
+    <div style="padding:18px 20px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;gap:20px">
+      <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px"><span style="font:800 15px Manrope,sans-serif;color:#f0475f">Paid-only</span><span style="font:500 14px/1.6 Manrope,sans-serif;color:rgba(255,255,255,0.75)">More revenue from existing users, fewer people experiencing Zoom through someone else’s meeting</span></div>
+      <span style="flex:none;width:1px;background:rgba(255,255,255,0.1)"></span>
+      <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px"><span style="font:800 15px Manrope,sans-serif;color:#7fe3ae">Free plan + paid for businesses</span><span style="font:500 14px/1.6 Manrope,sans-serif;color:rgba(255,255,255,0.75)">The product keeps spreading, businesses still pay for the features they need</span></div>
+    </div>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!Y8vk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdba54bba-aa3b-4484-a393-3640c8e48773_5073x2987.png" alt="Zoom monetization and spread" style="display:block;width:100%"></figure>
+    <h2 id="zm-model" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">The Mental Model</h2>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">Successful monetization isn’t only about capturing value.</strong></p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">It also influences how customers discover, adopt, and share a product.</strong></p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">The strongest monetization strategies don’t simply maximise revenue.</strong></p>
+    <p style="margin:0;text-wrap:pretty"><strong style="color:#fff">They strengthen the system that creates future customers.</strong></p>
+    <section id="zm-end" style="margin-top:14px;padding:22px 24px 24px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px">
+      <h2 style="margin:0;font:800 22px/1.25 Manrope,sans-serif;letter-spacing:-0.02em;color:#fff">Found this useful?</h2>
+      <p style="margin:0;font:600 24px Caveat,cursive;color:#7fe3ae">Pass it on! 🙌</p>
+      <p style="margin:0;text-wrap:pretty">Share it with a founder or GTM lead who’s wrestling with the same problem.</p>
+      <div class="share-box" style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap"><div class="share-url" style="flex:1 1 220px;min-width:0;height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);font:500 14px Manrope,sans-serif;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all">https://gtmexamples.com/teardown/zoom-grew-30x-why-stay-free</div><button type="button" class="share-copy" data-url="https://gtmexamples.com/teardown/zoom-grew-30x-why-stay-free" style="flex:none;height:44px;padding:0 18px;border-radius:10px;border:0;background:#7fe3ae;color:#06110c;font:700 14px Manrope,sans-serif;cursor:pointer" style-hover="background:#9be3b8">Copy link</button></div>
+      <p style="margin:4px 0 0">Until next time,</p>
+      <p style="margin:0;font:700 17px Manrope,sans-serif;color:#fff">gtmexamples! Ciao 🚀</p>
+    </section>
+  </article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:980,&quot;height&quot;:1400},&quot;meta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;3 min&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() { return { meta: this.props.meta ?? '3 min' }; }
+}
+</script>
+</body>
+</html>

@@ -1,17 +1,23 @@
-# Chargeflow Cinematic
+# GTM Examples
 
-A deployable, scroll-driven pricing teardown site.
+Static Vite site with the GTM Examples homepage, its teardown articles, and a separate scroll-driven Chargeflow pricing teardown.
+
+The homepage loads its article drawers from `public/*Article.dc.html`. Vite serves those files from the site root in development and copies them to the production build.
 
 ## Run it locally
 
-Open this folder in Visual Studio Code, then run:
+Install dependencies and start the local preview:
 
 ```bash
 npm install
 npm run dev
 ```
 
-The terminal prints a local preview link.
+Open the local URL printed by Vite. The homepage is `index.html`; the cinematic teardown is available at `/chargeflow-teardown.html`.
+
+## Standalone exports
+
+The `standalone/` folder contains self-contained HTML exports for the homepage and 13 teardowns. Open any file directly or serve the folder over HTTP; these exports include their bundled assets and do not replace the Vite pages above.
 
 ## Create the deployable build
 
@@ -19,9 +25,9 @@ The terminal prints a local preview link.
 npm run build
 ```
 
-This creates a `dist` folder. Upload that folder to Netlify, Vercel, Cloudflare Pages, or any other static website host. For Vercel and Netlify, you can also connect the repository and use these settings:
+This creates a `dist` folder. Upload it to a static website host. For Vercel and Netlify, use these settings:
 
 - Build command: `npm run build`
 - Publish directory: `dist`
 
-The experience uses the supplied Chargeflow pricing image and a lightweight runtime bundled in this project. The illustrated speakers are requested from DiceBear when the page loads.
+The HTML pages use the local `support.js` runtime and the supplied Chargeflow pricing image. Speaker illustrations are loaded from DiceBear when the teardown page opens.
