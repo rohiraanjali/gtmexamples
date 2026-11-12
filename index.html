@@ -56,6 +56,8 @@ html,body{background:#0b0907}
 .sheet-wrap .cs-wrap header > h1,.sheet-wrap .cs-wrap header > p,.sheet-wrap .cs-wrap header > span:first-child{display:none !important}
 .sheet-wrap .cs-wrap header{gap:0 !important;padding:2px 0 22px !important}
 .sheet-wrap .cs-wrap{padding-top:22px !important}
+.sheet-wrap[data-full="1"] .cs-wrap{justify-items:center}
+.sheet-wrap[data-full="1"] .cs-wrap article{width:100%;margin-inline:auto}
 @media (max-width:600px){.sheet-banner{margin:18px 18px 0 !important;min-height:200px !important}}
 .cs-wrap figure img{cursor:zoom-in}
 @keyframes sheetDim{from{opacity:0}to{opacity:1}}
@@ -122,6 +124,19 @@ html[data-dragging="1"]{user-select:none;cursor:col-resize}
   [data-split] .tcard > div:first-child > div[style*="right: 12px"]{right:8px !important;bottom:8px !important;padding:4px 8px !important;font-size:9px !important;max-width:calc(100% - 16px) !important}
 }
 @media (max-width:360px){[data-split] .board-grid{grid-template-columns:1fr !important}}
+.sheet-wrap .sheet-scroll [data-paywall-blur="1"]{filter:blur(7px);opacity:.38;pointer-events:none;user-select:none;transition:filter .25s ease,opacity .25s ease}
+.paywall-inline{position:absolute;z-index:5;left:0;right:0;top:53%;display:flex;justify-content:center;padding:18px;pointer-events:none;animation:heroIn .28s ease both}
+.paywall-card{width:min(440px,100%);padding:22px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(8,11,9,.74);box-shadow:0 18px 54px rgba(0,0,0,.35);backdrop-filter:blur(12px);pointer-events:auto;text-align:center}
+.paywall-card h2{margin:0;font:700 clamp(22px,2.2vw,30px)/1.2 Manrope,sans-serif;letter-spacing:-.03em;color:#fff}
+.paywall-card p{margin:9px 0 16px;font:400 14px/1.5 Manrope,sans-serif;color:rgba(255,255,255,.7)}
+.paywall-actions,.paywall-form{display:flex;flex-direction:column;gap:10px}
+.paywall-google,.paywall-email{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:0 16px;border-radius:8px;font:600 14px Manrope,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+.paywall-google{border:0;background:#fff;color:#0d0d0d}
+.paywall-google:hover,.paywall-email:hover{transform:translateY(-1px)}
+.paywall-email{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);color:#fff}
+.paywall-form input{height:50px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:15px Manrope,sans-serif;outline:0}
+.paywall-back{align-self:flex-start;background:transparent;border:0;color:rgba(255,255,255,.55);font:500 13px Manrope,sans-serif;cursor:pointer;padding:4px 0}
+@media (max-width:600px){.paywall-inline{top:53%;padding:14px}.paywall-card{width:min(420px,100%);padding:18px}.paywall-card p{margin-bottom:14px}}
 @keyframes skelShine{0%{background-position:-400px 0}100%{background-position:400px 0}}
 .skel{background:linear-gradient(90deg,rgba(255,255,255,0.05) 0%,rgba(255,255,255,0.11) 50%,rgba(255,255,255,0.05) 100%);background-size:800px 100%;animation:skelShine 1.4s linear infinite}
 .sheet-scroll:has(.cs-wrap) .sheet-skel{display:none}
@@ -134,7 +149,7 @@ button[data-empty="1"]:hover{opacity:.7}
 @keyframes heroIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes catPop{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-2deg)}65%{transform:scale(0.94) rotate(1.5deg)}100%{transform:scale(1) rotate(0deg)}}
 /* Board layout: fluid desktop, tablet, and phone arrangements. */
-.board-header,.board-content,.board-footer,.board-sidebar,.board-grid,.board-count,.gate-modal{min-width:0}
+.board-header,.board-content,.board-footer,.board-sidebar,.board-grid,.board-count,.paywall-inline{min-width:0}
 .category-picker{display:none}
 @media (min-width:981px){.newsletter-copy{white-space:nowrap}}
 @media (max-width:980px){
@@ -160,8 +175,6 @@ button[data-empty="1"]:hover{opacity:.7}
   .featured-heading .featured-title{order:1;text-align:left !important;width:100%}
   .featured-heading .featured-editor{order:2}
   .featured-heading .featured-rule{display:none}
-  .gate-modal{align-items:flex-start !important;overflow-y:auto !important;padding:80px 24px 28px !important}
-  .gate-modal>div:last-child{gap:28px !important;padding:0 !important}
 }
 @media (max-width:600px){
   .sheet-panel{width:100vw !important;border-radius:0 !important}
@@ -177,9 +190,6 @@ button[data-empty="1"]:hover{opacity:.7}
   .board-grid{grid-template-columns:1fr !important;gap:16px !important}
   .board-footer{padding:12px 20px 18px !important}
   .board-footer>div:first-child>span{display:none}
-  .gate-modal{padding:72px 20px 24px !important}
-  .gate-modal>button{top:16px !important;right:20px !important}
-  .gate-modal>div:last-child{width:100% !important}
 }
 </style>
 </helmet>
@@ -486,66 +496,6 @@ button[data-empty="1"]:hover{opacity:.7}
     </div>
   </div>
 
-  <sc-if value="{{ gateOpen }}" hint-placeholder-val="{{ false }}">
-    <div class="gate-modal" style="position:fixed;inset:0;z-index:12;background:#080706;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:heroIn .3s ease both">
-      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(64,230,150,0.12) 1px,transparent 1px),linear-gradient(90deg,rgba(64,230,150,0.12) 1px,transparent 1px);background-size:32px 32px;filter:blur(6px);opacity:0.6"></div>
-      <div style="position:absolute;inset:0;background:radial-gradient(circle at 25% 40%,rgba(64,230,150,0.22) 0%,rgba(0,0,0,0) 45%)"></div>
-      <div style="position:absolute;left:8%;top:10%;width:26%;aspect-ratio:3/4;border-radius:22px;background:rgba(255,255,255,0.08);filter:blur(14px)"></div>
-      <div style="position:absolute;left:40%;top:12%;right:10%;filter:blur(10px);opacity:0.7;pointer-events:none">
-        <div style="font:700 clamp(28px,4vw,56px) Manrope,sans-serif;line-height:1.1;color:#fff;letter-spacing:-0.03em">{{ openTitle }}</div>
-        <div style="font:500 18px Manrope,sans-serif;color:rgba(255,255,255,0.6);margin-top:14px">{{ openSub }}</div>
-      </div>
-      <div style="position:absolute;inset:0;background:rgba(6,5,4,0.7)"></div>
-      <button onClick="{{ close }}" style="position:absolute;top:28px;right:32px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,0.08);color:#fff;font-size:20px;cursor:pointer;z-index:2" style-hover="background:rgba(255,255,255,0.16)">×</button>
-      <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:48px;width:min(880px,92vw);padding:0 24px;flex-wrap:wrap">
-        <div style="flex:0 0 clamp(220px,28vw,300px);display:flex;align-items:center;justify-content:center;padding:20px 0">
-          <div style="position:relative;width:100%;transform:rotate(2deg)">
-            <div style="position:relative;width:100%;padding:38px 26px 28px 30px;background:#fff;color:#1a1814;box-shadow:0 26px 54px rgba(0,0,0,0.6);background-image:linear-gradient(90deg,transparent 0 28px,rgba(230,90,90,0.55) 28px 29.5px,transparent 29.5px),repeating-linear-gradient(transparent 0 31px,rgba(120,150,200,0.35) 31px 32px);background-position:0 0,0 6px;clip-path:polygon(0 0,100% 0,100% 100%,97% 99%,93% 100%,88% 98.6%,82% 100%,76% 99%,70% 100%,63% 98.6%,56% 100%,50% 99%,44% 100%,37% 98.6%,30% 100%,24% 99%,18% 100%,12% 98.6%,6% 100%,2% 99%,0 100%)">
-              <div style="position:absolute;left:8px;top:0;bottom:0;width:14px;display:flex;flex-direction:column;justify-content:space-around;padding:14px 0">
-                <div style="width:12px;height:12px;border-radius:50%;background:#080706;box-shadow:inset 0 1px 2px rgba(0,0,0,0.6)"></div>
-                <div style="width:12px;height:12px;border-radius:50%;background:#080706;box-shadow:inset 0 1px 2px rgba(0,0,0,0.6)"></div>
-                <div style="width:12px;height:12px;border-radius:50%;background:#080706;box-shadow:inset 0 1px 2px rgba(0,0,0,0.6)"></div>
-                <div style="width:12px;height:12px;border-radius:50%;background:#080706;box-shadow:inset 0 1px 2px rgba(0,0,0,0.6)"></div>
-              </div>
-              <div style="padding-left:18px;display:flex;flex-direction:column;gap:0">
-                <div style="font:600 clamp(28px,3.4vw,38px) Caveat,cursive;line-height:32px">Watch this teardown,</div>
-                <div style="font:600 clamp(28px,3.4vw,38px) Caveat,cursive;line-height:32px;display:flex;align-items:center;gap:8px"><span style="position:relative;display:inline-block;padding:0 8px">for free<svg viewBox="0 0 120 52" preserveAspectRatio="none" style="position:absolute;inset:-6px -6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible" fill="none" stroke="#e05a5a" stroke-width="2.6" stroke-linecap="round"><path d="M14 10 C40 2 108 4 112 24 C115 44 60 52 22 44 C-4 38 2 16 30 10 C60 4 96 6 106 16"></path></svg></span>.</div>
-                <div style="margin-top:18px;display:flex;flex-direction:column;gap:6px;font:500 clamp(15px,1.6vw,19px) Caveat,cursive;line-height:32px;color:rgba(26,24,20,0.8)">
-                  <div style="display:flex;align-items:center;gap:10px"><span style="width:18px;height:18px;border:1.8px solid #1a1814;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;color:#2fbf7a">✓</span>Every teardown on the board</div>
-                  <div style="display:flex;align-items:center;gap:10px"><span style="width:18px;height:18px;border:1.8px solid #1a1814;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;color:#2fbf7a">✓</span>One email a week, 3 mins</div>
-                  <div style="display:flex;align-items:center;gap:10px"><span style="width:18px;height:18px;border:1.8px solid #1a1814;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1"></span><span style="text-decoration:line-through;opacity:0.5">Your credit card</span></div>
-                </div>
-              </div>
-            </div>
-            <div style="position:absolute;top:-13px;left:50%;width:96px;height:26px;margin-left:-48px;transform:rotate(-3deg);background:rgba(127,227,174,0.85);background-image:repeating-linear-gradient(90deg,rgba(6,17,12,0.55) 0 3px,transparent 3px 11px);clip-path:polygon(0 10%,4% 0,96% 3%,100% 14%,99% 90%,95% 100%,5% 97%,1% 86%);box-shadow:0 4px 8px rgba(0,0,0,0.35);opacity:0.92;z-index:2"></div>
-          </div>
-        </div>
-        <div style="flex:1 1 320px;min-width:0;max-width:400px;display:flex;flex-direction:column;gap:14px">
-          <h2 style="margin:0;font:700 clamp(26px,3vw,36px) Manrope,sans-serif;letter-spacing:-0.03em;line-height:1.1;color:#fff">Subscribe to keep reading<span style="color:#7fe3ae">.</span></h2>
-          <sc-if value="{{ gateEmailForm }}" hint-placeholder-val="{{ false }}">
-            <form onSubmit="{{ submitGateSubscribe }}" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
-              <input type="email" required="{{ true }}" value="{{ emailValue }}" onChange="{{ setEmail }}" placeholder="you@company.com" style="height:54px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.06);color:#fff;font:15px Manrope,sans-serif;outline:0" />
-              <button type="submit" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:8px;font:600 15px Manrope,sans-serif;cursor:pointer;transition:transform .15s,background .15s;border:0;background:#fff;color:#0d0d0d" style-hover="transform:translateY(-1px)">Subscribe &amp; watch</button>
-              <button type="button" onClick="{{ gateBack }}" style="background:transparent;border:0;color:rgba(255,255,255,0.5);font:500 13px Manrope,sans-serif;cursor:pointer;align-self:flex-start;padding:4px 0">← Other options</button>
-            </form>
-          </sc-if>
-          <sc-if value="{{ gateChoices }}" hint-placeholder-val="{{ true }}">
-            <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
-              <button onClick="{{ submitGateGoogle }}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:8px;font:600 15px Manrope,sans-serif;cursor:pointer;transition:transform .15s,background .15s;border:0;background:#fff;color:#0d0d0d" style-hover="transform:translateY(-1px)">
-                <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.5l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"></path><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.3 0 11.7-2.1 15.5-5.7l-7.6-5.9c-2.1 1.4-4.8 2.3-7.9 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"></path></svg>
-                Sign up with Google
-              </button>
-              <button onClick="{{ gateShowEmail }}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:8px;font:600 15px Manrope,sans-serif;cursor:pointer;transition:transform .15s,background .15s;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.04);color:#fff" style-hover="background:rgba(255,255,255,0.1)">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
-                Sign up with email
-              </button>
-            </div>
-          </sc-if>
-          <div style="font:400 14px Manrope,sans-serif;color:rgba(255,255,255,0.6);margin-top:4px">We'll also send you our future teardowns so you don't miss them!</div>
-        </div>
-      </div>
-    </div>
-  </sc-if>
   <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
     <div class="sheet-wrap" key="{{ sheetKey }}" data-layout="{{ layout }}" data-full="{{ sheetFull }}" data-closing="{{ sheetClosing }}" data-switching="{{ sheetSwitching }}" onClick="{{ sheetBackdrop }}" style="position:fixed;top:12px;right:12px;bottom:12px;width:var(--pane-w,clamp(420px,40vw,640px));z-index:14">
       <div class="sheet-divider" onPointerDown="{{ startDrag }}" title="Drag to resize" role="separator" aria-orientation="vertical" style="position:absolute;left:-15px;top:28px;bottom:0;width:14px;cursor:col-resize;display:flex;align-items:center;justify-content:center;z-index:3">
@@ -665,6 +615,33 @@ button[data-empty="1"]:hover{opacity:.7}
             <div style="font:500 14px Manrope,sans-serif;color:rgba(255,255,255,0.6);max-width:380px;text-wrap:pretty">{{ sheetSub }}</div>
           </div>
         </sc-if>
+        <sc-if value="{{ gateOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="paywall-inline" aria-label="Subscribe to continue reading">
+            <div class="paywall-card">
+              <h2>Subscribe to keep reading<span style="color:#7fe3ae">.</span></h2>
+              <p>Sign up to continue reading this teardown.</p>
+              <sc-if value="{{ gateEmailForm }}" hint-placeholder-val="{{ false }}">
+                <form onSubmit="{{ submitGateSubscribe }}" class="paywall-form">
+                  <input type="email" required="{{ true }}" value="{{ emailValue }}" onChange="{{ setEmail }}" placeholder="you@company.com" />
+                  <button type="submit" class="paywall-google">Subscribe &amp; continue</button>
+                  <button type="button" onClick="{{ gateBack }}" class="paywall-back">← Other options</button>
+                </form>
+              </sc-if>
+              <sc-if value="{{ gateChoices }}" hint-placeholder-val="{{ true }}">
+                <div class="paywall-actions">
+                  <button onClick="{{ submitGateGoogle }}" class="paywall-google">
+                    <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.5l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"></path><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.3 0 11.7-2.1 15.5-5.7l-7.6-5.9c-2.1 1.4-4.8 2.3-7.9 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"></path></svg>
+                    Sign up with Google
+                  </button>
+                  <button onClick="{{ gateShowEmail }}" class="paywall-email">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+                    Sign up with email
+                  </button>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
       </aside>
     </div>
   </sc-if>
@@ -725,7 +702,7 @@ button[data-empty="1"]:hover{opacity:.7}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;thumbStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;motif&quot;,&quot;case&quot;,&quot;polaroid&quot;,&quot;logo&quot;,&quot;number&quot;],&quot;default&quot;:&quot;motif&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Thumbnails&quot;},&quot;resetSubscription&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;,&quot;description&quot;:&quot;Turn on to forget the saved subscription so the gate shows again&quot;}}">
 class Component extends DCLogic {
-  state = { page: 0, open: null, query: '', cat: 'All', categoryPickerLabel: 'All teardowns', categoryPickerOpen: false, showSubscribeForm: false, subscribed: false, email: '', switching: false, items: [
+  state = { page: 0, open: null, query: '', cat: 'All', categoryPickerLabel: 'All teardowns', categoryPickerOpen: false, showSubscribeForm: false, subscribed: false, email: '', switching: false, locked: false, items: [
     { title: 'Chargeflow’s Pricing Disconnect', sub: 'Marketing built a 4-tier pricing wall. Product built a zero-risk core stack. Here’s what happened next...', tag: 'Pricing & Monetization', cat: 'Pricing & Monetization', meta: '4 min', article: 'chargeflow', slug: 'chargeflows-pricing-disconnect', thumbImg: 'https://substackcdn.com/image/fetch/$s_!r7zq!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc54db18f-8394-4e46-b7ea-783d5c24b0d5_5638x3545.png', motif: 'collapse', verdict: "priced four ways", who: "Chargeflow", stat: "4 → 1", statLabel: "pricing tiers", law: "Collapse confusing choices into one core stack.", brand: '#5B4BFF', domains: ["chargeflow.io"], thumb: 'ladder', featured: false },
     { title: 'How Cursor Hit 1 to 100 million ARR in 12 months', sub: 'No enterprise sales, no high-ticket deals — just a genius distribution leverage.', tag: 'Distribution', cat: 'Distribution', meta: '4 min', article: 'cursor', slug: 'how-cursor-hit-1-to-100-million-arr-in-12-months', motif: 'bridge', verdict: "borrowed the habit", who: "Cursor × VS Code", stat: "12 mo", statLabel: "to $100M ARR", law: "Piggyback on the habits users already have.", brand: '#2B2B33', domains: ["cursor.com","code.visualstudio.com"], thumb: 'cursor', thumbImg: 'https://substackcdn.com/image/fetch/$s_!-Uxa!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F061d1546-051b-4cfc-9cba-874e4f3cab61_2400x1308.png' },
     { title: 'How Substack Built a $1B+ Network Without Owning Content', sub: 'A teardown of the two compounding engines driving Substack’s creator acquisition, network discovery, and platform liquidity.', tag: 'Growth', cat: 'Growth', meta: '5 min', article: 'substack', slug: 'how-substack-built-a-1b-network-without-owning-content', isNew: true, motif: 'loop', verdict: "creators bring the crowd", who: "Substack", stat: "$1B+", statLabel: "network, zero owned content", law: "Let creators bring their own distribution.", brand: '#FF6719', domains: ["substack.com"], thumb: 'substack', thumbImg: 'https://substackcdn.com/image/fetch/$s_!UmKY!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2b59886c-d128-4b8e-ae98-2fb93834c5a9_1280x1280.png' },
@@ -757,6 +734,28 @@ class Component extends DCLogic {
     this._esc = e => { if (e.key !== 'Escape') return; if (this.state.lightbox) { this.setState({ lightbox: null }); return; } if (this.state.sheet != null) this._closeSheet(); };
     this._imgClick = e => { const img = e.target.closest && e.target.closest('.cs-wrap figure img'); if (!img) return; e.preventDefault(); e.stopPropagation(); this.setState({ lightbox: img.currentSrc || img.src, lightboxAlt: img.alt || '' }); };
     document.addEventListener('click', this._imgClick, true);
+    this._articleScroll = e => {
+      const scroller = e.target;
+      if (!scroller || !scroller.matches || !scroller.matches('.sheet-scroll') || this.state.sheet == null || this.state.subscribed || this.state.closing) return;
+      const article = scroller.querySelector('.cs-wrap article');
+      if (!article) return;
+      const articleTop = article.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+      const halfway = articleTop + article.scrollHeight * 0.5;
+      const cutoff = Math.max(0, halfway - scroller.clientHeight * 0.5);
+      const scrollerTop = scroller.getBoundingClientRect().top;
+      if (scroller.scrollTop > cutoff + 1) {
+        Array.from(article.children).forEach(node => {
+          const nodeBottom = node.getBoundingClientRect().bottom - scrollerTop + scroller.scrollTop;
+          if (nodeBottom > halfway) node.setAttribute('data-paywall-blur', '1');
+          else node.removeAttribute('data-paywall-blur');
+        });
+        scroller.scrollTop = cutoff;
+        if (!this.state.locked) this.setState({ locked: true });
+      } else if (this.state.locked && scroller.scrollTop < cutoff - 2) {
+        this.setState({ locked: false });
+      }
+    };
+    document.addEventListener('scroll', this._articleScroll, true);
     this._copyClick = e => { const b = e.target.closest && e.target.closest('.share-copy'); if (!b) return; const url = b.getAttribute('data-url'); const done = () => { b.textContent = 'Copied!'; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Copy link'; }, 1600); }; if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (err) {} ta.remove(); done(); } };
     document.addEventListener('click', this._copyClick);
     this._imgLoad = e => { if (e.target && e.target.tagName === 'IMG') e.target.classList.add('is-loaded'); };
@@ -797,11 +796,11 @@ class Component extends DCLogic {
   }
   _closeSheet() {
     if (this.state.sheet == null || this.state.closing) return;
-    this.setState({ closing: true });
+    this.setState({ closing: true, locked: false });
     clearTimeout(this._closeT);
     this._closeT = setTimeout(() => this.setState({ sheet: null, closing: false, full: false, switching: false }), 300);
   }
-  componentWillUnmount() { document.removeEventListener('click', this._imgClick, true); document.removeEventListener('click', this._copyClick); document.removeEventListener('load', this._imgLoad, true); document.removeEventListener('error', this._imgLoad, true); clearInterval(this._imgSweep); clearTimeout(this._closeT); window.removeEventListener('keydown', this._esc); document.body.style.overflow = ''; }
+  componentWillUnmount() { document.removeEventListener('click', this._imgClick, true); document.removeEventListener('scroll', this._articleScroll, true); document.removeEventListener('click', this._copyClick); document.removeEventListener('load', this._imgLoad, true); document.removeEventListener('error', this._imgLoad, true); clearInterval(this._imgSweep); clearTimeout(this._closeT); window.removeEventListener('keydown', this._esc); document.body.style.overflow = ''; }
   componentDidUpdate(prev, prevState) {
     if (this._lastSheet !== this.state.sheet) { this._lastSheet = this.state.sheet; document.body.style.overflow = this.state.sheet != null ? 'hidden' : ''; try { const a = this.state.sheet != null ? (this.state.items[this.state.sheet].slug || this.state.items[this.state.sheet].article) : null; history.replaceState(null, '', a ? '#teardown/' + a : location.pathname + location.search); } catch (e) {} }
     if (this.state.sheet != null && (!prevState || prevState.sheet !== this.state.sheet || prev.thumbStyle !== this.props.thumbStyle)) this._fillBanner();
@@ -831,15 +830,16 @@ class Component extends DCLogic {
   }
   _subscribe(extra, email = '', source = 'email') {
     this._recordSubscriber(email, source);
+    document.querySelectorAll('[data-paywall-blur]').forEach(node => node.removeAttribute('data-paywall-blur'));
     try {
       localStorage.setItem('gx-subscribed', '1');
       if (email) localStorage.setItem('gx-subscriber-email', email.trim().toLowerCase());
     } catch (e) {}
-    this.setState({ subscribed: true, ...extra });
+    this.setState({ subscribed: true, locked: false, ...extra });
   }
   _subscribeWithGoogle() {
     if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) return;
-    const selected = this.state.open !== null ? this.state.items[this.state.open] : null;
+    const selected = this.state.open !== null ? this.state.items[this.state.open] : this.state.sheet !== null ? this.state.items[this.state.sheet] : null;
     const client = window.google.accounts.oauth2.initTokenClient({
       client_id: '15294982420-j7t6rdbgoo35cnfs1gqnsmmqj6anik42.apps.googleusercontent.com',
       scope: 'openid email profile',
@@ -867,9 +867,10 @@ class Component extends DCLogic {
     const pageSize = 16, pageCount = Math.max(1, Math.ceil(filtered.length / pageSize)), safePage = Math.min(page, pageCount - 1);
     const pageItems = filtered.slice(safePage * pageSize, safePage * pageSize + pageSize);
     const finishGateSubscription = (source) => {
-      const selected = open !== null ? items[open] : null;
+      const selectedIndex = open !== null ? open : this.state.sheet;
+      const selected = selectedIndex !== null ? items[selectedIndex] : null;
       this._subscribe({ showSubscribeForm: true, gateStep: null, open: null }, source === 'email' ? this.state.email : '', source);
-      if (selected) this.setState({ sheet: open });
+      if (selected) this.setState({ sheet: selectedIndex });
     };
     return {
       query, setQuery: e => this.setState({ query: e.target.value, page: 0 }),
@@ -880,26 +881,26 @@ class Component extends DCLogic {
       categoryOptions: catList.map((label, i) => ({ label, bg: cat === label ? 'rgba(127,227,174,.72)' : 'transparent', tilt: ['-.5deg','.3deg','-.2deg','.4deg','-.3deg','.2deg','-.4deg'][i], select: () => this.setState({ cat: label, categoryPickerLabel: label === 'All' ? 'All teardowns' : label, page: 0, categoryPickerOpen: false }) })),
       boardCount: items.filter(x => x.article).length,
       cats: catList.map((label, i) => { const count = label === 'All' ? items.length : items.filter(it => it.cat === label).length; const active = cat === label; const big = count >= 5; const popping = this.state.popCat === label; const live = label === 'All' ? items.filter(it => it.article).length : items.filter(it => it.cat === label && it.article).length; return { label, count, live, liveLabel: String(live), isActive: active, emptyFlag: live === 0 && label !== 'All' ? '1' : '0', onFlag: active ? '1' : '0', dot: ({'All':'#7fe3ae','Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[label] || '#fff', anim: popping ? 'catPop .5s cubic-bezier(.34,1.56,.64,1)' : 'none', h: big ? '52px' : count >= 2 ? '44px' : '38px', fs: big ? '14px' : count >= 2 ? '12.5px' : '11.5px', tilt: ['-1.5deg','1deg','-0.6deg','1.4deg','-1deg','0.8deg','-1.2deg'][i % 7], indent: ['0px','14px','4px','22px','8px','18px','2px'][i % 7], bg: active ? '#7fe3ae' : 'rgba(255,255,255,0.06)', border: active ? '#7fe3ae' : 'rgba(255,255,255,0.18)', color: active ? '#06110c' : 'rgba(255,255,255,0.85)', select: () => { this.setState({ cat: label, categoryPickerLabel: label === 'All' ? 'All teardowns' : label, page: 0, popCat: label }); clearTimeout(this._popT); this._popT = setTimeout(() => this.setState({ popCat: null }), 520); } }; }),
-      items: pageItems.map(it => { const i = items.indexOf(it); const comingSoon = !it.article; return { ...it, isLadder: false, hasLogos: !!it.brand, numMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'number', tileMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'logo', polMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'polaroid', caseMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'case', ...(() => { const on = !!it.brand && (this.props.thumbStyle ?? 'motif') === 'motif'; const L = (it.domains || []).map(d => 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128'); return { motifMode: on, mCollapse: on && it.motif === 'collapse', mBridge: on && it.motif === 'bridge', mLoop: on && it.motif === 'loop', mJump: on && it.motif === 'jump', mTimeline: on && it.motif === 'timeline', mCliff: on && it.motif === 'cliff', mBubble: on && it.motif === 'bubble', logoA: L[1] || L[0] || '', logoB: L[0] || '', jumpA: it.jumpA || '', jumpB: it.jumpB || '' }; })(), bgMode: !!it.brand && ['logo','number'].includes(this.props.thumbStyle ?? 'motif'), verdict: it.verdict || '', caseNo: 'case #' + String(i + 1).padStart(2, '0'), who: it.who || '', tiltA: ['-5deg','4deg','-3deg','5deg','-4deg','3deg'][i % 6], tiltB: ['6deg','-5deg','4deg','-6deg','5deg','-4deg'][i % 6], law: it.law || '', hasLaw: !!it.law, brand: it.brand || '#222', logos: (it.domains || []).map(d => ({ src: 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128' })), mono: it.mono || '', hasMono: !!it.mono, firstLogo: it.domains && it.domains[0] ? 'https://www.google.com/s2/favicons?domain=' + it.domains[0] + '&sz=128' : '', hasImg: !!it.thumbImg && !it.brand, showPlay: !comingSoon && !it.brand, plainThumb: comingSoon, comingSoon, cursor: 'pointer', showText: false, cardPad: '0', thumbRatio: '4/3', thumbFlex: '0 0 auto', thumbRadius: '15px', pillLabel: it.cat, pillBg: ({'Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[it.cat] || '#e8e8e8', thumbLabel: it.thumb, thumbBg: thumbBgs[i % 3], tilt: ['-0.8deg','0.6deg','-0.5deg','1deg','-1deg','0.7deg'][i % 6], live: !!it.live, playable: !!it.playable, featured: !!it.featured, isNew: !!it.isNew, active: this.state.sheet === i ? '1' : '0', open: () => (comingSoon || subscribed) ? (clearTimeout(this._closeT), this.setState({ sheet: i, closing: false, switching: this.state.sheet != null && this.state.sheet !== i })) : this.setState({ open: i }) }; }),
+      items: pageItems.map(it => { const i = items.indexOf(it); const comingSoon = !it.article; return { ...it, isLadder: false, hasLogos: !!it.brand, numMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'number', tileMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'logo', polMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'polaroid', caseMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'case', ...(() => { const on = !!it.brand && (this.props.thumbStyle ?? 'motif') === 'motif'; const L = (it.domains || []).map(d => 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128'); return { motifMode: on, mCollapse: on && it.motif === 'collapse', mBridge: on && it.motif === 'bridge', mLoop: on && it.motif === 'loop', mJump: on && it.motif === 'jump', mTimeline: on && it.motif === 'timeline', mCliff: on && it.motif === 'cliff', mBubble: on && it.motif === 'bubble', logoA: L[1] || L[0] || '', logoB: L[0] || '', jumpA: it.jumpA || '', jumpB: it.jumpB || '' }; })(), bgMode: !!it.brand && ['logo','number'].includes(this.props.thumbStyle ?? 'motif'), verdict: it.verdict || '', caseNo: 'case #' + String(i + 1).padStart(2, '0'), who: it.who || '', tiltA: ['-5deg','4deg','-3deg','5deg','-4deg','3deg'][i % 6], tiltB: ['6deg','-5deg','4deg','-6deg','5deg','-4deg'][i % 6], law: it.law || '', hasLaw: !!it.law, brand: it.brand || '#222', logos: (it.domains || []).map(d => ({ src: 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128' })), mono: it.mono || '', hasMono: !!it.mono, firstLogo: it.domains && it.domains[0] ? 'https://www.google.com/s2/favicons?domain=' + it.domains[0] + '&sz=128' : '', hasImg: !!it.thumbImg && !it.brand, showPlay: !comingSoon && !it.brand, plainThumb: comingSoon, comingSoon, cursor: 'pointer', showText: false, cardPad: '0', thumbRatio: '4/3', thumbFlex: '0 0 auto', thumbRadius: '15px', pillLabel: it.cat, pillBg: ({'Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[it.cat] || '#e8e8e8', thumbLabel: it.thumb, thumbBg: thumbBgs[i % 3], tilt: ['-0.8deg','0.6deg','-0.5deg','1deg','-1deg','0.7deg'][i % 6], live: !!it.live, playable: !!it.playable, featured: !!it.featured, isNew: !!it.isNew, active: this.state.sheet === i ? '1' : '0', open: () => (clearTimeout(this._closeT), this.setState({ sheet: i, closing: false, locked: false, switching: this.state.sheet != null && this.state.sheet !== i })) }; }),
       showPager: pageCount > 1,
       dots: Array.from({ length: pageCount }, (_, i) => ({ bg: safePage === i ? '#fff' : 'rgba(255,255,255,0.35)', go: () => this.setState({ page: i }) })),
       prev: () => this.setState({ page: Math.max(0, safePage - 1) }),
       next: () => this.setState({ page: Math.min(pageCount - 1, safePage + 1) }),
-      gateOpen: open !== null && !subscribed,
+      gateOpen: this.state.locked && !subscribed,
       openItem: false,
-      openTitle: open !== null ? items[open].title : '',
-      openSub: open !== null ? items[open].sub : '',
-      openTag: open !== null ? items[open].tag : '',
-      openThumb: open !== null ? items[open].thumb : '',
-      close: () => this.setState({ open: null, gateStep: null }),
+      openTitle: open !== null ? items[open].title : this.state.sheet != null ? items[this.state.sheet].title : '',
+      openSub: open !== null ? items[open].sub : this.state.sheet != null ? items[this.state.sheet].sub : '',
+      openTag: open !== null ? items[open].tag : this.state.sheet != null ? items[this.state.sheet].tag : '',
+      openThumb: open !== null ? items[open].thumb : this.state.sheet != null ? items[this.state.sheet].thumb : '',
+      close: () => this.setState({ open: null, gateStep: null, locked: false }),
       layout,
       sheetOpen: this.state.sheet != null && layout !== 'inline',
       split: this.state.sheet != null && !this.state.closing && layout === 'split' ? '1' : '0',
       sheetFull: this.state.full && layout === 'split' ? '1' : '0',
       fullLabel: this.state.full ? 'Shrink ⤡' : 'Expand ⤢',
       toggleFull: () => this.setState({ full: !this.state.full }),
-      sheetPrev: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this.setState({ sheet: live[(p - 1 + live.length) % live.length], closing: false, switching: true }); },
-      sheetNext: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this.setState({ sheet: live[(p + 1) % live.length], closing: false, switching: true }); },
+      sheetPrev: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this.setState({ sheet: live[(p - 1 + live.length) % live.length], closing: false, switching: true, locked: false }); },
+      sheetNext: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this.setState({ sheet: live[(p + 1) % live.length], closing: false, switching: true, locked: false }); },
       startDrag: e => this._startDrag(e),
       sheetBackdrop: e => { if (e.target === e.currentTarget) this._closeSheet(); },
       sheetClosing: this.state.closing ? '1' : '0',
