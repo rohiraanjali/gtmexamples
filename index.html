@@ -349,6 +349,9 @@ button[data-empty="1"]:hover{opacity:.7}
                 <sc-if value="{{ it.mBridge }}" hint-placeholder-val="{{ false }}">
                 <div class="motif-art" style="position:absolute;left:16px;right:16px;top:40%;bottom:calc(12px + 34px);display:flex;align-items:center;justify-content:center;gap:3cqmin"><div style="flex:none;width:13cqmin;height:13cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoA }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div><span style="flex:0 1 18cqmin;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.5) 0 6px,transparent 6px 11px)"></span><span style="flex:none;font:700 7cqmin/1 Manrope,sans-serif;color:rgba(255,255,255,0.55)">→</span><div style="flex:none;width:16cqmin;height:16cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoB }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div></div>
                 </sc-if>
+                <sc-if value="{{ it.mSplit }}" hint-placeholder-val="{{ false }}">
+                <img class="motif-art" src="/teardowns/datadog/sales-motions.svg" alt="Commercial fast-close and enterprise land-and-expand sales motions" style="position:absolute;left:14px;top:42%;width:calc(100% - 28px);height:calc(58% - 48px);object-fit:contain;display:block">
+                </sc-if>
                 <sc-if value="{{ it.mLoop }}" hint-placeholder-val="{{ false }}">
                 <div class="motif-art" style="position:absolute;left:16px;right:16px;top:40%;bottom:calc(12px + 34px);display:flex;align-items:center;justify-content:center;gap:3cqmin"><div style="position:relative;width:30cqmin;height:30cqmin;border-radius:50%;border:2px dashed {{ it.brand }};display:flex;align-items:center;justify-content:center"><div style="flex:none;width:14cqmin;height:14cqmin;border-radius:3.4cqmin;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0.8cqmin 2.4cqmin rgba(0,0,0,0.4)"><div style="width:64%;height:64%;background-image:url({{ it.logoB }});background-size:contain;background-repeat:no-repeat;background-position:center"></div></div><span style="position:absolute;right:-1cqmin;top:1cqmin;font:800 7cqmin/1 Manrope,sans-serif;color:{{ it.brand }}">↻</span></div></div>
                 </sc-if>
@@ -500,7 +503,7 @@ button[data-empty="1"]:hover{opacity:.7}
   </div>
 
   <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
-    <div class="sheet-wrap" key="{{ sheetKey }}" data-layout="{{ layout }}" data-full="{{ sheetFull }}" data-closing="{{ sheetClosing }}" data-switching="{{ sheetSwitching }}" onClick="{{ sheetBackdrop }}" style="position:fixed;top:12px;right:12px;bottom:12px;width:var(--pane-w,clamp(420px,40vw,640px));z-index:14">
+    <div class="sheet-wrap" data-layout="{{ layout }}" data-full="{{ sheetFull }}" data-closing="{{ sheetClosing }}" data-switching="{{ sheetSwitching }}" onClick="{{ sheetBackdrop }}" style="position:fixed;top:12px;right:12px;bottom:12px;width:var(--pane-w,clamp(420px,40vw,640px));z-index:14">
       <div class="sheet-divider" onPointerDown="{{ startDrag }}" title="Drag to resize" role="separator" aria-orientation="vertical" style="position:absolute;left:-15px;top:28px;bottom:0;width:14px;cursor:col-resize;display:flex;align-items:center;justify-content:center;z-index:3">
         <span style="width:10px;height:48px;border-radius:6px;background:#1c1c20;border:1px solid rgba(255,255,255,0.18);display:grid;grid-template-columns:repeat(2,2px);grid-auto-rows:2px;gap:4px 2px;align-content:center;justify-content:center"><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i><i style="background:rgba(255,255,255,0.55);border-radius:1px"></i></span>
       </div>
@@ -610,6 +613,66 @@ button[data-empty="1"]:hover{opacity:.7}
             <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;margin-top:0px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span><span class="skel" style="display:block;width:60%;height:24px;margin-top:30px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:16px;border-radius:8px"></span><span class="skel" style="display:block;width:92%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:97%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:70%;height:14px;margin-top:10px;border-radius:8px"></span></div>
             <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
             <dc-import name="EmergentArticle" meta="{{ sheetMeta }}" hint-size="100%,1600px"></dc-import>
+          </div>
+        </sc-if>
+        <sc-if value="{{ sheetDatadog }}" hint-placeholder-val="{{ false }}">
+          <div class="sheet-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+            <div class="sheet-skel" aria-hidden="true" style="padding:22px 30px 40px;max-width:740px"><span class="skel" style="display:block;width:40%;height:12px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:14px;margin-top:22px;border-radius:8px"></span><span class="skel" style="display:block;width:96%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:88%;height:14px;margin-top:10px;border-radius:8px"></span><span class="skel" style="display:block;width:100%;height:220px;margin-top:24px;border-radius:8px"></span></div>
+            <div class="sheet-banner" style="position:relative;margin:28px 30px 0;aspect-ratio:16/7;min-height:220px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#111114;container-type:size"></div>
+            <div class="cs-wrap" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:980px;margin:0 auto;padding:44px 40px 80px;color:#fff">
+  <nav class="cs-toc" style="position:sticky;top:44px;align-self:start;display:flex;flex-direction:column;gap:4px">
+    <span style="font:600 18px Caveat,cursive;color:#7fe3ae;padding:0 10px 8px">in this teardown</span>
+    <a href="#dd-intro" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">The leaky funnel</a>
+    <a href="#dd-engines" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">Two separate sales engines</a>
+    <a href="#dd-commercial" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">Commercial sales</a>
+    <a href="#dd-enterprise" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">Enterprise sales</a>
+    <a href="#dd-law" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">The GTM Lesson</a>
+    <a href="#dd-end" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">Share this teardown</a>
+  </nav>
+  <article style="min-width:0;max-width:680px;display:flex;flex-direction:column;gap:20px;font:400 17px/1.75 Manrope,sans-serif;color:rgba(255,255,255,0.8)">
+    <header id="dd-intro" style="display:flex;flex-direction:column;gap:16px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,0.09);scroll-margin-top:24px">
+      <span style="align-self:flex-start;font:600 18px Caveat,cursive;color:#7fe3ae;transform:rotate(-2deg)">case study · sales</span>
+      <h1 style="margin:0;font:800 clamp(32px,4.2vw,46px)/1.06 Manrope,sans-serif;letter-spacing:-0.035em;color:#fff;text-wrap:balance">Datadog’s Fix for a Leaky B2B Sales Funnel</h1>
+      <p style="margin:0;font:500 20px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Instead of forcing every buyer through one generic process, they built two separate sales engines: one to close fast, and one to expand big accounts.</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex;flex:none"><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;background:#e07fbf"><img src="./avatars/maya-explaining.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div><div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #080B09;margin-left:-10px;background:#f2c95c"><img src="./avatars/elliot-calm.svg" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+        <span style="font:600 12px Manrope,sans-serif;color:rgba(255,255,255,0.55)">GTM Examples · Nov 20, 2026 · 3 min read</span>
+      </div>
+    </header>
+    <p style="margin:0;text-wrap:pretty">I see this happen at almost every B2B startup I talk to…</p>
+    <p style="margin:0;text-wrap:pretty">Two leads sign up on the same day. .</p>
+    <p style="margin:0;text-wrap:pretty">One is a founder at a <strong style="color:#fff">12-person startup</strong> who just wants to start using the tool immediately..</p>
+    <p style="margin:0;text-wrap:pretty">And the other is a VP at a <strong style="color:#fff">Fortune 500 bank</strong> with a <strong style="color:#fff">massive budget, six security teams, and a three-month procurement checklist</strong> ..</p>
+    <p style="margin:0;text-wrap:pretty">And both of them get pushed into the exact same sales funnel..</p>
+    <p style="margin:0;text-wrap:pretty">But it almost breaks on both ends:</p>
+    <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:10px"><li>Startups bounce the moment you force them onto a slow discovery call just to test the product.</li><li>Enterprises stall when you leave them on their own without the technical hand-holding needed to clear procurement.</li></ul>
+    <p style="margin:0;text-wrap:pretty">Datadog ran into the same problem early on. Rather than forcing one team to do both jobs badly, they split their sales motion in two:</p>
+    <figure style="margin:6px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!Ii8l!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb1663a83-327c-4f15-bc60-81e47ea7c792_3047x2434.png" alt="Old Way vs Datadog’s Way" style="display:block;width:100%"></figure>
+    <h2 id="dd-engines" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">Datadog Built Two Separate Sales Engines</h2>
+    <h3 id="dd-commercial" style="margin:18px 0 0;font:800 22px/1.2 Manrope,sans-serif;color:#fff;scroll-margin-top:24px">1. Commercial Sales to close fast and move on</h3>
+    <p style="margin:0;text-wrap:pretty">Companies under 5,000 people move fast. Their teams know what they want and hate slow sales calls and processes.</p>
+    <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:10px">
+      <li><strong style="color:#fff">Easy to buy →</strong> Clear docs, self-serve trials, and quick inside-sales reps let buyers get started without friction.</li>
+      <li><strong style="color:#fff">Pure hunting →</strong> Once a deal closes, the rep hands it off to Customer Success and goes straight back to winning new accounts.</li>
+    </ul>
+    <h3 id="dd-enterprise" style="margin:18px 0 0;font:800 22px/1.2 Manrope,sans-serif;color:#fff;scroll-margin-top:24px">2. Enterprise Sales to Land, stay, and expand</h3>
+    <p style="margin:0;text-wrap:pretty">Big companies rarely make any impulse purchases.. Usually it’s the whole committee with security audits, RFPs, and long technical trials, etc..</p>
+    <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:10px">
+      <li><strong style="color:#fff">Stay on the account →</strong> Enterprise reps never hand off a customer after the first contract. They stick around longer with technical specialists to ensure things run smoothly.</li>
+      <li><strong style="color:#fff">Turn one team into ten →</strong> A giant company might start by monitoring a single app. As their cloud usage grows, the rep helps expand Datadog across new teams and tools.</li>
+    </ul>
+    <h2 id="dd-law" style="margin:28px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-0.025em;color:#fff;scroll-margin-top:24px">The GTM Lesson</h2>
+    <p style="margin:0;text-wrap:pretty">I think a lot of teams get distracted by internal quotas instead of looking at how buyers actually work..</p>
+    <p style="margin:0;text-wrap:pretty">Split the roles, match how the buyer moves, and you’ll get a lot more out of every rupee or dollar in sales!</p>
+    <section id="dd-end" style="padding:24px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);margin-top:16px;scroll-margin-top:24px">
+      <h2 style="margin:0 0 4px;font:800 21px/1.2 Manrope,sans-serif;color:#fff">Found this useful?</h2>
+      <div style="font:600 18px Caveat,cursive;color:#7fe3ae;margin-bottom:10px">Pass it on! 🙌</div>
+      <p style="margin:0 0 16px;font:400 14px/1.5 Manrope,sans-serif;color:rgba(255,255,255,0.7)">Share it with a founder or GTM lead who’s wrestling with the same problem.</p>
+      <div style="display:flex;gap:8px;min-width:0"><input readonly="{{ true }}" value="https://gtmexamples.com/teardown/datadogs-fix-for-a-leaky-b2b-sales" aria-label="Teardown URL" style="flex:1;min-width:0;height:44px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(0,0,0,0.22);color:rgba(255,255,255,0.72);font:12px Manrope,sans-serif"><button class="share-copy" data-url="https://gtmexamples.com/teardown/datadogs-fix-for-a-leaky-b2b-sales" style="height:44px;padding:0 16px;border:0;border-radius:8px;background:#7fe3ae;color:#07100b;font:700 13px Manrope,sans-serif;cursor:pointer">Copy link</button></div>
+      <p style="margin:18px 0 0;font:400 14px/1.6 Manrope,sans-serif;color:rgba(255,255,255,0.7)">Until next time,</p><p style="margin:0;font:600 17px/1.5 Manrope,sans-serif;color:#fff"><strong>gtmexamples! Ciao 🚀</strong></p>
+    </section>
+  </article>
+</div>
           </div>
         </sc-if>
         <sc-if value="{{ sheetCoframe }}" hint-placeholder-val="{{ false }}">
@@ -726,6 +789,7 @@ class Component extends DCLogic {
     { title: 'Why Zynga’s 30M DAU Engine Collapsed', sub: 'The $1B growth mistake of building an entire distribution engine on rented land.', tag: 'Distribution', cat: 'Distribution', meta: '3 min', article: 'zynga', slug: 'why-zyngas-30m-dau-engine-collapsed', motif: 'cliff', verdict: "rented land", who: "Zynga × Facebook", stat: "30M", statLabel: "DAU on rented land", law: "Build what you control before the rules change.", brand: '#E5322D', domains: ["zynga.com","facebook.com"], thumb: 'zynga', thumbImg: 'https://substackcdn.com/image/fetch/$s_!c9-v!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F24edb9bf-f481-412b-abd2-2d7dbc69829f_1376x768.png' },
     { title: 'Jev Killed the Chat Window and Got 38M Views in Days', sub: 'The $40M seed launch proving that open text prompts have turned into a massive product liability', tag: 'Onboarding', cat: 'Onboarding', meta: '4 min', article: 'jev', slug: 'jev-killed-the-chat-window-and-got-38m-views-in-days', motif: 'bubble', verdict: "no small talk", who: "Jev", stat: "38M", statLabel: "launch views", law: "Skip the small talk and execute.", brand: '#2FA37A', domains: [], mono: 'J', thumb: 'jev', thumbImg: 'https://substackcdn.com/image/fetch/$s_!Qz-7!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7565f983-ba29-4377-a54d-74a69ad97737_1456x643.jpeg' },
     { title: 'Stop Losing Users at Signup: Coframe’s Fix', sub: 'How Coframe scans one website URL to build an 80% finished workspace upfront..', tag: 'Onboarding', cat: 'Onboarding', meta: '2 min', article: 'coframe', slug: 'stop-losing-users-at-signup-coframes-fix', brand: '#A3A9B6', domains: ['coframe.com'], useThumbImg: true, thumb: 'coframe', thumbImg: '/teardowns/coframe/coframe-thumbnail-v2.png' },
+    { title: 'Datadog’s Fix for a Leaky B2B Sales Funnel', sub: 'Instead of forcing every buyer through one generic process, they built two separate sales engines: one to close fast, and one to expand big accounts.', tag: 'Distribution', cat: 'Distribution', meta: '3 min', article: 'datadog', slug: 'datadogs-fix-for-a-leaky-b2b-sales', motif: 'split', verdict: 'two motions, one funnel', who: 'Datadog', brand: '#17645F', domains: ['datadoghq.com'], thumb: 'two sales engines' },
     { title: 'How Emergent Labs Hit $10M ARR in Two Months', sub: 'Lessons on How Emergent Labs Cracked Trust, Growth & Tech Distribution.', tag: 'Growth', cat: 'Growth', meta: '3 min', article: 'emergent', slug: 'how-emergent-labs-hit-10m-arr-in-two-months', motif: 'jump', jumpA: '$0', jumpB: '$10M', verdict: "trust first", who: "Emergent Labs", stat: "$10M", statLabel: "ARR in two months", law: "Sell trust and revenue follows.", brand: '#8B5CF6', domains: ["emergent.sh"], thumb: 'emergent', thumbImg: 'https://substackcdn.com/image/fetch/$s_!8WHb!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7a9d9328-2513-48ef-8de2-7a179956ec25_2200x1466.png' },
     { title: 'Linear launch week, in audio', sub: 'Linear · Launch', tag: 'Distribution', cat: 'Distribution', meta: '18 min', playable: true, thumb: 'audio teardown' },
     { title: "Loom's viral share loop", sub: 'Loom · Virality', tag: 'Growth', cat: 'Growth', meta: '12 min', thumb: 'share-link funnel' },
@@ -801,7 +865,18 @@ class Component extends DCLogic {
       clone.style.cssText += ';position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;container-type:size';
       const mob = window.innerWidth < 600;
       [...clone.children].forEach(ch => { const s = ch.getAttribute('style') || ''; if (/bottom:\s*12px/.test(s)) ch.remove(); else if (/top:\s*16px/.test(s)) { ch.style.left = mob ? '20px' : '32px'; ch.style.right = mob ? '20px' : '48%'; ch.style.top = '50%'; ch.style.transform = 'translateY(-50%)'; ch.style.gap = '12px'; [...ch.children].forEach((c, k) => { c.style.webkitLineClamp = 'unset'; c.style.whiteSpace = 'normal'; c.style.fontSize = k === 0 ? 'clamp(20px, 9.5cqmin, 30px)' : 'clamp(13px, 5cqmin, 16px)'; c.style.lineHeight = k === 0 ? '1.15' : '1.45'; c.style.display = 'block'; c.style.overflow = 'visible'; }); } });
-      clone.querySelectorAll('.motif-art').forEach(m => { if (mob) { m.style.display = 'none'; return; } m.style.top = '16%'; m.style.bottom = '16%'; m.style.left = '54%'; m.style.right = '32px'; });
+      clone.querySelectorAll('.motif-art').forEach(m => {
+        if (mob) { m.style.display = 'none'; return; }
+        m.style.top = '16%'; m.style.bottom = '16%'; m.style.left = '54%'; m.style.right = '32px';
+        if (this.state.items[this.state.sheet]?.article === 'datadog' && m.tagName === 'IMG') {
+          m.style.width = 'auto';
+          m.style.height = 'auto';
+          m.style.maxWidth = '42%';
+          m.style.maxHeight = '68%';
+          m.style.right = '4%';
+          m.style.objectFit = 'contain';
+        }
+      });
       banner.replaceChildren(clone);
     }, 60);
   }
@@ -819,6 +894,16 @@ class Component extends DCLogic {
     this.setState({ closing: true, locked: false });
     clearTimeout(this._closeT);
     this._closeT = setTimeout(() => this.setState({ sheet: null, closing: false, full: false, switching: false }), 300);
+  }
+  _openSheet(index) {
+    clearTimeout(this._closeT);
+    clearTimeout(this._switchT);
+    if (this.state.sheet != null && this.state.sheet !== index) {
+      this.setState({ sheet: null, closing: false, full: false, switching: false, locked: false });
+      this._switchT = setTimeout(() => this.setState({ sheet: index, closing: false, full: false, switching: false, locked: false }), 80);
+      return;
+    }
+    this.setState({ sheet: index, closing: false, full: false, switching: false, locked: false });
   }
   componentWillUnmount() { document.removeEventListener('click', this._imgClick, true); document.removeEventListener('scroll', this._articleScroll, true); document.removeEventListener('click', this._copyClick); document.removeEventListener('load', this._imgLoad, true); document.removeEventListener('error', this._imgLoad, true); clearInterval(this._imgSweep); clearTimeout(this._closeT); window.removeEventListener('keydown', this._esc); document.body.style.overflow = ''; }
   componentDidUpdate(prev, prevState) {
@@ -901,7 +986,7 @@ class Component extends DCLogic {
       categoryOptions: catList.map((label, i) => ({ label, bg: cat === label ? 'rgba(127,227,174,.72)' : 'transparent', tilt: ['-.5deg','.3deg','-.2deg','.4deg','-.3deg','.2deg','-.4deg'][i], select: () => this.setState({ cat: label, categoryPickerLabel: label === 'All' ? 'All teardowns' : label, page: 0, categoryPickerOpen: false }) })),
       boardCount: items.filter(x => x.article).length,
       cats: catList.map((label, i) => { const count = label === 'All' ? items.length : items.filter(it => it.cat === label).length; const active = cat === label; const big = count >= 5; const popping = this.state.popCat === label; const live = label === 'All' ? items.filter(it => it.article).length : items.filter(it => it.cat === label && it.article).length; return { label, count, live, liveLabel: String(live), isActive: active, emptyFlag: live === 0 && label !== 'All' ? '1' : '0', onFlag: active ? '1' : '0', dot: ({'All':'#7fe3ae','Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[label] || '#fff', anim: popping ? 'catPop .5s cubic-bezier(.34,1.56,.64,1)' : 'none', h: big ? '52px' : count >= 2 ? '44px' : '38px', fs: big ? '14px' : count >= 2 ? '12.5px' : '11.5px', tilt: ['-1.5deg','1deg','-0.6deg','1.4deg','-1deg','0.8deg','-1.2deg'][i % 7], indent: ['0px','14px','4px','22px','8px','18px','2px'][i % 7], bg: active ? '#7fe3ae' : 'rgba(255,255,255,0.06)', border: active ? '#7fe3ae' : 'rgba(255,255,255,0.18)', color: active ? '#06110c' : 'rgba(255,255,255,0.85)', select: () => { this.setState({ cat: label, categoryPickerLabel: label === 'All' ? 'All teardowns' : label, page: 0, popCat: label }); clearTimeout(this._popT); this._popT = setTimeout(() => this.setState({ popCat: null }), 520); } }; }),
-      items: pageItems.map(it => { const i = items.indexOf(it); const comingSoon = !it.article; return { ...it, isLadder: false, hasLogos: !!it.brand, numMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'number', tileMode: !!it.brand && ((this.props.thumbStyle ?? 'motif') === 'logo' || !!it.logoTile), polMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'polaroid', caseMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'case', ...(() => { const on = !!it.brand && (this.props.thumbStyle ?? 'motif') === 'motif' && !it.logoTile; const L = (it.domains || []).map(d => 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128'); return { motifMode: on, mCollapse: on && it.motif === 'collapse', mBridge: on && it.motif === 'bridge', mLoop: on && it.motif === 'loop', mJump: on && it.motif === 'jump', mTimeline: on && it.motif === 'timeline', mCliff: on && it.motif === 'cliff', mBubble: on && it.motif === 'bubble', logoA: L[1] || L[0] || '', logoB: L[0] || '', jumpA: it.jumpA || '', jumpB: it.jumpB || '' }; })(), bgMode: !!it.brand && ['logo','number'].includes(this.props.thumbStyle ?? 'motif'), verdict: it.verdict || '', caseNo: 'case #' + String(i + 1).padStart(2, '0'), who: it.who || '', tiltA: ['-5deg','4deg','-3deg','5deg','-4deg','3deg'][i % 6], tiltB: ['6deg','-5deg','4deg','-6deg','5deg','-4deg'][i % 6], law: it.law || '', hasLaw: !!it.law, brand: it.brand || '#222', logos: (it.domains || []).map(d => ({ src: 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128' })), mono: it.mono || '', hasMono: !!it.mono, firstLogo: it.domains && it.domains[0] ? 'https://www.google.com/s2/favicons?domain=' + it.domains[0] + '&sz=128' : '', hasImg: !!it.thumbImg && (!it.brand || !!it.useThumbImg), showPlay: !comingSoon && !it.brand, plainThumb: comingSoon, comingSoon, cursor: 'pointer', showText: false, cardPad: '0', thumbRatio: '4/3', thumbFlex: '0 0 auto', thumbRadius: '15px', pillLabel: it.cat, pillBg: ({'Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[it.cat] || '#e8e8e8', thumbLabel: it.thumb, cardClass: it.useThumbImg ? 'coframe-art' : '', thumbBg: thumbBgs[i % 3], tilt: ['-0.8deg','0.6deg','-0.5deg','1deg','-1deg','0.7deg'][i % 6], live: !!it.live, playable: !!it.playable, featured: !!it.featured, isNew: !!it.isNew, active: this.state.sheet === i ? '1' : '0', open: () => (clearTimeout(this._closeT), this.setState({ sheet: i, closing: false, locked: false, switching: this.state.sheet != null && this.state.sheet !== i })) }; }),
+      items: pageItems.map(it => { const i = items.indexOf(it); const comingSoon = !it.article; return { ...it, isLadder: false, hasLogos: !!it.brand, numMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'number', tileMode: !!it.brand && ((this.props.thumbStyle ?? 'motif') === 'logo' || !!it.logoTile), polMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'polaroid', caseMode: !!it.brand && (this.props.thumbStyle ?? 'motif') === 'case', ...(() => { const on = !!it.brand && (this.props.thumbStyle ?? 'motif') === 'motif' && !it.logoTile; const L = (it.domains || []).map(d => 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128'); return { motifMode: on, mCollapse: on && it.motif === 'collapse', mBridge: on && it.motif === 'bridge', mSplit: on && it.motif === 'split', mLoop: on && it.motif === 'loop', mJump: on && it.motif === 'jump', mTimeline: on && it.motif === 'timeline', mCliff: on && it.motif === 'cliff', mBubble: on && it.motif === 'bubble', logoA: L[1] || L[0] || '', logoB: L[0] || '', jumpA: it.jumpA || '', jumpB: it.jumpB || '' }; })(), bgMode: !!it.brand && ['logo','number'].includes(this.props.thumbStyle ?? 'motif'), verdict: it.verdict || '', caseNo: 'case #' + String(i + 1).padStart(2, '0'), who: it.who || '', tiltA: ['-5deg','4deg','-3deg','5deg','-4deg','3deg'][i % 6], tiltB: ['6deg','-5deg','4deg','-6deg','5deg','-4deg'][i % 6], law: it.law || '', hasLaw: !!it.law, brand: it.brand || '#222', logos: (it.domains || []).map(d => ({ src: 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128' })), mono: it.mono || '', hasMono: !!it.mono, firstLogo: it.domains && it.domains[0] ? 'https://www.google.com/s2/favicons?domain=' + it.domains[0] + '&sz=128' : '', hasImg: !!it.thumbImg && (!it.brand || !!it.useThumbImg), showPlay: !comingSoon && !it.brand, plainThumb: comingSoon, comingSoon, cursor: 'pointer', showText: false, cardPad: '0', thumbRatio: '4/3', thumbFlex: '0 0 auto', thumbRadius: '15px', pillLabel: it.cat, pillBg: ({'Pricing & Monetization':'#f9d5e5','Branding':'#d9d6ff','Onboarding':'#cdeffd','Retention':'#cdf5dd','Distribution':'#fde9c9','Growth':'#fdf5b8'})[it.cat] || '#e8e8e8', thumbLabel: it.thumb, cardClass: it.useThumbImg ? 'coframe-art' : '', thumbBg: thumbBgs[i % 3], tilt: ['-0.8deg','0.6deg','-0.5deg','1deg','-1deg','0.7deg'][i % 6], live: !!it.live, playable: !!it.playable, featured: !!it.featured, isNew: !!it.isNew, active: this.state.sheet === i ? '1' : '0', open: () => this._openSheet(i) }; }),
       showPager: pageCount > 1,
       dots: Array.from({ length: pageCount }, (_, i) => ({ bg: safePage === i ? '#fff' : 'rgba(255,255,255,0.35)', go: () => this.setState({ page: i }) })),
       prev: () => this.setState({ page: Math.max(0, safePage - 1) }),
@@ -919,8 +1004,8 @@ class Component extends DCLogic {
       sheetFull: this.state.full && layout === 'split' ? '1' : '0',
       fullLabel: this.state.full ? 'Shrink ⤡' : 'Expand ⤢',
       toggleFull: () => this.setState({ full: !this.state.full }),
-      sheetPrev: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this.setState({ sheet: live[(p - 1 + live.length) % live.length], closing: false, switching: true, locked: false }); },
-      sheetNext: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this.setState({ sheet: live[(p + 1) % live.length], closing: false, switching: true, locked: false }); },
+      sheetPrev: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this._openSheet(live[(p - 1 + live.length) % live.length]); },
+      sheetNext: () => { const live = items.map((x, j) => x.article ? j : -1).filter(j => j >= 0); const p = live.indexOf(this.state.sheet); this._openSheet(live[(p + 1) % live.length]); },
       startDrag: e => this._startDrag(e),
       sheetBackdrop: e => { if (e.target === e.currentTarget) this._closeSheet(); },
       sheetClosing: this.state.closing ? '1' : '0',
@@ -941,6 +1026,7 @@ class Component extends DCLogic {
       sheetJev: this.state.sheet != null && items[this.state.sheet].article === 'jev',
       sheetEmergent: this.state.sheet != null && items[this.state.sheet].article === 'emergent',
       sheetCoframe: this.state.sheet != null && items[this.state.sheet].article === 'coframe',
+      sheetDatadog: this.state.sheet != null && items[this.state.sheet].article === 'datadog',
       sheetTitle: this.state.sheet != null ? items[this.state.sheet].title : '',
       sheetSub: this.state.sheet != null ? items[this.state.sheet].sub : '',
       sheetTag: this.state.sheet != null ? items[this.state.sheet].cat : '',

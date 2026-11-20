@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="30" y1="14" x2="690" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#164D4D"/>
+      <stop offset="1" stop-color="#102D35"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="704" height="174" rx="22" fill="url(#surface)" stroke="#FFFFFF" stroke-opacity=".13" stroke-width="2"/>
+
+  <!-- A lead enters one routing hub, then takes the right sales motion. -->
+  <circle cx="92" cy="95" r="34" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".24" stroke-width="2"/>
+  <circle cx="92" cy="95" r="24" fill="#EDE7F7"/>
+  <circle cx="84" cy="89" r="4" fill="#7560A2"/>
+  <circle cx="100" cy="89" r="4" fill="#7560A2"/>
+  <path d="M82 102c4 8 16 8 20 0" stroke="#7560A2" stroke-width="3" stroke-linecap="round"/>
+  <text x="92" y="151" text-anchor="middle" fill="#C7BDD8" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1">NEW LEAD</text>
+
+  <path d="M127 95h94" stroke="#D7CEE5" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+  <path d="m212 88 10 7-10 7" stroke="#D7CEE5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="260" cy="95" r="38" fill="#8F71C5" fill-opacity=".2" filter="url(#glow)"/>
+  <circle cx="260" cy="95" r="27" fill="#F6F2FB"/>
+  <path d="M247 95h26M260 82v26" stroke="#7654AD" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="260" cy="95" r="7" fill="#7654AD"/>
+
+  <path d="M288 95h22c20 0 20-46 43-46h26M310 95c20 0 20 46 43 46h26" stroke="#D7CEE5" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/>
+  <path d="m371 43 9 6-9 6M371 135l9 6-9 6" stroke="#D7CEE5" stroke-opacity=".8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="398" y="24" width="284" height="58" rx="18" fill="#E3FBF5"/>
+  <circle cx="428" cy="53" r="18" fill="#64BFAE"/>
+  <path d="m431 40-11 15h9l-2 12 12-18h-9l1-9Z" fill="#123A36"/>
+  <text x="458" y="50" fill="#172E2B" font-family="Arial,sans-serif" font-size="15" font-weight="800" letter-spacing=".3">COMMERCIAL</text>
+  <text x="458" y="68" fill="#53736D" font-family="Arial,sans-serif" font-size="12" font-weight="600">self-serve · close fast</text>
+  <path d="M632 53h24" stroke="#64BFAE" stroke-width="3" stroke-linecap="round"/>
+  <path d="m651 47 7 6-7 6" stroke="#27695E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="398" y="108" width="284" height="58" rx="18" fill="#FFF2D7"/>
+  <circle cx="428" cy="137" r="18" fill="#E4B45C"/>
+  <path d="M418 143v-12l10-7 10 7v12m-14 0v-7h8v7" stroke="#49361B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="458" y="134" fill="#342A19" font-family="Arial,sans-serif" font-size="15" font-weight="800" letter-spacing=".3">ENTERPRISE</text>
+  <text x="458" y="152" fill="#84704A" font-family="Arial,sans-serif" font-size="12" font-weight="600">partner · land + expand</text>
+  <path d="M632 137h24" stroke="#E4B45C" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/>
+  <circle cx="656" cy="137" r="5" fill="#B27A24"/>
+</svg>
