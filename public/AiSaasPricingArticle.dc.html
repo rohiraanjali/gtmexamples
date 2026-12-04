@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#080B09}a{color:#fff}a:hover{color:#9be3b8}*{box-sizing:border-box}@media(max-width:760px){.cs-wrap{display:block!important;padding:28px 20px 56px!important}.cs-toc{display:none!important}}</style>
+</helmet>
+<div class="cs-wrap" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:980px;margin:0 auto;padding:44px 40px 80px;color:#fff">
+  <nav class="cs-toc" style="position:sticky;top:44px;align-self:start;display:flex;flex-direction:column;gap:4px">
+    <span style="font:600 18px Caveat,cursive;color:#7fe3ae;padding:0 10px 8px">in this teardown</span>
+    <a href="#ai-intro" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">The seat-count trap</a>
+    <a href="#ai-pricing" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">Price the fix</a>
+    <a href="#ai-distribution" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">Fit into the stack</a>
+    <a href="#ai-law" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">The GTM law</a>
+    <a href="#ai-end" style="padding:7px 10px;border-radius:8px;font:600 13px/1.35 Manrope,sans-serif;color:rgba(255,255,255,0.6)">Original post</a>
+  </nav>
+  <article style="min-width:0;max-width:680px;display:flex;flex-direction:column;gap:20px;font:400 17px/1.75 Manrope,sans-serif;color:rgba(255,255,255,0.8)">
+    <header id="ai-intro" style="display:flex;flex-direction:column;gap:16px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,0.09);scroll-margin-top:24px">
+      <span style="font:700 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7fe3ae">Pricing &amp; Monetization · 4 min</span>
+      <h1 style="margin:0;font:800 clamp(30px,5vw,48px)/1.08 Manrope,sans-serif;letter-spacing:-.04em;color:#fff">How AI Is Changing SaaS Pricing (ft. Intercom)</h1>
+      <p style="margin:0;font:500 18px/1.55 Manrope,sans-serif;color:rgba(255,255,255,.72)">AI agents can resolve support work without adding human seats. Intercom’s Fin shows how to price the resolution and make the product easier to adopt.</p>
+      <p style="margin:0;font:600 12px Manrope,sans-serif;color:rgba(255,255,255,.5)">GTM Examples · Based on Anjali Rohira’s teardown</p>
+    </header>
+    <p style="margin:0">For years, SaaS revenue often grew with the number of people using the software: more users meant more seats. AI agents disrupt that model when they answer questions and resolve tickets themselves. Customers may need fewer support agents, which can shrink seat revenue even as the product gets more capable.</p>
+    <p style="margin:0">That creates a difficult choice for a software company: hold back on AI and risk losing customers to newer products, or build AI that may reduce the seats customers need. A common response is to add an AI fee to existing plans. Intercom instead separated the AI value proposition into a distinct engine.</p>
+    <figure style="margin:4px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!bPQ4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fee54adf8-fde6-429d-9412-09faf1200b48_3136x1152.png" alt="Intercom's two-engine approach to AI and SaaS pricing" style="display:block;width:100%"></figure>
+    <h2 id="ai-pricing" style="margin:18px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-.025em;color:#fff;scroll-margin-top:24px">1. Price the fix, not the login</h2>
+    <p style="margin:0">Token costs are hard for customers to translate into value, and AI seats are a poor fit when nobody needs to log in. Intercom’s Fin charges <strong style="color:#fff">$0.99 when it resolves a support ticket</strong>. If Fin gets stuck or a human has to step in, the customer pays nothing for that attempt.</p>
+    <p style="margin:0">That changes the buying conversation. Instead of counting seats or estimating tokens, the buyer can compare the price of a successful resolution with the cost of handling a ticket through a human support team.</p>
+    <figure style="margin:4px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!k5Os!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd14c11f5-c960-46e1-92ec-cb173a750ed9_2940x1670.png" alt="Fin's outcome-based price per resolved ticket" style="display:block;width:100%"></figure>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+      <div style="padding:16px;border-radius:12px;background:rgba(127,227,174,.08);border:1px solid rgba(127,227,174,.24)"><strong style="display:block;color:#7fe3ae">Resolved by Fin</strong><span style="font-size:14px">$0.99 for the completed ticket resolution.</span></div>
+      <div style="padding:16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)"><strong style="display:block;color:#c4a8ff">Escalated or unresolved</strong><span style="font-size:14px">No charge when Fin cannot finish the job.</span></div>
+    </div>
+    <h2 id="ai-distribution" style="margin:18px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-.025em;color:#fff;scroll-margin-top:24px">2. Fit into the customer’s existing stack</h2>
+    <p style="margin:0">A new helpdesk is a major commitment: teams must move data, retrain staff, and change established workflows. That is a lot of friction just to test an AI agent.</p>
+    <p style="margin:0">Fin can work alongside helpdesks such as Zendesk, Salesforce, HubSpot, and Freshdesk. Teams keep the tools they already use, let Fin handle the straightforward tickets, and route harder cases to their existing agents. This lowers the adoption barrier and lets Intercom reach companies that may not switch helpdesk platforms.</p>
+    <figure style="margin:4px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#121512"><img src="https://substackcdn.com/image/fetch/$s_!pnvF!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F195dc1fd-d703-4408-a59c-0133f8f912e5_1468x764.gif" alt="Fin working with existing helpdesk tools" style="display:block;width:100%"></figure>
+    <h2 id="ai-law" style="margin:18px 0 0;font:800 28px/1.15 Manrope,sans-serif;letter-spacing:-.025em;color:#fff;scroll-margin-top:24px">The GTM law</h2>
+    <blockquote style="margin:0;padding:10px 0 10px 18px;border-left:2px solid #9c7bff;font:600 25px/1.3 Caveat,cursive;color:#d8ccff">Your pricing should match how customers actually get value.</blockquote>
+    <p style="margin:0">When software stops helping people do the work and starts doing the work itself, ask:</p>
+    <ol style="margin:0;padding-left:24px"><li>What are you charging for: a login, a workflow, or a finished job?</li><li>Does the old packaging still fit, or should the AI be sold on its own?</li><li>What slows buyers down on day one? Do they have to replace their current tools just to try it?</li></ol>
+    <p style="margin:0">Intercom’s two moves work together: outcome pricing makes the value legible, while compatibility with existing helpdesks reduces the cost and risk of trying Fin.</p>
+    <section id="ai-end" style="margin-top:14px;padding:22px 24px 24px;border-radius:14px;background:#121512;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px">
+      <h2 style="margin:0;font:800 22px/1.25 Manrope,sans-serif;letter-spacing:-.02em;color:#fff">Read the original post</h2>
+      <p style="margin:0">This teardown is based on Anjali Rohira’s post, “How AI Is Changing SaaS Pricing (ft. Intercom).”</p>
+      <a href="https://rohiraanjali.substack.com/p/how-ai-is-changing-saas-pricing-ft?r=7ewok&amp;utm_campaign=post-expanded-share&amp;utm_medium=web" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;padding:12px 16px;border-radius:9px;background:#7fe3ae;color:#06110c;font:700 14px Manrope,sans-serif;text-decoration:none">Read the Substack post ↗</a>
+      <p style="margin:8px 0 0">Found this useful? Pass it on! 🙌</p>
+      <div class="share-box" style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap"><div class="share-url" style="flex:1 1 220px;min-width:0;height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);font:500 13px Manrope,sans-serif;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all">https://gtmexamples.com/teardown/how-ai-is-changing-saas-pricing-from-seats-to-outcomes</div><button type="button" class="share-copy" data-url="https://gtmexamples.com/teardown/how-ai-is-changing-saas-pricing-from-seats-to-outcomes" style="flex:none;height:44px;padding:0 18px;border-radius:10px;border:0;background:#7fe3ae;color:#06110c;font:700 14px Manrope,sans-serif;cursor:pointer">Copy link</button></div>
+      <p style="margin:4px 0 0">Until next time,</p><p style="margin:0;font:700 17px Manrope,sans-serif;color:#fff">gtmexamples! Ciao 🚀</p>
+    </section>
+  </article>
+</div>
+</x-dc>
+</body>
+</html>

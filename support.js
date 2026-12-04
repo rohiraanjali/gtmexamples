@@ -1787,7 +1787,6 @@
       StreamableLogic
     };
   }
-
   // src/stream-state.ts
   function createStreamTracker(staleMs = 6e4, now = Date.now) {
     const since = /* @__PURE__ */ new Map();
@@ -1845,6 +1844,7 @@
       loadScript(reactDom.src, reactDom.integrity)
     ]).then(() => void 0);
   }
+  
   function init() {
     const runtime = createRuntime(document);
     let rootName = "Root";
