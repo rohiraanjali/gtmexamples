@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/", "destination": "/partnerwithus", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/teardown", "destination": "/index.html" },
     { "source": "/teardown/:slug", "destination": "/index.html" },
