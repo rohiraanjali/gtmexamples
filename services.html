@@ -139,6 +139,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ft-pills a{transform:rotate(calc(var(--r,0deg) * .4))}
 /* ===== enterprise design layer: straight, crisp, one accent; brand kept in handwriting, grid and product colours ===== */
 @media (min-width:1000px){.hdr{position:sticky;top:0;z-index:40;background:rgba(21,18,14,.78)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(243,241,236,.08)!important}}
+.site-nav{position:sticky;top:0;z-index:100;background:#15120e;border-bottom:1px solid rgba(243,241,236,.08)}
+.site-nav-inner{width:min(calc(100% - 48px),2680px);min-height:clamp(86px,4.65vw,138px);margin:0 auto;display:flex;align-items:center;gap:clamp(18px,2vw,60px)}
+.site-nav-logo{display:block;width:clamp(186px,12.6vw,370px);height:auto;flex:none}
+.site-nav-links{order:2;display:flex;align-items:center;gap:clamp(18px,2.2vw,64px);margin-left:auto}
+.site-nav-links a{color:#c9c4ba;text-decoration:none;font:700 clamp(15px,1vw,26px)/1.2 Manrope,system-ui,sans-serif;white-space:nowrap}
+.site-nav-links a:hover,.site-nav-links a[aria-current="page"]{color:#f3f1ec}
+.site-nav-cta{order:3;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;background:#f3f1ec;color:#191814;text-decoration:none;font:800 14px/1.2 Manrope,system-ui,sans-serif;white-space:nowrap}
+.site-nav-cta span{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:6px;background:#8fe0b0;font-size:16px}
+@media(max-width:760px){.site-nav-inner{width:calc(100% - 32px);min-height:auto;padding:16px 0;flex-wrap:wrap;gap:12px}.site-nav-logo{width:clamp(170px,42vw,230px)}.site-nav-links{order:3;width:100%;margin:0;justify-content:flex-start;gap:24px}.site-nav-cta{order:1;margin-left:auto;padding:11px 16px;gap:8px;font-size:14px}.site-nav-cta span{width:22px;height:22px}}
 .eyebrow-pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(143,224,176,.35);border-radius:999px;background:rgba(143,224,176,.06);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8fe0b0}
 .eyebrow-pill::before,.bdg::before{content:"";width:7px;height:7px;border-radius:2px;background:#8fe0b0;flex:none}
 .bdg{display:inline-flex!important;align-items:center;gap:9px;padding:0!important;border:0!important;border-radius:0!important;transform:none!important;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:12px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;line-height:1.4!important;color:#8fe0b0!important}
@@ -394,14 +403,14 @@ h2 .ul{font-family:Caveat,cursive;font-weight:700;font-size:1.3em;line-height:.9
 <div id="top" class="board" style="color: #f3f1ec; font-family: Manrope, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
 <div class="rails" aria-hidden="true"></div>
 
-<header class="hdr" style="border-bottom: 1px solid #2f2d27">
-<div style="max-width: 1320px; margin: 0 auto; padding: 18px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; justify-content: space-between">
-<a href="/" aria-label="gtmexamples" style="display: flex; align-items: center; text-decoration: none"><img src="/services/logo-white.png" alt="gtmexamples" width="186" height="30" style="display: block; height: 30px; width: auto"></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; font-weight: 600">
-<a href="/" style="color: #c9c4ba; text-decoration: none; padding: 10px 12px">Teardowns</a>
-<a href="#top" aria-current="page" style="color: #f3f1ec; text-decoration: none; padding: 10px 12px">Partner with us</a>
+<header class="site-nav">
+<div class="site-nav-inner">
+<a href="/" aria-label="gtmexamples home"><img class="site-nav-logo" src="/services/logo-white.png" alt="gtmexamples"></a>
+<nav class="site-nav-links" aria-label="Main navigation">
+<a href="/teardown">Teardowns</a>
+<a href="/partnerwithus" aria-current="page">Partner with us</a>
 </nav>
-<a class="tilt" href="#scope" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; background: #f3f1ec; color: #191814; padding: 11px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">Build your growth system <span aria-hidden="true" style="background: #8fe0b0; border-radius: 6px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center">→</span></a>
+<a class="site-nav-cta" href="#scope">Build your growth system <span aria-hidden="true">→</span></a>
 </div>
 </header>
 
@@ -669,7 +678,7 @@ h2 .ul{font-family:Caveat,cursive;font-weight:700;font-size:1.3em;line-height:.9
 .td2-grid::-webkit-scrollbar{display:none}
 .td2{display:block;background:none;border:0;border-radius:0;overflow:visible;transition:transform .25s ease;scroll-snap-align:start}
 .td2:hover{transform:translateY(-4px)}
-.td2 img{display:block;width:100%;height:auto}
+.td2 img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:15px}
 @media (max-width:1000px){.td2-grid{grid-auto-columns:calc((100% - 18px) / 2)}}
 @media (max-width:560px){.td2-grid{grid-auto-columns:84%;gap:12px}.td2-nav{margin-top:12px}}
 
@@ -832,6 +841,9 @@ a.ft-cta{transform:rotate(-1.5deg)}
 #gt4:checked ~ .gs-tabs label[for="gt4"]{background:#471e1b;border-color:#b5544f}
 #gt5:checked ~ .gs-grid::before{content:"Retention & Expansion";background:#173b29;border-color:#2b7350}
 #gt5:checked ~ .gs-tabs label[for="gt5"]{background:#173b29;border-color:#2b7350}
+#gt4:checked ~ .gs-grid .gs-preview[data-asset^="activation/"],#gt5:checked ~ .gs-grid .gs-preview[data-asset^="retention/"],#gt5:checked ~ .gs-grid .gs-preview[data-asset^="expansion/"]{background:#12110e}
+#gt4:checked ~ .gs-grid .gs-preview[data-asset^="activation/"]::after,#gt5:checked ~ .gs-grid .gs-preview[data-asset^="retention/"]::after,#gt5:checked ~ .gs-grid .gs-preview[data-asset^="expansion/"]::after{content:"Coming soon";aspect-ratio:16/7;font-size:clamp(14px,1.3vw,16px);font-weight:500;letter-spacing:0;color:rgba(243,241,236,.48);background:#15151d;cursor:default}
+#gt4:checked ~ .gs-grid .gs-preview[data-asset^="activation/"]>*,#gt5:checked ~ .gs-grid .gs-preview[data-asset^="retention/"]>*,#gt5:checked ~ .gs-grid .gs-preview[data-asset^="expansion/"]>*{display:none!important}
 .gs-previews{position:sticky;top:24px}
 .gs-preview{box-shadow:none}
 .gs-preview::after{content:"\25B6\FE0E  Click to see demo engine";aspect-ratio:4/3;font-size:15px;font-weight:800;letter-spacing:.01em;gap:8px;border:1.5px dashed rgba(143,224,176,.5);background:rgba(0,0,0,.35)}
@@ -933,7 +945,7 @@ a.ft-cta{transform:rotate(-1.5deg)}
 <label class="gs-row" for="gs-r21"><span class="gs-rt">Automate Account Growth Workflows</span></label>
 </div>
 </div>
-<div class="gs-previews"><div class="gs-tabvid" id="gs-v1"><video src="/services/tabs/demand-search.mp4" poster="/services/tabs/demand-search.jpg" preload="metadata" muted="muted" loop="loop" playsinline="playsinline" aria-label="Demand and search: product walkthrough"></video></div><div class="gs-tabvid" id="gs-v2"><video src="/services/tabs/signals-outbound.mp4" poster="/services/tabs/signals-outbound.jpg" preload="metadata" muted="muted" loop="loop" playsinline="playsinline" aria-label="Signals and outbound: product walkthrough"></video></div><div class="gs-tabvid" id="gs-v3"><video src="/services/tabs/pipeline-crm.mp4" poster="/services/tabs/pipeline-crm.jpg" preload="metadata" muted="muted" loop="loop" playsinline="playsinline" aria-label="Pipeline and CRM: product walkthrough"></video></div>
+<div class="gs-previews"><div class="gs-tabvid" id="gs-v1"><video src="/services/tabs/demand-search.mp4" poster="/services/tabs/demand-search.jpg" preload="metadata" muted="muted" loop="loop" playsinline="playsinline" aria-label="Demand and search: product walkthrough"></video></div><div class="gs-tabvid" id="gs-v2"><video src="/services/tabs/signals-outbound.mp4" poster="/services/tabs/signals-outbound.jpg" preload="metadata" muted="muted" loop="loop" playsinline="playsinline" aria-label="Signals and outbound: product walkthrough"></video></div><div class="gs-tabvid" id="gs-v3"><video src="/services/tabs/pipeline-crm.mp4" poster="/services/tabs/pipeline-crm.jpg" preload="metadata" muted="muted" loop="loop" playsinline="playsinline" aria-label="Pipeline and CRM: product walkthrough"></video></div><div class="gs-tabvid gs-coming-soon" id="gs-v4" aria-label="Onboarding and activation preview">Coming soon</div><div class="gs-tabvid gs-coming-soon" id="gs-v5" aria-label="Retention and expansion preview">Coming soon</div>
 <!-- Demo media: when a recording is ready, put it inside its placeholder in place of the .gsp block: <video controls muted playsinline preload="none" poster="poster.jpg"><source src="demo.mp4" type="video/mp4">…keep the .gsp block here as the fallback…</video>. Nothing loads until the visitor selects that use case. -->
 <div class="gs-preview" id="gs-p1" data-asset="acquisition/high-intent-prospects" role="img" aria-label="Spot &amp; Prioritize High-Intent Prospects"></div><div class="gs-preview" id="gs-p2" data-asset="acquisition/account-contact-lists" role="img" aria-label="Build Targeted Account &amp; Contact Lists"></div><div class="gs-preview" id="gs-p3" data-asset="acquisition/buying-signals" role="img" aria-label="Identify Buying Signals &amp; Active Demand"></div><div class="gs-preview" id="gs-p4" data-asset="acquisition/email-infrastructure" role="img" aria-label="Set Up Reliable Email Infrastructure"></div><div class="gs-preview" id="gs-p5" data-asset="acquisition/ai-outbound-workflows" role="img" aria-label="Launch AI-Powered Outbound Workflows"></div><div class="gs-preview" id="gs-p6" data-asset="conversion/account-context" role="img" aria-label="Give AEs Complete Account Context"></div><div class="gs-preview" id="gs-p7" data-asset="conversion/inbound-lead-qualification" role="img" aria-label="Enrich &amp; Qualify Inbound Leads Automatically"></div><div class="gs-preview" id="gs-p8" data-asset="conversion/lead-routing" role="img" aria-label="Route Leads to the Right Sales Rep"></div><div class="gs-preview" id="gs-p9" data-asset="conversion/lead-nurturing" role="img" aria-label="Automate Lead Follow-Ups &amp; Nurturing"></div><div class="gs-preview" id="gs-p10" data-asset="conversion/crm-data" role="img" aria-label="Keep CRM Data Clean &amp; Actionable"></div><div class="gs-preview" id="gs-p11" data-asset="activation/customer-onboarding" role="img" aria-label="Automate Customer Onboarding Workflows"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Onboarding progress</b><span>Sample data</span></div><div class="gsx-bars"><div class="gsx-bar"><span>Northwind Freight</span><i><b style="width:80%"></b></i><em>80%</em></div><div class="gsx-bar"><span>Lumen Health</span><i><b style="width:55%"></b></i><em>55%</em></div><div class="gsx-bar"><span>Corvid Analytics</span><i><b style="width:100%"></b></i><em>100%</em></div></div></div></div></div><div class="gs-preview" id="gs-p12" data-asset="activation/drop-off-detection" role="img" aria-label="Identify Users at Risk of Dropping Off"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Drop-off watch</b><span>Sample data</span></div><table class="gsx-t"><tr><th>Customer</th><th>Last active</th><th>Status</th></tr><tr><td>Oakline</td><td>9 days ago</td><td><span class="gsx-b warn">At risk</span></td></tr><tr><td>Brightpath</td><td>2 days ago</td><td><span class="gsx-b ok">Healthy</span></td></tr><tr><td>Pine and Co</td><td>14 days ago</td><td><span class="gsx-b warn">At risk</span></td></tr></table></div></div></div><div class="gs-preview" id="gs-p13" data-asset="activation/activation-journeys" role="img" aria-label="Trigger Contextual Activation Journeys"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Activation journeys</b><span>Sample data</span></div><table class="gsx-t"><tr><th>Journey</th><th>Trigger</th><th>Sent</th></tr><tr><td>Invite your team</td><td>One user only</td><td>42</td></tr><tr><td>Connect your CRM</td><td>Setup skipped</td><td>18</td></tr><tr><td>First report</td><td>Day 3</td><td>37</td></tr></table></div></div></div><div class="gs-preview" id="gs-p14" data-asset="activation/product-usage-signals" role="img" aria-label="Surface Product Usage &amp; Engagement Signals"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Feature adoption</b><span>Sample data</span></div><div class="gsx-bars"><div class="gsx-bar"><span>Reports</span><i><b style="width:72%"></b></i><em>72%</em></div><div class="gsx-bar"><span>Integrations</span><i><b style="width:48%"></b></i><em>48%</em></div><div class="gsx-bar"><span>Alerts</span><i><b style="width:31%"></b></i><em>31%</em></div></div></div></div></div><div class="gs-preview" id="gs-p15" data-asset="retention/adoption-gaps" role="img" aria-label="Identify Adoption Gaps &amp; Engagement Drops"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Adoption gaps</b><span>Sample data</span></div><table class="gsx-t"><tr><th>Account</th><th>Feature</th><th>Status</th></tr><tr><td>Corvid Analytics</td><td>Alerts</td><td><span class="gsx-b warn">Not used</span></td></tr><tr><td>Halden Labs</td><td>Integrations</td><td><span class="gsx-b warn">Low</span></td></tr><tr><td>Lumen Health</td><td>Reports</td><td><span class="gsx-b ok">Healthy</span></td></tr></table></div></div></div><div class="gs-preview" id="gs-p16" data-asset="retention/customer-success-workflows" role="img" aria-label="Trigger Timely Customer Success Workflows"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Customer success tasks</b><span>Sample data</span></div><table class="gsx-t"><tr><th>Account</th><th>Trigger</th><th>Task</th></tr><tr><td>Oakline</td><td>Usage drop</td><td>Call booked</td></tr><tr><td>Pine and Co</td><td>Ticket spike</td><td><span class="gsx-b warn">Escalated</span></td></tr><tr><td>Brightpath</td><td>QBR due</td><td>Deck drafted</td></tr></table></div></div></div><div class="gs-preview" id="gs-p17" data-asset="retention/renewal-signals" role="img" aria-label="Automate Renewal &amp; Retention Signals"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Renewals</b><span>Sample data</span></div><table class="gsx-t"><tr><th>Account</th><th>Renews in</th><th>Status</th></tr><tr><td>Northwind Freight</td><td>45 days</td><td><span class="gsx-b ok">Healthy</span></td></tr><tr><td>Halden Labs</td><td>30 days</td><td><span class="gsx-b warn">Watch</span></td></tr><tr><td>Aster Robotics</td><td>60 days</td><td><span class="gsx-b ok">Healthy</span></td></tr></table></div></div></div><div class="gs-preview" id="gs-p18" data-asset="retention/churn-risk" role="img" aria-label="Identify Churn Risks Before They Escalate"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Health scores</b><span>Sample data</span></div><div class="gsx-bars"><div class="gsx-bar"><span>Pine and Co</span><i><b style="width:34%"></b></i><em>34%</em></div><div class="gsx-bar"><span>Oakline</span><i><b style="width:41%"></b></i><em>41%</em></div><div class="gsx-bar"><span>Brightpath</span><i><b style="width:78%"></b></i><em>78%</em></div></div></div></div></div><div class="gs-preview" id="gs-p19" data-asset="expansion/upsell-opportunities" role="img" aria-label="Identify Expansion &amp; Upsell Opportunities"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Upsell signals</b><span>Sample data</span></div><table class="gsx-t"><tr><th>Account</th><th>Seats</th><th>Status</th></tr><tr><td>Corvid Analytics</td><td>48 of 50</td><td><span class="gsx-b ok">Upsell</span></td></tr><tr><td>Lumen Health</td><td>22 of 25</td><td><span class="gsx-b ok">Upsell</span></td></tr><tr><td>Northwind Freight</td><td>30 of 60</td><td>—</td></tr></table></div></div></div><div class="gs-preview" id="gs-p20" data-asset="expansion/cross-sell-signals" role="img" aria-label="Surface Cross-Sell Signals Across Accounts"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Cross-sell fit</b><span>Sample data</span></div><table class="gsx-t"><tr><th>Account</th><th>Plan</th><th>Fits</th></tr><tr><td>Halden Labs</td><td>Core</td><td>Analytics add-on</td></tr><tr><td>Brightpath</td><td>Core</td><td>API plan</td></tr><tr><td>Oakline</td><td>Core + API</td><td>—</td></tr></table></div></div></div><div class="gs-preview" id="gs-p21" data-asset="expansion/account-growth-workflows" role="img" aria-label="Automate Account Growth Workflows"><div class="gsx" aria-hidden="true"><div class="gsx-side"><i class="on"></i><i></i><i></i><i></i></div><div class="gsx-main"><div class="gsx-h"><b>Account growth plays</b><span>Sample data</span></div><table class="gsx-t"><tr><th>Account</th><th>Play</th><th>Status</th></tr><tr><td>Corvid Analytics</td><td>Seat expansion</td><td>AE notified</td></tr><tr><td>Lumen Health</td><td>New team</td><td>Intro sent</td></tr><tr><td>Aster Robotics</td><td>New region</td><td>Planned</td></tr></table></div></div></div><div class="gs-preview" id="gs-p22" data-asset="expansion/revenue-intelligence" role="img" aria-label="Build Revenue &amp; Pipeline Intelligence"></div><div class="gs-preview" id="gs-p23" data-asset="acquisition/paid-acquisition" role="img" aria-label="Run Paid Acquisition Tied to Pipeline"></div><div class="gs-preview" id="gs-p24" data-asset="acquisition/search-visibility" role="img" aria-label="Grow Search Visibility"></div>
 </div>
@@ -954,7 +966,7 @@ a.ft-cta{transform:rotate(-1.5deg)}
 <p style="margin: 20px 0 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: #c9c4ba">Weekly teardowns of how the best B2B and AI companies grow. It shapes how we build yours.</p>
 </div>
 </div>
-<div class="td2-wrap"><div class="td2-nav"><a href="/" class="note" style="text-decoration: none; margin-right: auto; align-self: center">read all the teardowns →</a><button type="button" aria-label="Previous teardowns" onClick="{{ td.prev }}">←</button><button type="button" aria-label="Next teardowns" onClick="{{ td.next }}">→</button></div><div class="td2-grid"><a class="td2" href="/"><img src="/services/ca571ece0252.webp" alt="Chargeflow’s Pricing Disconnect" width="375" height="284" loading="lazy"></a><a class="td2" href="/"><img src="/services/f5b549c33918.webp" alt="How AI Is Changing SaaS Pricing (ft. Intercom)" width="374" height="283" loading="lazy"></a><a class="td2" href="/"><img src="/services/02186ea38998.webp" alt="How Cursor Hit 1 to 100 million ARR in 12 months" width="373" height="282" loading="lazy"></a><a class="td2" href="/"><img src="/services/ebd8f2ee0f16.webp" alt="How Substack Built a $1B+ Network Without Owning Content" width="376" height="285" loading="lazy"></a><a class="td2" href="/"><img src="/services/083249fba7ca.webp" alt="How HubSpot Built a Compounding Growth Loop" width="375" height="285" loading="lazy"></a><a class="td2" href="/"><img src="/services/2cde9623ebfa.webp" alt="Pinterest's 3K to 10M growth hack" width="375" height="283" loading="lazy"></a><a class="td2" href="/"><img src="/services/cceea93ae5d0.webp" alt="Zoom Grew 30×. Why Stay Free?" width="375" height="284" loading="lazy"></a><a class="td2" href="/"><img src="/services/93a6c1296fb1.webp" alt="How Linear Scaled to $100M ARR Without Any Marketing" width="374" height="283" loading="lazy"></a></div></div>
+<div class="td2-wrap"><div class="td2-nav"><a href="/teardown" class="note" style="text-decoration: none; margin-right: auto; align-self: center">read all the teardowns →</a><button type="button" aria-label="Previous teardowns" onClick="{{ td.prev }}">←</button><button type="button" aria-label="Next teardowns" onClick="{{ td.next }}">→</button></div><div class="td2-grid"><a class="td2" target="_blank" rel="noopener" href="/teardown/chargeflows-pricing-disconnect"><img src="/services/ca571ece0252.webp" alt="Chargeflow’s Pricing Disconnect" width="375" height="284" loading="lazy"></a><a class="td2" target="_blank" rel="noopener" href="/teardown/how-ai-is-changing-saas-pricing-from-seats-to-outcomes"><img src="/services/f5b549c33918.webp" alt="How AI Is Changing SaaS Pricing (ft. Intercom)" width="374" height="283" loading="lazy"></a><a class="td2" target="_blank" rel="noopener" href="/teardown/how-cursor-hit-1-to-100-million-arr-in-12-months"><img src="/services/02186ea38998.webp" alt="How Cursor Hit 1 to 100 million ARR in 12 months" width="373" height="282" loading="lazy"></a><a class="td2" target="_blank" rel="noopener" href="/teardown/how-substack-built-a-1b-network-without-owning-content"><img src="/services/ebd8f2ee0f16.webp" alt="How Substack Built a $1B+ Network Without Owning Content" width="376" height="285" loading="lazy"></a><a class="td2" target="_blank" rel="noopener" href="/teardown/how-hubspot-built-a-compounding-growth-loop"><img src="/services/083249fba7ca.webp" alt="How HubSpot Built a Compounding Growth Loop" width="375" height="285" loading="lazy"></a><a class="td2" target="_blank" rel="noopener" href="/teardown/pinterests-3k-to-10m-growth-hack"><img src="/services/2cde9623ebfa.webp" alt="Pinterest's 3K to 10M growth hack" width="375" height="283" loading="lazy"></a><a class="td2" target="_blank" rel="noopener" href="/teardown/zoom-grew-30x-why-stay-free"><img src="/services/cceea93ae5d0.webp" alt="Zoom Grew 30×. Why Stay Free?" width="375" height="284" loading="lazy"></a><a class="td2" target="_blank" rel="noopener" href="/teardown/how-linear-scaled-to-100m-arr-without-any-marketing"><img src="/services/93a6c1296fb1.webp" alt="How Linear Scaled to $100M ARR Without Any Marketing" width="374" height="283" loading="lazy"></a></div></div>
 </div>
 </section>
 
@@ -1318,13 +1330,13 @@ a.ft-cta{transform:rotate(-1.5deg)}
 <div class="ft">
 <div class="ft-top">
 <div class="ft-brand"><img src="/services/logo-white.png" alt="gtmexamples"><p>Growth and GTM systems for B2B SaaS and AI companies.</p></div>
-<nav aria-label="Footer"><a href="/">Teardowns</a><a href="#top">Services</a><a href="#scope">Contact</a></nav>
+<nav aria-label="Footer"><a href="/teardown">Teardowns</a><a href="/partnerwithus">Partner with us</a><a href="#scope">Contact</a></nav>
 <div class="ft-soc"><a href="https://www.linkedin.com/company/gtmexamples" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-1.95 3.75-1.95 4 0 4.75 2.5 4.75 5.8V21h-4v-5.1c0-1.22-.02-2.8-1.75-2.8s-2.05 1.3-2.05 2.7V21h-4z"></path></svg></a><a href="https://x.com/gtmexamples" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.19L2 3h6.33l4.37 5.77zm-1.08 16.17h1.7L7.41 4.74H5.59z"></path></svg></a></div>
 </div>
 <div class="ft-base"><span>© 2026 GTM Examples. All rights reserved.</span><a href="#top" aria-label="Back to top">⤒</a></div>
 </div>
 </footer>
-<a class="fab" href="#scope" style="opacity: {{ fab.o }}; pointer-events: {{ fab.pe }}; visibility: {{ fab.vis }}; transition: opacity .4s ease, visibility .4s"><span class="fab-dot" aria-hidden="true"></span>Book a Call</a>
+<a class="fab" href="https://calendly.com/anjali-gtmexamples/30min" target="_blank" rel="noopener" style="opacity: {{ fab.o }}; pointer-events: {{ fab.pe }}; visibility: {{ fab.vis }}; transition: opacity .4s ease, visibility .4s"><span class="fab-dot" aria-hidden="true"></span>Book a Call</a>
 </div>
 <style id="balance">
 /* 1. rhythm: cream pauses on the comparison and research sections */
@@ -2022,8 +2034,11 @@ html body main .hv-s .hv-r .sm{margin:calc(var(--u)*4) 0 0!important;font-size:c
 @media (prefers-reduced-motion:reduce){#solutions .ps .pc,#solutions .ps .pc *,#solutions .ps .pc::after,#solutions .gs-row::before{animation:none!important}#solutions .ps .cur,#solutions .ps .ring{display:none}}
 /* tabs 1-3: one looping product video per tab; the use cases beside it are a plain list */
 #solutions .gs-tabvid{display:none;border-radius:16px;overflow:hidden;border:1px solid #3a382f;background:#15151d;aspect-ratio:900/620;width:100%;margin:0;box-sizing:border-box}
+#solutions .gs-tabvid.gs-coming-soon{align-items:center;justify-content:center;color:rgba(243,241,236,.48);font:500 clamp(14px,1.3vw,16px)/1.2 Manrope,system-ui,sans-serif;background:#15151d}
+#solutions #gt4:checked ~ .gs-grid .gs-preview[data-asset^="activation/"]::before,#solutions #gt5:checked ~ .gs-grid .gs-preview[data-asset^="retention/"]::before,#solutions #gt5:checked ~ .gs-grid .gs-preview[data-asset^="expansion/"]::before{display:none!important;content:none!important;height:0!important}
 #solutions .gs-tabvid video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 #gt1:checked ~ .gs-grid #gs-v1,#gt2:checked ~ .gs-grid #gs-v2,#gt3:checked ~ .gs-grid #gs-v3{display:block!important}
+#gt4:checked ~ .gs-grid #gs-v4,#gt5:checked ~ .gs-grid #gs-v5{display:flex!important}
 #solutions #gt1:checked ~ .gs-grid .gs-preview,#solutions #gt2:checked ~ .gs-grid .gs-preview,#solutions #gt3:checked ~ .gs-grid .gs-preview{display:none!important}
 #solutions .gs-grid .gs-list .gs-stage.gs-s1 label.gs-row.gs-row.gs-row,#solutions .gs-grid .gs-list .gs-stage.gs-s2 label.gs-row.gs-row.gs-row,#solutions .gs-grid .gs-list .gs-stage.gs-s3 label.gs-row.gs-row.gs-row{pointer-events:none;cursor:default;color:#e6e1d8!important;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025))!important;border-color:rgba(255,255,255,.1)!important;box-shadow:none!important;transform:none!important}
 #solutions .gs-s1 .gs-row::after,#solutions .gs-s2 .gs-row::after,#solutions .gs-s3 .gs-row::after{display:none!important}
@@ -2045,6 +2060,9 @@ main > section:first-child figure.hv-fig > .hv-pad > div{padding:16px 0 20px!imp
 /* problem section: deep green, so it reads apart from the hero */
 #story{background-color:#10251a!important;background-image:linear-gradient(rgba(143,224,176,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,224,176,.07) 1px,transparent 1px)!important;background-size:48px 48px!important}
 #story .stk{background:#173323!important;border-color:rgba(143,224,176,.2)!important}
+#story .stk3 .stk:nth-child(1){transform:rotate(-2deg)!important}
+#story .stk3 .stk:nth-child(2){transform:rotate(1.5deg)!important}
+#story .stk3 .stk:nth-child(3){transform:rotate(-1deg)!important}
 #story .stk p{color:#b9c6bc!important}
 /* ways to work together: one option at a time on tablet and phone */
 #process .mc-r{position:absolute;opacity:0;pointer-events:none}
@@ -2189,6 +2207,7 @@ main > section:first-child figure.hv-fig > .hv-pad > div{padding:16px 0 20px!imp
 @media (min-width:1360px) and (prefers-reduced-motion:reduce){.iv2 path,.iv2-b,.iv2-s{animation:none;opacity:1;stroke-dashoffset:0;transform:none;translate:none}.iv2-l path{opacity:.55}.iv2-pk{display:none}.iv2-h{animation:none;opacity:.9}}
 
 .ivid button::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);transition:background .2s}.ivid button:hover::after{background:rgba(0,0,0,.2)}.ivid button > span[aria-hidden]{z-index:2;transition:transform .2s}.ivid button:hover > span[aria-hidden]{transform:scale(1.06)}
+.ivid.is-playing .ivd,.ivid:has(video) .ivd{display:none!important;animation:none!important}
 @media (max-width:640px){.ivid button > span[aria-hidden]{width:44px!important;height:44px!important;margin:-22px 0 0 -22px!important}.ivid button > span[aria-hidden] svg{width:16px;height:16px}}
 
 /* minimal play button */
@@ -2225,13 +2244,19 @@ class Component extends DCLogic {
   }
   playIntro(e) {
     // Created on click, so the video file is only downloaded when someone presses play.
+    const button = e.currentTarget;
+    if (!button || button.dataset.playing === '1') return;
+    const player = button.closest('.ivid');
+    player?.classList.add('is-playing');
+    player?.querySelector('.ivd')?.style.setProperty('display', 'none', 'important');
     const video = document.createElement('video');
     video.src = '/services/intro.mp4';
     video.controls = true;
     video.playsInline = true;
     video.setAttribute('aria-label', 'GTM Examples intro video');
     video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000';
-    e.currentTarget.parentNode.appendChild(video);
+    button.dataset.playing = '1';
+    button.replaceWith(video);
     video.play().catch(() => {});
     video.focus();
   }
@@ -2414,6 +2439,16 @@ initTabVids = (tries = 0) => {
     this.initTabVids();
     this.initUC();
     this.initPills();
+    this.tdAuto = setInterval(() => {
+      const g = document.querySelector('#research .td2-grid');
+      if (!g || document.hidden || g.matches(':hover') || g.contains(document.activeElement)) return;
+      const r = g.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const max = g.scrollWidth - g.clientWidth;
+      if (max <= 4) return;
+      if (g.scrollLeft >= max - 4) g.scrollTo({ left: 0, behavior: 'smooth' });
+      else g.scrollBy({ left: g.clientWidth, behavior: 'smooth' });
+    }, 4500);
     if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       const hvFig = document.querySelector('.hv-fig'), hvS = document.querySelector('.hv-s');
       if (hvFig && 'IntersectionObserver' in window) {
@@ -2442,7 +2477,7 @@ initTabVids = (tries = 0) => {
     this.watchStory();
     if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ fPaused: true, ft: 9 });
   }
-  componentWillUnmount() { clearTimeout(this.tvT); if (this.tvIo) this.tvIo.disconnect(); clearTimeout(this.ucT); if (this.ucIo) this.ucIo.disconnect(); if (this.ucRoot) this.ucRoot.removeEventListener('animationend', this.ucEnd); if (this.hvIo) this.hvIo.disconnect(); if (this.hvFig) { this.hvFig.removeEventListener('mousemove', this.hvMove); this.hvFig.removeEventListener('mouseleave', this.hvLeave); } if (this.fabScroll) window.removeEventListener('scroll', this.fabScroll); clearTimeout(this.plT); if (this.plStop) this.plStop(); clearInterval(this.iv); (this.ios || []).forEach((io) => io.disconnect()); }
+  componentWillUnmount() { clearInterval(this.tdAuto); clearTimeout(this.tvT); if (this.tvIo) this.tvIo.disconnect(); clearTimeout(this.ucT); if (this.ucIo) this.ucIo.disconnect(); if (this.ucRoot) this.ucRoot.removeEventListener('animationend', this.ucEnd); if (this.hvIo) this.hvIo.disconnect(); if (this.hvFig) { this.hvFig.removeEventListener('mousemove', this.hvMove); this.hvFig.removeEventListener('mouseleave', this.hvLeave); } if (this.fabScroll) window.removeEventListener('scroll', this.fabScroll); clearTimeout(this.plT); if (this.plStop) this.plStop(); clearInterval(this.iv); (this.ios || []).forEach((io) => io.disconnect()); }
   initUC = (tries = 0) => {
     const root = document.getElementById('solutions');
     if (!root) { if (tries < 60) this.ucT = setTimeout(() => this.initUC(tries + 1), 100); return; }
