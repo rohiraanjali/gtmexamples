@@ -147,7 +147,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .site-nav-links a:hover,.site-nav-links a[aria-current="page"]{color:#f3f1ec}
 .site-nav-cta{order:3;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;background:#f3f1ec;color:#191814;text-decoration:none;font:800 14px/1.2 Manrope,system-ui,sans-serif;white-space:nowrap}
 .site-nav-cta span{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:6px;background:#8fe0b0;font-size:16px}
-@media(max-width:760px){.site-nav-inner{width:calc(100% - 32px);min-height:auto;padding:16px 0;flex-wrap:wrap;gap:12px}.site-nav-logo{width:clamp(170px,42vw,230px)}.site-nav-links{order:3;width:100%;margin:0;justify-content:flex-start;gap:24px}.site-nav-cta{order:1;margin-left:auto;padding:11px 16px;gap:8px;font-size:14px}.site-nav-cta span{width:22px;height:22px}}
+.site-mobile-menu{display:none}
+.site-mobile-menu summary{list-style:none}
+.site-mobile-menu summary::-webkit-details-marker{display:none}
+.site-mobile-panel{display:none}
+@media(max-width:760px){
+ .site-nav-inner{width:calc(100% - 32px);min-height:auto;padding:12px 0;flex-wrap:nowrap;gap:12px}
+ .site-nav-logo{width:clamp(170px,42vw,230px)}
+ .site-nav-links,.site-nav-cta{display:none!important}
+ .site-mobile-menu{display:block;order:2;margin-left:auto}
+ .site-mobile-menu summary{position:relative;z-index:120;display:flex;width:40px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:0;background:transparent;cursor:pointer}
+ .site-mobile-menu summary i{display:block;width:19px;height:2px;border-radius:2px;background:#f3f1ec;transition:transform .2s,opacity .2s}
+ .site-mobile-menu[open] summary{position:fixed;top:12px;right:16px}
+ .site-mobile-menu[open] summary i:first-child{transform:translateY(7px) rotate(45deg)}
+ .site-mobile-menu[open] summary i:nth-child(2){opacity:0}
+ .site-mobile-menu[open] summary i:last-child{transform:translateY(-7px) rotate(-45deg)}
+ .site-mobile-menu[open]::before{content:"";position:fixed;inset:0;z-index:105;background:rgba(0,0,0,.48)}
+ .site-mobile-menu[open] .site-mobile-panel{position:fixed;inset:0 0 0 auto;z-index:110;display:flex;width:min(300px,82vw);height:100dvh;box-sizing:border-box;flex-direction:column;gap:0;padding:72px 24px 24px;background:#15120e;border-left:1px solid #302d27}
+ .site-mobile-heading{display:none}
+ .site-mobile-panel>a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0;border:0;border-bottom:1px solid #302d27;border-radius:0;color:#e8e4dc;text-decoration:none;font-size:16px;font-weight:600}
+ .site-mobile-panel>a span{color:#8fe0b0;font-size:14px}
+ .site-mobile-panel>a.site-mobile-build{margin-top:20px;border:0;color:#f3f1ec}
+ .site-mobile-panel>a.site-mobile-book{border:0;color:#8fe0b0}
+}
+@media(prefers-reduced-motion:reduce){.site-mobile-menu summary i{transition:none}}
 .eyebrow-pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(143,224,176,.35);border-radius:999px;background:rgba(143,224,176,.06);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8fe0b0}
 .eyebrow-pill::before,.bdg::before{content:"";width:7px;height:7px;border-radius:2px;background:#8fe0b0;flex:none}
 .bdg{display:inline-flex!important;align-items:center;gap:9px;padding:0!important;border:0!important;border-radius:0!important;transform:none!important;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:12px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;line-height:1.4!important;color:#8fe0b0!important}
@@ -410,6 +433,16 @@ h2 .ul{font-family:Caveat,cursive;font-weight:700;font-size:1.3em;line-height:.9
 <a href="/teardown">Teardowns</a>
 <a href="/partnerwithus" aria-current="page">Partner with us</a>
 </nav>
+<details class="site-mobile-menu">
+<summary aria-label="Open navigation menu"><i></i><i></i><i></i></summary>
+<nav class="site-mobile-panel" aria-label="Mobile navigation">
+<span class="site-mobile-heading">Explore</span>
+<a href="/teardown">Teardowns <span aria-hidden="true">↗</span></a>
+<a href="/partnerwithus" aria-current="page">Partner with us <span aria-hidden="true">↗</span></a>
+<a class="site-mobile-build" href="#scope">Build your growth system <span aria-hidden="true">→</span></a>
+<a class="site-mobile-book" href="https://calendly.com/anjali-gtmexamples/30min" target="_blank" rel="noopener">Book a call <span aria-hidden="true">↗</span></a>
+</nav>
+</details>
 <a class="site-nav-cta" href="#scope">Build your growth system <span aria-hidden="true">→</span></a>
 </div>
 </header>
@@ -466,15 +499,9 @@ h2 .ul{font-family:Caveat,cursive;font-weight:700;font-size:1.3em;line-height:.9
 <div class="sf-head"><h2 class="rv" style="margin: 0 auto 0; font-weight: 800; text-wrap: balance; max-width: 1000px; font-size: 44px; line-height: 1.08; letter-spacing: -1.5px">Spending more time managing your growth than <span class="ul">actually growing?</span></h2></div>
 <p class="rv t2" style="margin: 36px auto 0; max-width: 820px; font-size: 18px; line-height: 1.55; font-style: italic; color: #f2efe8">Growth shouldn't feel like a collection of disconnected activities.</p>
 
-<div class="stk3 rv t4">
-<div class="stk" style="--r: -2deg; background: #f2df72"><svg class="doodle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 22 Q 6 12, 15 12 L 22 13 Q 28 13, 27 21 L 27 28 Q 27 34, 20 33 L 13 33 Q 7 33, 7 26 Z"></path><path d="M38 34 Q 37 26, 45 27 L 52 27 Q 58 28, 57 35 L 57 42 Q 56 49, 49 48 L 43 48 Q 37 48, 38 41 Z"></path><path d="M28 27 L 31 29"></path><path d="M34 31 L 36 33"></path><path d="M29 42 L 35 48 M35 42 L 29 48" stroke-width="2"></path></svg><h3>Disconnected.</h3><p>Tools, data and teams don’t connect. Marketing and sales work from different places.</p></div>
-<div class="stk" style="--r: 1.5deg; background: #f2a7c3"><svg class="doodle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20 Q 6 15, 12 15 L 42 16 Q 47 16, 47 21 L 46 40 Q 46 45, 41 45 L 11 44 Q 6 44, 6 39 Z"></path><path d="M7 18 L 26 32 L 46 19"></path><circle cx="52" cy="46" r="1.8" fill="currentColor"></circle><circle cx="56" cy="52" r="1.8" fill="currentColor"></circle><circle cx="59" cy="58" r="1.8" fill="currentColor"></circle></svg><h3>Unnoticed.</h3><p>Leads and buying signals slip through, and follow-ups break down.</p></div>
-<div class="stk" style="--r: -1deg; background: #f7f3e8"><svg class="doodle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 9 C 48 9, 56 21, 54 34 C 52 48, 40 56, 28 54 C 15 52, 8 41, 10 28 C 12 16, 22 9, 35 10"></path><path d="M32 19 L 32 33 L 41 38"></path><path d="M50 6 L 54 3 M56 12 L 61 11 M6 8 L 10 12"></path></svg><h3>Manual.</h3><p>Hours go to prospecting, research and CRM updates, and none of it is easy to measure or scale.</p></div>
 </div>
 
-</div>
-
-<div class="ivid" style="max-width: 960px; margin: 96px auto 0"><div class="ivd v2" aria-hidden="true"><div class="iv2 iv2-l"><svg viewBox="0 0 214 540" preserveAspectRatio="xMaxYMid meet"><path pathLength="1" d="M30 14 C 90 0, 120 60, 70 80 C 20 100, 30 30, 110 50 C 200 74, 90 150, 50 140 C 10 130, 120 120, 140 170 C 160 220, 40 240, 60 280 C 80 320, 190 300, 150 250 C 120 214, 40 300, 90 350 C 140 400, 30 430, 60 470 C 90 510, 170 470, 140 420 C 120 384, 170 350, 214 300"></path></svg><div class="iv2-b tr" style="top:22px;left:16px;--c:#e5675e;--d:0.6s;--o:100% 100%"><div class="k"><i>S</i>sales</div><p>Why is steady pipeline still so hard?</p></div><div class="iv2-b tl" style="top:196px;left:0px;--c:#7c6cf0;--d:1.8s;--o:0 100%"><div class="k"><i>M</i>marketing</div><p>Why don’t our tools and data connect?</p></div><div class="iv2-b tr" style="top:372px;left:16px;--c:#c9952e;--d:3.0s;--o:100% 100%"><div class="k"><i>F</i>founder</div><p>How do we scale without hiring more?</p></div></div><div class="iv2 iv2-r"><svg viewBox="0 0 214 540"><path pathLength="1" d="M0 100 H 25 V 436"></path></svg><span class="iv2-h" style="left:6px;top:56px">streamlined</span><span class="iv2-s" style="top:86px;--d:5.0s"><small>01</small>Right accounts</span><span class="iv2-s" style="top:186px;--d:5.8s"><small>02</small>Conversations</span><span class="iv2-s" style="top:286px;--d:6.6s"><small>03</small>Pipeline</span><span class="iv2-s rev" style="top:414px;--d:7.4s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 L 9 11 L 13 15 L 21 7"></path><path d="M15 7 H 21 V 13"></path></svg>Revenue</span><i class="iv2-pk"></i></div></div><div style="border: 1px solid #3a382f; border-radius: 16px; overflow: hidden; background: #12110e; box-shadow: 0 24px 54px rgba(0,0,0,0.45)">
+<div class="ivid" style="max-width: 960px; margin: 56px auto 0"><div class="ivd v2" aria-hidden="true"><div class="iv2 iv2-l"><svg viewBox="0 0 214 540" preserveAspectRatio="xMaxYMid meet"><path pathLength="1" d="M30 14 C 90 0, 120 60, 70 80 C 20 100, 30 30, 110 50 C 200 74, 90 150, 50 140 C 10 130, 120 120, 140 170 C 160 220, 40 240, 60 280 C 80 320, 190 300, 150 250 C 120 214, 40 300, 90 350 C 140 400, 30 430, 60 470 C 90 510, 170 470, 140 420 C 120 384, 170 350, 214 300"></path></svg><div class="iv2-b tr" style="top:22px;left:16px;--c:#e5675e;--d:0.6s;--o:100% 100%"><div class="k"><i>S</i>sales</div><p>Why is steady pipeline still so hard?</p></div><div class="iv2-b tl" style="top:196px;left:0px;--c:#7c6cf0;--d:1.8s;--o:0 100%"><div class="k"><i>M</i>marketing</div><p>Why don’t our tools and data connect?</p></div><div class="iv2-b tr" style="top:372px;left:16px;--c:#c9952e;--d:3.0s;--o:100% 100%"><div class="k"><i>F</i>founder</div><p>How do we scale without hiring more?</p></div></div><div class="iv2 iv2-r"><svg viewBox="0 0 214 540"><path pathLength="1" d="M0 100 H 25 V 436"></path></svg><span class="iv2-h" style="left:6px;top:56px">streamlined</span><span class="iv2-s" style="top:86px;--d:5.0s"><small>01</small>Right accounts</span><span class="iv2-s" style="top:186px;--d:5.8s"><small>02</small>Conversations</span><span class="iv2-s" style="top:286px;--d:6.6s"><small>03</small>Pipeline</span><span class="iv2-s rev" style="top:414px;--d:7.4s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 L 9 11 L 13 15 L 21 7"></path><path d="M15 7 H 21 V 13"></path></svg>Revenue</span><i class="iv2-pk"></i></div></div><div style="border: 1px solid #3a382f; border-radius: 16px; overflow: hidden; background: #12110e; box-shadow: 0 24px 54px rgba(0,0,0,0.45)">
 <div style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: #1e1d18; border-bottom: 1px solid #3a382f"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #e5675e"></span><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #f2c66d"></span><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #5fb88a"></span><span class="mono" style="margin-left: 8px; font-size: 11.5px; color: #a39e94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">GTM Examples intro</span></div>
 <div style="position: relative; width: 100%; aspect-ratio: 16 / 9">
 <button type="button" onClick="{{ form.play }}" aria-label="Play the GTM Examples intro video" style="position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#1a1814;cursor:pointer"><img src="/services/intro-thumb.jpg" alt="" style="display:block;width:100%;height:100%;object-fit:cover"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#8fe0b0;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,0.5)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#10261a"><path d="M8 5.5v13l11-6.5z"></path></svg></span></button>
@@ -873,7 +900,26 @@ a.ft-cta{transform:rotate(-1.5deg)}
 .gs-previews{position:static}
 .gs-preview::after{aspect-ratio:16/7;font-size:14px}
 @media (max-width:999px){#gt1:checked ~ .gs-grid .gs-s1,#gt2:checked ~ .gs-grid .gs-s2,#gt3:checked ~ .gs-grid .gs-s3,#gt4:checked ~ .gs-grid .gs-s4,#gt5:checked ~ .gs-grid .gs-s5{grid-template-columns:1fr}.gs-preview::after{aspect-ratio:16/9}}
-</style>
+/* side by side: all points on the left, demo video on the right */
+@media (min-width:1000px){
+#solutions .gs-set{grid-template-columns:320px minmax(0,1fr);gap:36px}
+@media (min-width:1200px){#solutions .gs-set{grid-template-columns:350px minmax(0,1fr)}}
+#solutions .gs-tabs .gs-tab{padding:16px 24px!important;font-size:16px}
+#solutions .gs-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+#gt1:checked ~ .gs-grid .gs-s1,#gt2:checked ~ .gs-grid .gs-s2,#gt3:checked ~ .gs-grid .gs-s3,#gt4:checked ~ .gs-grid .gs-s4,#gt5:checked ~ .gs-grid .gs-s5{grid-template-columns:1fr}
+#solutions .gs-previews{grid-column:2;grid-row:1;align-self:center}
+#solutions .gs-list{grid-column:1;grid-row:1}
+#solutions .gs-preview::after{aspect-ratio:16/10}
+#solutions .gs-set .gs-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:32px;padding:46px 36px 44px;min-height:0}
+#solutions .gs-set .gs-row{padding:14px 16px}
+#solutions .gs-set .gs-outcome{margin:0 0 4px;font-size:24px;text-align:left}
+/* heading runs across the whole card; points and video sit under it */
+#solutions .gs-set .gs-grid{grid-template-rows:repeat(8,auto) 1fr;row-gap:0;align-items:start}
+#solutions .gs-list,#solutions #gt1:checked ~ .gs-grid .gs-s1,#solutions #gt2:checked ~ .gs-grid .gs-s2,#solutions #gt3:checked ~ .gs-grid .gs-s3,#solutions #gt4:checked ~ .gs-grid .gs-s4,#solutions #gt5:checked ~ .gs-grid .gs-s5{display:contents}
+#solutions .gs-set .gs-outcome{grid-column:1 / -1;grid-row:1;margin:0 0 20px}
+#solutions .gs-set .gs-row{grid-column:1;margin-bottom:10px}
+#solutions .gs-set .gs-previews{grid-column:2;grid-row:2 / -1;align-self:start}
+}</style>
 <div class="gs-wrap">
 <h2 style="margin: 0 auto 0; text-align: center; text-wrap: balance; max-width: 980px; font-weight: 800; font-size: 44px; line-height: 1.08; letter-spacing: -1.5px">Everything your growth engine needs to <span class="ul">move forward.</span></h2>
 <p style="margin: 22px auto 0; text-align: center; max-width: 760px; font-size: 18px; line-height: 1.6; color: #c9c4ba">Two engineering disciplines, with product growth as an add-on. Pick an area to see what we build.</p>
@@ -974,133 +1020,65 @@ a.ft-cta{transform:rotate(-1.5deg)}
 <section id="process" style="overflow: hidden">
 <div style="max-width: 1320px; margin: 0 auto; padding: 110px 28px">
 <h2 style="margin: 0 0 0; max-width: 900px; font-weight: 800; font-size: 44px; line-height: 1.08; letter-spacing: -1.5px">How we can <span class="ul">work together.</span></h2>
-<p style="margin: 22px 0 0; max-width: 760px; font-size: 18px; line-height: 1.6; color: #c9c4ba">Two ways to work with us: we build your growth &amp; GTM systems for your team to own, or we stay on to run and improve them with you.</p>
+<p style="margin: 22px 0 0; max-width: 760px; font-size: 18px; line-height: 1.6; color: #c9c4ba">Two ways to work with us.</p>
 
-<div class="tw">
+<div class="wk" style="max-width:1120px;margin:0 auto">
 <style>
-.tw{margin-top:40px}
-/* A matrix */
-.m{width:100%;margin-top:32px;border-collapse:collapse}
-.m th,.m td{padding:16px 18px;border-bottom:1px solid #2f2d27;text-align:center;vertical-align:middle}
-.m tr:first-child th{vertical-align:bottom;text-align:left;padding-bottom:20px}
-.m th[scope=row]{text-align:left;font-weight:700;font-size:15px;color:#c9c4ba;width:28%}
-.m-name{display:block;font-weight:800;font-size:20px;color:#f3f1ec}
-.m-desc{display:block;margin-top:6px;font-weight:500;font-size:13.5px;line-height:1.45;color:#a39e94}
-.m-y{color:#8fe0b0;font-weight:800;font-size:18px}
-.m-n{color:#4a473f}
-
-.m-tl td{font-weight:800;color:#f3f1ec;font-size:15px}
-
-.m-best td{font-size:14px;font-weight:600;line-height:1.45;color:#e6e1d8;text-align:left}
-.m-g th{padding:22px 18px 8px!important;text-align:left!important;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:600;letter-spacing:.12em;color:#8fe0b0;border-bottom:1px solid #3a382f!important}
-.m-cards{display:none}
-.m-card{padding:22px 20px;border:1px solid #2f2d27;border-radius:16px;background:#1b1a16}
-.m-card h3{margin:0;font-weight:800;font-size:21px}
-.m-card p{margin:6px 0 0;font-size:14.5px;color:#a39e94}
-.m-card .mono{display:block;font-size:10px;letter-spacing:.1em;color:#6f6a60;margin-bottom:3px}
-.m-cb{margin-top:14px;font-size:14.5px;font-weight:600}
-.m-card ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:#e6e1d8}
-.m-cg{display:inline-block;min-width:78px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;color:#8fe0b0;text-transform:uppercase}
-.m-ct{margin-top:14px;font-weight:800;font-size:15px}
-.m-opt{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:#a39e94}
-.m2 th[scope=row]{width:32%}
-.m2 th,.m2 td{padding-left:22px;padding-right:22px}
-.m-rp{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid #3a382f;background:#1f1e1a;font-size:14.5px;font-weight:700;color:#e6e1d8;line-height:1.2;white-space:nowrap}
-.m-card li{display:grid;gap:8px}
-.m-rps{display:flex;flex-wrap:wrap;gap:6px}
-.m-rps .m-rp{padding:7px 12px;font-size:13px;white-space:normal}
-
-
-/* whiteboard canvas, matching the main site: dark dotted grid, handwritten notes */
-.wb{position:relative;margin-top:44px!important;padding:8px 36px!important;border:1px dashed #3a382f!important;border-radius:20px!important;background:radial-gradient(circle,rgba(243,241,236,.10) 1px,transparent 1.3px) 0 0/22px 22px!important}
-.wbv-lane{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px 56px;align-items:center;padding:36px 0}
-.wbv-lane+.wbv-lane{border-top:1px dashed #3a382f}
-.wbv-name{margin:0;font-size:24px;font-weight:800;letter-spacing:-.4px;color:#f3f1ec}
-.wbv-desc{margin:8px 0 0;font-size:15px;line-height:1.5;color:#a39e94}
-.wbv-best{margin:14px 0 0;font-size:14px;line-height:1.45;color:#c9c4ba}
-.wbv-best span{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6f6a60;margin-bottom:3px}
-.wbv-flow{display:flex;align-items:center;gap:6px}
-.wbv-box{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;min-height:68px;padding:12px 16px;text-align:center;font-size:15px;font-weight:700;line-height:1.3;color:#e6e1d8;background:#1f1e1a;border:1px solid #3a382f;border-radius:14px}
-.wbv-box b{margin-left:6px;color:#8fe0b0}
-.wbv-end{border-color:rgba(143,224,176,.55);background:rgba(143,224,176,.07);color:#f3f1ec}
-.wbv-ar{flex:none;width:34px;height:16px}
-.wbv-note{margin-top:14px;font-size:23px;font-weight:600;line-height:1.15;color:#8fe0b0}
-@media (max-width:1100px){.wbv-lane{grid-template-columns:1fr}}
-@media (max-width:899px){.wbv{display:none}.wb{padding:0!important;border:0!important;background:none!important}}
-
-/* digital whiteboard (FigJam-style) */
-.paper.fj{margin-top:48px;padding:64px 34px 34px;background:#fff radial-gradient(circle,#d4d4d4 1.1px,transparent 1.4px) 0 0/24px 24px;border:1px solid #e2e2e2;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:none;color:#1e1e1e;overflow:hidden}
-.paper.fj::before,.paper.fj::after{display:none}
-.fj-top{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;align-items:center;z-index:3}
-.fj-file{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:#fff;border:1px solid #e6e6e6;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.06);font-size:13px;font-weight:700;color:#1e1e1e}
-.fj-file i{width:14px;height:14px;border-radius:4px;background:conic-gradient(#f2df72 0 25%,#8fe0b0 0 50%,#7c6cf0 0 75%,#e5675e 0)}
-.fj-right{display:flex;align-items:center;gap:6px}
-.fj-av{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.fj-zoom{margin-left:6px;padding:6px 10px;background:#fff;border:1px solid #e6e6e6;border-radius:8px;font-size:12px;font-weight:700;color:#555}
-.fj-cur{position:absolute;z-index:4;display:flex;align-items:flex-start;pointer-events:none;animation:fjc 6s ease-in-out infinite alternate}
-.fj-cur svg{width:16px;height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-.fj-cur b{margin:14px 0 0 -2px;padding:3px 8px;border-radius:999px 999px 999px 4px;color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap}
-.fj-cur+.fj-cur{animation-delay:-3s}
-@keyframes fjc{to{transform:translate(18px,10px)}}
-.fj .m{position:relative;z-index:1;background:#fff;border:1.5px solid #d9d9d9;border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.fj .m th,.fj .m td{border-bottom:1px solid #ececec!important}
-.fj .m th+th,.fj .m td{border-left:1px solid #ececec}
-.fj .m tr:last-child th,.fj .m tr:last-child td{border-bottom:0!important}
-.fj .m tr:first-child th{padding-top:20px}
-.fj .m tr:first-child th:nth-child(2){background:#fff6c7}
-.fj .m tr:first-child th:nth-child(3){background:#dcf5e6}
-.fj .m-y{color:#1f8a4c}
-.fj .m-n{color:#bdbdbd}
-.fj .m-rp{background:#f5f5f5;border:1px solid #e0e0e0;color:#1e1e1e}
-.fj .m-best td{color:#1e1e1e}
-.fj .m-desc,.fj .m-opt{color:#5c5c5c}
-.fj .m-card{background:#fff;border:1.5px solid #d9d9d9}
-.fj-tools{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:#fff;border:1px solid #e2e2e2;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:3}
-.fj-t{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#333}
-.fj-t svg{width:17px;height:17px}
-.fj-t.on{background:#7c6cf0;color:#fff}
-/* whiteboard, enterprise pass: warm paper like the rest of the page, quieter chrome, cleaner table */
-.tw .paper.fj{background:#f7f3e8 radial-gradient(circle,#d9d2bf 1.1px,transparent 1.4px) 0 0/22px 22px!important;border:1px solid #e4dcc7!important;border-radius:20px!important;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 28px 64px rgba(0,0,0,.45)!important;color:#2a2616!important;padding-top:76px!important}
-.tw .fj-top{left:0;right:0;top:0;height:52px;padding:0 18px;background:rgba(255,253,247,.85);border-bottom:1px solid #e8e1cd;border-radius:20px 20px 0 0;box-sizing:border-box}
-.tw .fj-file{background:none;border:0;box-shadow:none;padding:0;font-size:13.5px;color:#2a2616;letter-spacing:-.1px}
-.tw .fj-file i{border-radius:5px}
-.tw .fj-av{border-color:#fffdf7}
-.tw .fj-zoom{background:#fffdf7;border-color:#e4dcc7;color:#6b6556}
-.tw .fj .m{background:#fffdf7;border:1px solid #e4dcc7;border-radius:14px;box-shadow:0 1px 0 #efe8d6,0 10px 26px rgba(42,38,22,.07)}
-.tw .fj .m th,.tw .fj .m td{border-bottom:1px solid #efe8d6!important;padding-top:15px;padding-bottom:15px}
-.tw .fj .m th+th,.tw .fj .m td{border-left:1px solid #efe8d6}
-.tw .fj .m tr:first-child th{padding-top:24px;padding-bottom:22px}
-.tw .fj .m tr:first-child th:nth-child(2){background:#fbf1c8}
-.tw .fj .m tr:first-child th:nth-child(3){background:#e2f3e8}
-.tw .fj .m-name{color:#1c1a16;font-size:19px;letter-spacing:-.3px}
-.tw .fj .m-desc{color:#6b6556}
-.tw .fj .m th[scope=row]{color:#4a463b}
-.tw .fj .m-rp{background:#f3eddc;border:1px solid #e4dcc7;color:#2a2616;font-weight:650}
-.tw .fj .m-y{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dcefe2;color:#1f7a4d;font-size:13px}
-.tw .fj .m-n{color:#c9c0aa}
-.tw .fj .m-best td,.tw .fj .m-tl td{color:#2a2616}
-.tw .fj .m-opt{color:#7a7363}
-.tw .fj .m-card{background:#fffdf7;border:1px solid #e4dcc7}
-
-@media (max-width:899px){.paper.fj{padding:58px 12px 16px}.fj-cur{display:none}.fj-zoom{display:none}}
-@media (prefers-reduced-motion:reduce){.fj-cur{animation:none}}
-@media (max-width:899px){.m{display:none!important}.m-cards{display:grid;gap:14px;margin-top:28px}}
-
+.pc{max-width:980px;margin:48px auto 0;text-align:left}
+.pc-h{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end}
+.pc-intro{padding:0 0 18px}
+.pc-intro .mono{display:block;font:600 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6f6a60}
+.pc-intro p{margin:10px 0 0;font-size:15px;line-height:1.5;color:#a39e94;max-width:260px}
+.pc-o{border:1px solid #2f2d27;border-radius:20px;background:#15140f;padding:0 6px 6px}
+.pc-o>span{display:block;padding:11px 0 10px;text-align:center;font-size:13px;font-weight:700;color:#a39e94}
+.pc-c{padding:22px 22px 20px;border-radius:15px;background:#1d1c18;border:1px solid #34322b}
+.pc-o.g .pc-c{box-shadow:0 18px 40px rgba(0,0,0,.45);border-color:#3f3d35}
+.pc-c h3{margin:0;font:800 19px/1.25 Manrope,system-ui,sans-serif;letter-spacing:-.3px;color:#f3f1ec}
+.pc-c p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#a39e94;min-height:42px}
+.pc-b{display:block;margin-top:22px;padding:12px 14px;border-radius:10px;text-align:center;font-size:14.5px;font-weight:800;text-decoration:none;border:1px solid #4a473f;color:#f3f1ec}
+.pc-o.g .pc-b{background:#f3f1ec;border-color:#f3f1ec;color:#191814}
+.pc-b:hover{border-color:#8fe0b0}
+.pc-t{margin-top:30px}
+.pc-t .mono{display:block;padding:0 0 14px;font:600 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6f6a60;border-bottom:1px solid #2f2d27}
+.pc-r{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:17px 0;border-bottom:1px solid #2a2823}
+.pc-r>div:first-child{font-size:15.5px;font-weight:700;color:#e6e1d8}
+.pc-r>div:not(:first-child){padding-left:22px}
+.pc-ck{width:20px;height:20px;color:#8fe0b0;display:block}
+.pc-no{color:#5c584f;font-weight:700}
+.pc-tx{font-size:14.5px;color:#c9c4ba}
+.pc-r .pc-lb{display:none}
+.pc-lg{font-style:normal}
+.pc-h{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;max-width:820px;margin:0 auto}
+.pc-l{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #2f2d27;display:grid;gap:10px}
+.pc-l li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;line-height:1.4;color:#b9b4aa}
+.pc-l li::before{content:"\2713";flex:none;display:flex;align-items:center;justify-content:center;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid #8fe0b0;color:#8fe0b0;font-size:10px;font-weight:800;box-sizing:border-box}
+.pc-c p{min-height:0!important}
+@media (max-width:899px){.pc-h{grid-template-columns:1fr!important;max-width:460px}.pc-c p{display:block!important}.pc-lg{display:inline!important}.pc-c{padding:20px 18px!important}.pc-c h3{font-size:19px!important}}
+.wsy{margin:64px auto 0;max-width:900px;text-align:center}
+.wsy h3{margin:0;font:800 22px/1.25 Manrope,system-ui,sans-serif;letter-spacing:-.4px;color:#f3f1ec}
+.wsy p{margin:8px auto 0;max-width:560px;font-size:16px;line-height:1.5;color:#a39e94}
+.wsy ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.wsy li{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1.5px dashed #4a473f;font-size:14px;font-weight:700;color:#c9c4ba}
+.wsy li::before{content:"+";font-weight:800;color:#8fe0b0}
+.wsy li.on{border:1.5px solid rgba(143,224,176,.6);background:rgba(143,224,176,.1);color:#f3f1ec}
+.wsy li.on::before{content:"\2713"}
+.wsy li.on span{font-family:Caveat,cursive;font-size:19px;font-weight:700;line-height:1;color:#8fe0b0}
+@media (max-width:899px){.pc-lg{display:none}.pc-h{grid-template-columns:1fr 1fr;gap:12px}.pc-intro{display:none}.pc-c{padding:16px 14px}.pc-c h3{font-size:16.5px}.pc-c p{display:none}.pc-b{font-size:13.5px;padding:10px}
+.pc-r{grid-template-columns:1fr 1fr;gap:6px 12px;padding:14px 0}.pc-r>div:first-child{grid-column:1/-1;font-size:14.5px}.pc-r>div:not(:first-child){padding-left:14px}.wsy{margin-top:48px}.wsy li{font-size:13px;padding:8px 12px}}
 </style>
-<div class="paper fj"><div class="fj-top" aria-hidden="true"><span class="fj-file"><i></i>Ways to work together</span><span class="fj-right"><span class="fj-av" style="background:#7c6cf0">YT</span><span class="fj-av" style="background:#2f8a5a">GE</span><span class="fj-zoom">100%</span></span></div><span class="fj-cur" style="left:59%;top:70px" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z" fill="#7c6cf0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path></svg><b style="background:#7c6cf0">Your team</b></span><span class="fj-cur" style="right:3%;top:262px" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z" fill="#2f8a5a" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path></svg><b style="background:#2f8a5a">GTM Examples</b></span><table class="m m2"><tr><th scope="col"></th><th scope="col"><span class="m-name">We build it, you own it</span><span class="m-desc">We design and engineer the systems, configure the tools and integrations, document the workflows and help your team take ownership.</span></th><th scope="col"><span class="m-name">Continuous expert service</span><span class="m-desc">We design, build, deploy, run and continuously improve your growth &amp; GTM systems as an extension of your team.</span></th></tr><tr class="m-best"><th scope="row">Best for</th><td>Companies with an existing or planned in-house growth, marketing or GTM team</td><td>Companies that want ongoing execution, optimisation and operational support</td></tr><tr><th scope="row"><span class="m-rp">Design your growth &amp; GTM stack</span></th><td><span class="m-y" aria-label="Yes">✓</span></td><td><span class="m-y" aria-label="Yes">✓</span></td></tr><tr><th scope="row"><span class="m-rp">Set up tools and integrations</span></th><td><span class="m-y" aria-label="Yes">✓</span></td><td><span class="m-y" aria-label="Yes">✓</span></td></tr><tr><th scope="row"><span class="m-rp">Run daily growth &amp; GTM operations</span></th><td><span class="m-n" aria-label="No">—</span></td><td><span class="m-y" aria-label="Yes">✓</span></td></tr><tr><th scope="row"><span class="m-rp">Maintain and optimise</span></th><td><span class="m-n" aria-label="No">—</span></td><td><span class="m-y" aria-label="Yes">✓</span></td></tr><tr><th scope="row"><span class="m-rp">Train your internal team</span></th><td><span class="m-y" aria-label="Yes">✓</span></td><td><span class="m-y" aria-label="Yes">✓</span><span class="m-opt">when you’re ready</span></td></tr><tr><th scope="row"><span class="m-rp">Transfer full ownership</span></th><td><span class="m-y" aria-label="Yes">✓</span></td><td><span class="m-y" aria-label="Yes">✓</span><span class="m-opt">when you’re ready</span></td></tr><tr class="m-tl"><th scope="row">Timeline</th><td>Around 4 months, depending on scope</td><td>Ongoing, hand over any time</td></tr></table>
-<div class="m-cards"><input class="mc-r mc-r1" type="radio" name="mc" id="mc-1" aria-label="We build it, you own it"><input class="mc-r mc-r2" type="radio" name="mc" id="mc-2" aria-label="Continuous expert service"><div class="mc-tabs"><label for="mc-1">We build, you own</label><label for="mc-2">Expert service</label></div><article class="m-card"><h3>We build it, you own it</h3><p>We design and engineer the systems, configure the tools and integrations, document the workflows and help your team take ownership.</p><div class="m-cb"><span class="mono">BEST FOR</span>Companies with an existing or planned in-house growth, marketing or GTM team</div><ul><li><span class="m-rps"><span class="m-rp">Design your growth &amp; GTM stack</span><span class="m-rp">Set up tools and integrations</span></span></li><li><span class="m-rps"><span class="m-rp">Train your internal team</span><span class="m-rp">Transfer full ownership</span></span></li></ul><div class="m-ct"><span class="mono">TIMELINE</span>Around 4 months, depending on scope</div></article><article class="m-card"><h3>Continuous expert service</h3><p>We design, build, deploy, run and continuously improve your growth &amp; GTM systems as an extension of your team.</p><div class="m-cb"><span class="mono">BEST FOR</span>Companies that want ongoing execution, optimisation and operational support</div><ul><li><span class="m-rps"><span class="m-rp">Design your growth &amp; GTM stack</span><span class="m-rp">Set up tools and integrations</span></span></li><li><span class="m-rps"><span class="m-rp">Run daily growth &amp; GTM operations</span><span class="m-rp">Maintain and optimise</span></span></li><li><span class="m-rps"><span class="m-rp">Train your team and transfer ownership when you’re ready</span></span></li></ul><div class="m-ct"><span class="mono">TIMELINE</span>Ongoing, hand over any time</div></article></div></div>
+<div class="pc">
+<div class="pc-h"><div class="pc-o"><span>Minimum 60-day partnership</span><div class="pc-c"><h3>We build, you own it</h3><p>We build your systems, then train your team to run them.</p><ul class="pc-l"><li>Full ownership after handover</li><li>Your team runs daily operations</li><li>Your team maintains and improves it</li></ul><a class="pc-b" href="#scope">Build it<span class="pc-lg"> with us</span></a></div></div><div class="pc-o g"><span>Ongoing<em class="pc-lg">, hand over any time</em></span><div class="pc-c"><h3>We run it with you</h3><p>We build, run and keep improving your systems with you.</p><ul class="pc-l"><li>We run daily operations</li><li>We maintain and keep improving it</li><li>Full ownership when you’re ready</li></ul><a class="pc-b" href="#scope">Run it<span class="pc-lg"> with us</span></a></div></div></div>
 </div>
-
 <div style="margin-top: 90px; display: flex; flex-wrap: wrap; gap: 50px 60px; align-items: center">
 <div style="flex: 1 1 400px; min-width: 0">
-<h3 style="margin: 0; font-weight: 800; font-size: 26px; line-height: 1.2; letter-spacing: -0.6px">Start with one system. Add more as you grow.</h3>
-<p style="margin: 12px 0 0; max-width: 620px; font-size: 17px; line-height: 1.6; color: #a39e94">We start with your most pressing bottleneck, built around your existing stack and requirements. Add systems only when they are worth it.</p>
+<h3 style="margin: 0; font-weight: 800; font-size: 26px; line-height: 1.2; letter-spacing: -0.6px; text-align: center">Start with one system. Add more as you grow.</h3>
+<p style="margin: 12px auto 0; text-align: center; max-width: 620px; font-size: 17px; line-height: 1.6; color: #a39e94">We start with your most pressing bottleneck, built around your existing stack and requirements. Add systems only when they are worth it.</p>
 <div class="ss" aria-label="Example systems you can add over time">
 <style>
 .ss{display:flex;align-items:center;width:100%;margin-top:30px;padding:16px 0 10px}
 .ss-card{flex:1 1 0;min-width:0;height:160px;border-radius:16px;padding:14px;box-sizing:border-box;margin-left:-26px;position:relative}
 .ss-card:first-child{margin-left:0}
-.ss-first{background:linear-gradient(150deg,#a4532a,#5a2a15);box-shadow:0 16px 30px rgba(0,0,0,.5);z-index:6}
+.ss-first{background:linear-gradient(150deg,#2f8a5a,#14402b);box-shadow:0 16px 30px rgba(0,0,0,.5);z-index:6}
 .ss-next{border:2px dashed #4a473f;background:#191814;display:flex;flex-direction:column;justify-content:flex-end}
 .ss-name{font-weight:700;color:#c9c4ba;line-height:1.3}
 .ss-plus{font-size:20px;color:#8fe0b0;margin-top:2px}
@@ -1109,7 +1087,7 @@ a.ft-cta{transform:rotate(-1.5deg)}
 <div class="ss-card ss-first" style="transform: rotate(-3deg)"><div class="mono" style="font-size: 10px; color: rgba(255,255,255,0.75)">FIRST SYSTEM</div><div style="font-weight: 800; font-size: 18px; margin-top: 4px">Signal-led outbound</div><div class="hand" style="font-size: 20px; margin-top: 18px">live in your stack ✓</div></div>
 <div class="ss-card ss-next" style="transform: rotate(2deg); opacity: 1.00"><div class="ss-name">Inbound automation</div><div class="hand ss-plus">+ add</div></div><div class="ss-card ss-next" style="transform: rotate(-1.5deg); opacity: 0.90"><div class="ss-name">CRM and RevOps</div><div class="hand ss-plus">+ add</div></div><div class="ss-card ss-next" style="transform: rotate(2.5deg); opacity: 0.80"><div class="ss-name">Paid acquisition</div><div class="hand ss-plus">+ add</div></div><div class="ss-card ss-next" style="transform: rotate(-2deg); opacity: 0.70"><div class="ss-name">Search visibility</div><div class="hand ss-plus">+ add</div></div><div class="ss-card ss-next" style="transform: rotate(1deg); opacity: 0.65"><div class="ss-name">Growth analytics</div><div class="hand ss-plus">+ add</div></div><div class="ss-card ss-next" style="transform: rotate(3deg); opacity: 0.60"><div class="ss-name">Onboarding and activation</div><div class="hand ss-plus">+ add</div></div>
 </div>
-<p style="margin: 14px 0 0; font-size: 18px; color: #a39e94">Each new system plugs into the same data, so the setup gets more connected over time and nothing is rebuilt. You only add what you need.</p>
+</div>
 </div>
 </div>
 </div>
@@ -1400,6 +1378,16 @@ main > section:first-child figure > div > div{padding:24px 0 96px!important}
  #stack.ts h2{font-size:36px;letter-spacing:-1.1px}
 }
 
+@media (max-width:760px){
+ html,body,#top{max-width:100%;overflow-x:clip!important}
+ .site-nav-inner .site-nav-cta{display:none!important}
+ .syvis{height:0!important;margin:0!important}
+ .systems-note{display:none!important}
+ #scope > div{padding:72px 20px 80px!important}
+ .m-cb,.m-ct{padding:12px 14px;border:1px solid #b6d8c1;border-radius:10px;background:#e2f3e8;color:#1d5438;line-height:1.45}
+ .m-card .m-cb .mono,.m-card .m-ct .mono{font-family:Manrope,system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:0;color:#1d5438;margin-bottom:5px}
+}
+
 /* FAQ: sticky note sits to the left of the list, no gap under the heading */
 #faq > div{position:relative}
 @media (min-width:1180px){
@@ -1423,8 +1411,11 @@ main > section:first-child figure > div > div{padding:24px 0 96px!important}
 /* comparison: light whiteboard card */
 #difference .rv.t1{background:#fff radial-gradient(rgba(28,26,22,.13) 1px,transparent 1.3px) 0 0/18px 18px!important;border:1.5px solid #d9d6cc!important;box-shadow:0 14px 34px rgba(28,26,22,.09)!important}
 #difference .rv.t1 li{border-top-color:#e6e4dc!important}
+@media (min-width:761px){#difference .rv.t1 li,#difference .rv.t4 li{font-size:15px!important}}
 /* footer */
-.ft{max-width:1320px;width:100%;margin:0 auto;padding:56px 28px 28px;background:transparent;border:0;border-radius:0!important}footer{display:block;width:100%;margin-top:0;background:#1c1a16;border-radius:0!important}
+.ft{max-width:1320px;margin:0 auto;padding:56px 28px 28px}
+.ft{width:100%;margin-top:0;background:transparent;border:0;border-radius:0!important}
+footer{display:block;width:100%;margin-top:0;background:#1c1a16;border-radius:0!important}
 .ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:32px}
 .ft-brand img{display:block;width:172px;height:auto}
 .ft-brand p{margin:14px 0 0;max-width:320px;font-size:14px;line-height:1.55;color:#a39e94}
@@ -2043,8 +2034,9 @@ html body main .hv-s .hv-r .sm{margin:calc(var(--u)*4) 0 0!important;font-size:c
 #solutions .gs-grid .gs-list .gs-stage.gs-s1 label.gs-row.gs-row.gs-row,#solutions .gs-grid .gs-list .gs-stage.gs-s2 label.gs-row.gs-row.gs-row,#solutions .gs-grid .gs-list .gs-stage.gs-s3 label.gs-row.gs-row.gs-row{pointer-events:none;cursor:default;color:#e6e1d8!important;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025))!important;border-color:rgba(255,255,255,.1)!important;box-shadow:none!important;transform:none!important}
 #solutions .gs-s1 .gs-row::after,#solutions .gs-s2 .gs-row::after,#solutions .gs-s3 .gs-row::after{display:none!important}
 /* the whole use-case block is narrower and centred, so the video is not oversized */
-#solutions .gs-set{max-width:940px;margin-left:auto;margin-right:auto}
-@media (min-width:1000px){#solutions .gs-set{grid-template-columns:230px minmax(0,1fr);gap:28px}#solutions .gs-grid{padding:30px 28px 28px}}
+#solutions .gs-set{max-width:1180px;margin-left:auto;margin-right:auto}
+@media (min-width:1000px){#solutions .gs-set{grid-template-columns:320px minmax(0,1fr);gap:36px}#solutions .gs-grid{padding:30px 28px 28px}}
+@media (min-width:1200px){#solutions .gs-set{grid-template-columns:350px minmax(0,1fr)}}
 @media (max-width:999px){#solutions .gs-set{max-width:680px}}
 /* no divider line on the use-case items */
 #solutions .gs-grid .gs-row::before{display:none!important}
@@ -2639,15 +2631,10 @@ initTabVids = (tries = 0) => {
     // FAQ
     const QA = [
       ['Who do you work with?', 'B2B SaaS and AI companies. Usually founders and the people who lead growth, marketing, sales or RevOps, who want growth to run on connected systems instead of manual work.'],
-      ['What is Growth & GTM Engineering?', 'Two connected disciplines. Growth Engineering builds the systems behind acquisition, inbound, search visibility and growth analytics. GTM Engineering builds the workflows that turn accounts and signals into pipeline: research, outreach, qualification, routing and CRM. We start from your bottleneck, then build.'],
       ['What kinds of systems can you build?', 'Growth systems such as paid acquisition, inbound capture and nurturing, search visibility and growth analytics, and GTM systems such as account intelligence, buying signals, outbound, qualification, routing and CRM automation. Most teams start with one and connect more over time.'],
-      ['Do you help with product growth?', 'Yes, as an additional capability alongside our two core disciplines: onboarding, activation, adoption, trial-to-paid conversion, retention and expansion, through strategy and experiments.'],
-      ['Do we need to use specific tools?', 'No. We use the tools you already have wherever they fit, and only recommend new ones when they solve a real gap in your process or budget.'],
       ['Can you work with our existing CRM and marketing stack?', 'Usually, yes. We review your CRM and tools during scoping and confirm what we can connect before any build starts.'],
-      ['Who owns the infrastructure, data and systems?', 'You do. We build around your existing tools and infrastructure, and you retain ownership of the systems, workflows and data we create. We document what we build so your team can run it.'],
       ['How long does an implementation take?', 'It depends on the system, your data and the tools involved. We agree a timeline for your first system during scoping, before any build starts.'],
-      ['Can we start with one workflow?', 'Yes, and we recommend it. We start with the system that addresses your most pressing growth or GTM bottleneck, then expand from there.'],
-      ['Do you provide ongoing execution and optimisation?', 'Yes. With continuous expert service we run, maintain and improve your systems as an extension of your team. If you would rather own them, we hand over with documentation and training.']
+      ['Can we start with one workflow?', 'Yes. We start with the system that addresses your most pressing growth or GTM bottleneck, then expand from there.']
     ];
 
     return {
