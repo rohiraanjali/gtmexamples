@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/teardown", "destination": "/index.html" },
+    { "source": "/teardown/:slug", "destination": "/index.html" },
+    { "source": "/partnerwithus", "destination": "/services.html" },
+    { "source": "/services", "destination": "/services.html" }
+  ]
+}

@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The homepage is `index.html`; the cinematic teardown is available at `/chargeflow-teardown.html`.
+Open the local URL printed by Vite. The teardown homepage is available at `/` and `/teardown`; the partner page is at `/partnerwithus`.
 
 ## Standalone exports
 
