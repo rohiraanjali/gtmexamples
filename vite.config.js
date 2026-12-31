@@ -5,7 +5,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: 'index.html',
-        'chargeflow-teardown': 'chargeflow-teardown.html'
+        'chargeflow-teardown': 'chargeflow-teardown.html',
+        services: 'services.html'
       },
     },
   },
