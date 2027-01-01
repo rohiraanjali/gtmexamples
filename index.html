@@ -173,7 +173,34 @@ button[data-empty="1"]:hover{opacity:.7}
 .site-nav-links a:hover,.site-nav-links a[aria-current="page"]{color:#f3f1ec}
 .site-nav-cta{order:3;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;background:#f3f1ec;color:#191814;text-decoration:none;font:800 14px/1.2 Manrope,system-ui,sans-serif;white-space:nowrap}
 .site-nav-cta span{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:6px;background:#8fe0b0;font-size:16px}
-@media(max-width:760px){.site-nav-inner{width:calc(100% - 32px);min-height:auto;padding:16px 0;flex-wrap:wrap;gap:12px}.site-nav-logo{width:clamp(170px,42vw,230px)}.site-search{order:2;flex:1 0 100%;width:100%;max-width:none}.site-nav-links{order:3;width:100%;margin:0;justify-content:flex-start;gap:24px}.site-nav-cta{order:1;margin-left:auto;padding:11px 16px;gap:8px;font-size:14px}.site-nav-cta span{width:22px;height:22px}}
+/* Keep the teardown header aligned with the Partner with us header. */
+.site-mobile-menu{display:none}
+.site-mobile-menu summary{list-style:none}
+.site-mobile-menu summary::-webkit-details-marker{display:none}
+.site-mobile-panel{display:none}
+.site-mobile-search{display:flex;align-items:center;gap:10px;height:44px;margin:0 0 14px;padding:0 14px;border:1px solid #34322b;border-radius:9px;background:#1c1a16}
+.site-mobile-search span{color:#8fe0b0}
+.site-mobile-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f3f1ec;font:500 14px Manrope,system-ui,sans-serif}
+@media(max-width:760px){
+ .site-nav-inner{width:calc(100% - 32px);min-height:auto;padding:12px 0;flex-wrap:nowrap;gap:12px}
+ .site-nav-logo{width:clamp(170px,42vw,230px)}
+ .site-search,.site-nav-links,.site-nav-cta{display:none!important}
+ .site-mobile-menu{display:block;order:2;margin-left:auto}
+ .site-mobile-menu summary{position:relative;z-index:120;display:flex;width:40px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:0;background:transparent;cursor:pointer}
+ .site-mobile-menu summary i{display:block;width:19px;height:2px;border-radius:2px;background:#f3f1ec;transition:transform .2s,opacity .2s}
+ .site-mobile-menu[open] summary{position:fixed;top:12px;right:16px}
+ .site-mobile-menu[open] summary i:first-child{transform:translateY(7px) rotate(45deg)}
+ .site-mobile-menu[open] summary i:nth-child(2){opacity:0}
+ .site-mobile-menu[open] summary i:last-child{transform:translateY(-7px) rotate(-45deg)}
+ .site-mobile-menu[open]::before{content:"";position:fixed;inset:0;z-index:105;background:rgba(0,0,0,.48)}
+ .site-mobile-menu[open] .site-mobile-panel{position:fixed;inset:0 0 0 auto;z-index:110;display:flex;width:min(300px,82vw);height:100dvh;box-sizing:border-box;flex-direction:column;gap:0;padding:72px 24px 24px;background:#15120e;border-left:1px solid #302d27}
+ .site-mobile-heading{display:none}
+ .site-mobile-panel>a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0;border:0;border-bottom:1px solid #302d27;border-radius:0;color:#e8e4dc;text-decoration:none;font-size:16px;font-weight:600}
+ .site-mobile-panel>a span{color:#8fe0b0;font-size:14px}
+ .site-mobile-panel>a.site-mobile-build{margin-top:20px;border:0;color:#f3f1ec}
+ .site-mobile-panel>a.site-mobile-book{border:0;color:#8fe0b0}
+}
+@media(prefers-reduced-motion:reduce){.site-mobile-menu summary i{transition:none}}
 @container (max-width:1100px){[data-split="1"] .site-nav-inner{width:calc(100% - 32px);min-height:auto;padding:14px 0;flex-wrap:wrap;gap:10px}[data-split="1"] .site-nav-logo{width:clamp(140px,25cqw,210px)}[data-split="1"] .site-search{display:none}[data-split="1"] .site-nav-links{order:2;width:100%;margin:0;justify-content:flex-start;gap:clamp(14px,2cqw,24px)}[data-split="1"] .site-nav-links a{font-size:clamp(13px,1.8cqw,18px)}[data-split="1"] .site-nav-cta{order:1;margin-left:auto;padding:9px 12px;font-size:clamp(11px,1.4cqw,14px)}}
 .category-picker{display:none}
 @media (min-width:981px){.newsletter-copy{white-space:nowrap}}
@@ -231,6 +258,17 @@ button[data-empty="1"]:hover{opacity:.7}
         <a href="/teardown" aria-current="page">Teardowns</a>
         <a href="/partnerwithus">Partner with us</a>
       </nav>
+      <details class="site-mobile-menu">
+        <summary aria-label="Open navigation menu"><i></i><i></i><i></i></summary>
+        <nav class="site-mobile-panel" aria-label="Mobile navigation">
+          <span class="site-mobile-heading">Explore</span>
+          <label class="site-mobile-search"><span aria-hidden="true">⌕</span><input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search teardowns" /></label>
+          <a href="/teardown" aria-current="page">Teardowns <span aria-hidden="true">↗</span></a>
+          <a href="/partnerwithus">Partner with us <span aria-hidden="true">↗</span></a>
+          <a class="site-mobile-build" href="/partnerwithus#scope">Build your growth system <span aria-hidden="true">→</span></a>
+          <a class="site-mobile-book" href="https://calendly.com/anjali-gtmexamples/30min" target="_blank" rel="noopener">Book a call <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
       <a class="site-nav-cta" href="/partnerwithus#scope">Build your growth system <span aria-hidden="true">→</span></a>
     </div>
   </header>
